@@ -81,15 +81,12 @@ const Header = () => {
         <div className="container mx-auto px-4 flex items-center h-16">
           <Link href="/" className="flex items-center space-x-2">
             <Image
-              src="/assets/images/logo.png"
+              src="/assets/images/logo.webp"
               alt="RoopRang"
-              width={40}
+              width={120}
               height={40}
-              className="object-contain"
+              className="object-contain h-10 w-auto"
             />
-            <span className="font-heading text-lg font-bold text-[#1A1A2E]">
-              RoopRang<span className="text-[#E63946]"></span>
-            </span>
           </Link>
         </div>
       </header>
@@ -103,15 +100,12 @@ const Header = () => {
         <div className="container mx-auto px-4 flex items-center h-16">
           <Link href="/" className="flex items-center space-x-2">
             <Image
-              src="/assets/images/logo.png"
+              src="/assets/images/logo.webp"
               alt="RoopRang"
-              width={40}
+              width={120}
               height={40}
-              className="object-contain"
+              className="object-contain h-10 w-auto"
             />
-            <span className="font-heading text-lg font-bold text-[#1A1A2E]">
-              RoopRang<span className="text-[#E63946]"></span>
-            </span>
           </Link>
         </div>
       </header>
@@ -126,18 +120,15 @@ const Header = () => {
       }`}>
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between gap-4">
-          <Link href="/" className="flex items-center space-x-2 flex-shrink-0">
+          <Link href="/" className="flex items-center flex-shrink-0">
             <Image
-              src="/assets/images/logo.png"
+              src="/assets/images/logo.webp"
               alt="RoopRang"
-              width={44}
-              height={44}
-              className="object-contain flex-shrink-0"
+              width={200}
+              height={50}
+              className="object-contain flex-shrink-0 h-11 w-auto"
               priority
             />
-            <span className="font-heading text-lg font-bold text-[#1A1A2E] md:text-xl hidden sm:block">
-              RoopRang<span className="text-[#E63946]"></span>
-            </span>
           </Link>
 
           <nav className="hidden lg:flex items-center space-x-8">

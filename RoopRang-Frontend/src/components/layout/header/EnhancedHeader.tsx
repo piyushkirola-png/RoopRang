@@ -57,7 +57,7 @@ const EnhancedHeader = () => {
             onClick={closeMobileMenu}
           >
             <img
-              src="/assets/images/logo.png"
+              src="/assets/images/logo.webp"
               alt="RoopRang Logo"
               width="40"
               height="40"

@@ -34,7 +34,7 @@ const Footer = () => {
           {/* Brand Section */}
           <div className="lg:col-span-2">
             <div className="flex items-center space-x-2 mb-4">
-              <img src="/assets/images/logo.png" alt="RoopRang" width={40} height={40} className="rounded-lg" />
+              <img src="/assets/images/logo.webp" alt="RoopRang" width={40} height={40} className="rounded-lg" />
               <span className="font-heading text-xl font-bold text-[#1A1A2E]">RoopRang</span>
             </div>
             <p className="text-sm text-[#7A7A7A] mb-4">

@@ -23,7 +23,7 @@ const COMPANY_DETAILS = {
   phone: '+91-7217890016, 9217765016',
   gstin: 'GSTINF239230',
   cin: 'U74999MH2020PTC345678',
-  logoUrl: '/assets/images/logo.png',
+  logoUrl: '/assets/images/logo.webp',
 };
 
 // Cancel Reasons

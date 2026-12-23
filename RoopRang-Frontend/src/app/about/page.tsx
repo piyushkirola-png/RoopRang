@@ -83,7 +83,7 @@ export default function AboutPage() {
           <div className="mb-4 flex items-center justify-center gap-3">
             <div className="w-14 h-14 rounded-xl flex items-center justify-center shadow-md overflow-hidden bg-white p-1">
               <Image
-                src="/assets/images/logo.png"
+                src="/assets/images/logo.webp"
                 alt="RoopRang"
                 width={56}
                 height={56}

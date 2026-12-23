@@ -93,7 +93,7 @@ const Header = () => {
           {/* Logo*/}
           <Link href="/" className="flex items-center space-x-2 flex-shrink-0">
             <Image
-              src="/assets/images/logo.png"
+              src="/assets/images/logo.webp"
               alt="RoopRang"
               width={120}
               height={40}
@@ -124,7 +124,7 @@ const Header = () => {
 
           {/* Right Actions */}
           <div className="flex items-center gap-2">
-            {/* Search Bar - Replaced with simple input since SearchBar component doesn't exist */}
+            {/* Search Bar */}
             <div className="hidden md:flex items-center">
               <input
                 type="text"
