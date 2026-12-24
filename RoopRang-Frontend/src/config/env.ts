@@ -1,5 +1,5 @@
 export const config = {
-  apiUrl: process.env.NEXT_PUBLIC_API_URL || 'https://RoopRang.com/api',
+  apiUrl: process.env.NEXT_PUBLIC_API_URL,
   appName: 'RoopRang',
   version: '1.0.0',
 };

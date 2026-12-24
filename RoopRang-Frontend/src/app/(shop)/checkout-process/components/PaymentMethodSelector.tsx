@@ -52,8 +52,8 @@ const PaymentMethodSelector: React.FC<PaymentMethodSelectorProps> = ({
             onClick={() => handleSelect(method.id)}
             disabled={!method.isAvailable}
             className={`flex w-full items-center gap-4 rounded-lg border-2 p-4 transition-all duration-200 ${selectedMethodId === method.id
-                ? 'border-[#317CA2] bg-[#D6E8F2] shadow-sm'
-                : 'border-gray-200 bg-white hover:border-[#317CA2] hover:bg-[#FFF4E5]'
+              ? 'border-[#317CA2] bg-[#D6E8F2] shadow-sm'
+              : 'border-gray-200 bg-white hover:border-[#317CA2] hover:bg-[#FFF4E5]'
               } ${!method.isAvailable && 'cursor-not-allowed opacity-50'}`}
           >
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gray-100">
