@@ -18,7 +18,7 @@ export default function SubscriptionPage() {
     try {
       const token = localStorage.getItem('auth_token');
       const response = await fetch(`${config.apiUrl}/admin/subscriptions`, {
-        headers: { 'Authorization': `Bearer ${token}` }
+        headers: { Authorization: `Bearer ${token}` },
       });
       const data = await response.json();
       if (response.ok) setSubscriptions(data.subscriptions);
@@ -38,7 +38,7 @@ export default function SubscriptionPage() {
       const token = localStorage.getItem('auth_token');
       const response = await fetch(`${config.apiUrl}/admin/subscription/${id}`, {
         method: 'DELETE',
-        headers: { 'Authorization': `Bearer ${token}` }
+        headers: { Authorization: `Bearer ${token}` },
       });
 
       if (response.ok) fetchSubscriptions();
@@ -63,19 +63,34 @@ export default function SubscriptionPage() {
             <table className="min-w-[900px] md:min-w-0 w-full">
               <thead className="bg-gray-50">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Subscribed Date</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Email
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Status
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Subscribed Date
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Actions
+                  </th>
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-gray-200">
-                {subscriptions.map((subscription) => (
+                {subscriptions.map(subscription => (
                   <tr key={subscription.id}>
-                    <td className="px-6 py-4 whitespace-nowrap font-medium">{subscription.email}</td>
+                    <td className="px-6 py-4 whitespace-nowrap font-medium">
+                      {subscription.email}
+                    </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <span className={`px-2 py-1 text-xs rounded-full ${subscription.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
-                        }`}>
+                      <span
+                        className={`px-2 py-1 text-xs rounded-full ${
+                          subscription.status === 'active'
+                            ? 'bg-green-100 text-green-800'
+                            : 'bg-red-100 text-red-800'
+                        }`}
+                      >
                         {subscription.status}
                       </span>
                     </td>
@@ -95,9 +110,7 @@ export default function SubscriptionPage() {
               </tbody>
             </table>
             {subscriptions.length === 0 && (
-              <div className="text-center py-8 text-gray-500">
-                No subscriptions found.
-              </div>
+              <div className="text-center py-8 text-gray-500">No subscriptions found.</div>
             )}
           </div>
         </div>

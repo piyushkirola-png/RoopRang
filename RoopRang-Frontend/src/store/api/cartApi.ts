@@ -1,13 +1,13 @@
-import { baseApi } from './baseApi'
+import { baseApi } from './baseApi';
 
 export const cartApi = baseApi.injectEndpoints({
-  endpoints: (builder) => ({
+  endpoints: builder => ({
     getCart: builder.query({
       query: () => '/protected/cart',
       providesTags: ['Cart'],
     }),
     addToCart: builder.mutation({
-      query: (data) => ({
+      query: data => ({
         url: '/protected/cart',
         method: 'POST',
         body: data,
@@ -23,7 +23,7 @@ export const cartApi = baseApi.injectEndpoints({
       invalidatesTags: ['Cart'],
     }),
     removeFromCart: builder.mutation({
-      query: (id) => ({
+      query: id => ({
         url: `/protected/cart/${id}`,
         method: 'DELETE',
       }),
@@ -37,7 +37,7 @@ export const cartApi = baseApi.injectEndpoints({
       invalidatesTags: ['Cart'],
     }),
   }),
-})
+});
 
 export const {
   useGetCartQuery,
@@ -45,4 +45,4 @@ export const {
   useUpdateCartMutation,
   useRemoveFromCartMutation,
   useClearCartMutation,
-} = cartApi
+} = cartApi;

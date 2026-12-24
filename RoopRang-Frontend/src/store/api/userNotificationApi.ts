@@ -2,16 +2,19 @@ import { baseApi } from './baseApi';
 import type { Notification } from './notificationApi';
 
 export const userNotificationApi = baseApi.injectEndpoints({
-  endpoints: (builder) => ({
-    getUserNotifications: builder.query<{ success: boolean; notifications: Notification[] }, { limit?: number }>({
-      query: (params) => ({
+  endpoints: builder => ({
+    getUserNotifications: builder.query<
+      { success: boolean; notifications: Notification[] },
+      { limit?: number }
+    >({
+      query: params => ({
         url: '/protected/notifications',
         params,
       }),
       providesTags: ['Notification'],
     }),
     markUserNotificationAsRead: builder.mutation<{ success: boolean }, number>({
-      query: (id) => ({
+      query: id => ({
         url: `/protected/notification/${id}/read`,
         method: 'PUT',
       }),

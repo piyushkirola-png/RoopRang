@@ -29,22 +29,16 @@ export default function RelatedProducts({ products }: RelatedProductsProps) {
 
   return (
     <section className="mt-12 border-t border-[#E8E4E0] pt-8">
-      <h2 className="font-heading text-2xl font-bold text-[#1A1A2E] mb-6">
-        You May Also Like
-      </h2>
+      <h2 className="font-heading text-2xl font-bold text-[#1A1A2E] mb-6">You May Also Like</h2>
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-        {products.map((product) => (
-          <Link
-            key={product.id}
-            href={`/product/${product.slug || product.id}`}
-            className="group"
-          >
+        {products.map(product => (
+          <Link key={product.id} href={`/product/${product.slug || product.id}`} className="group">
             <div className="relative aspect-square overflow-hidden rounded-lg bg-[#F0EDEA]">
               <img
                 src={product.image}
                 alt={product.alt}
                 className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
-                onError={(e) => {
+                onError={e => {
                   const target = e.target as HTMLImageElement;
                   target.style.display = 'none';
                   const parent = target.parentElement;
@@ -84,7 +78,7 @@ export default function RelatedProducts({ products }: RelatedProductsProps) {
               {/* ✅ Stars with half-star support + rating number */}
               <div className="flex items-center gap-1 mt-0.5">
                 <div className="flex items-center">
-                  {[0, 1, 2, 3, 4].map((i) => {
+                  {[0, 1, 2, 3, 4].map(i => {
                     const filled = i < Math.floor(product.rating);
                     const half = !filled && i < product.rating;
                     return (
@@ -104,9 +98,7 @@ export default function RelatedProducts({ products }: RelatedProductsProps) {
                     );
                   })}
                 </div>
-                <span className="text-xs text-[#7A7A7A]">
-                  ({product.rating.toFixed(1)})
-                </span>
+                <span className="text-xs text-[#7A7A7A]">({product.rating.toFixed(1)})</span>
               </div>
             </div>
           </Link>

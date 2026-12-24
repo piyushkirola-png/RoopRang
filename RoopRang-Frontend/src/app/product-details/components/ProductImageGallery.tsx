@@ -17,7 +17,11 @@ interface ProductImageGalleryProps {
   productName: string;
 }
 
-const ProductImageGallery = ({ images, allVariantImages, productName }: ProductImageGalleryProps) => {
+const ProductImageGallery = ({
+  images,
+  allVariantImages,
+  productName,
+}: ProductImageGalleryProps) => {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [isZoomed, setIsZoomed] = useState(false);
   // Reset selected image index when images change
@@ -28,12 +32,16 @@ const ProductImageGallery = ({ images, allVariantImages, productName }: ProductI
 
   const handlePrevious = () => {
     const imagesToUse = allVariantImages || images;
-    setSelectedImageIndex(selectedImageIndex === 0 ? imagesToUse.length - 1 : selectedImageIndex - 1);
+    setSelectedImageIndex(
+      selectedImageIndex === 0 ? imagesToUse.length - 1 : selectedImageIndex - 1
+    );
   };
 
   const handleNext = () => {
     const imagesToUse = allVariantImages || images;
-    setSelectedImageIndex(selectedImageIndex === imagesToUse.length - 1 ? 0 : selectedImageIndex + 1);
+    setSelectedImageIndex(
+      selectedImageIndex === imagesToUse.length - 1 ? 0 : selectedImageIndex + 1
+    );
   };
 
   const handleThumbnailClick = (index: number) => {
@@ -53,8 +61,9 @@ const ProductImageGallery = ({ images, allVariantImages, productName }: ProductI
             key={`${(allVariantImages || images)[selectedImageIndex]?.id}-${selectedImageIndex}`}
             src={(allVariantImages || images)[selectedImageIndex]?.url || ''}
             alt={(allVariantImages || images)[selectedImageIndex]?.alt || ''}
-            className={`h-full w-full object-cover transition-transform duration-300 ${isZoomed ? 'scale-150 cursor-zoom-out' : 'cursor-zoom-in'
-              }`}
+            className={`h-full w-full object-cover transition-transform duration-300 ${
+              isZoomed ? 'scale-150 cursor-zoom-out' : 'cursor-zoom-in'
+            }`}
             onClick={toggleZoom}
           />
 
@@ -97,10 +106,11 @@ const ProductImageGallery = ({ images, allVariantImages, productName }: ProductI
           <button
             key={image.id}
             onClick={() => handleThumbnailClick(index)}
-            className={`flex-shrink-0 overflow-hidden rounded-lg border-2 transition-all ${index === selectedImageIndex
+            className={`flex-shrink-0 overflow-hidden rounded-lg border-2 transition-all ${
+              index === selectedImageIndex
                 ? 'border-primary shadow-md ring-2 ring-primary/20'
                 : 'border-gray-200 hover:border-primary hover:shadow-sm'
-              }`}
+            }`}
           >
             <AppImage
               src={image.url}
@@ -115,6 +125,3 @@ const ProductImageGallery = ({ images, allVariantImages, productName }: ProductI
 };
 
 export default ProductImageGallery;
-
-
-

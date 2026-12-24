@@ -126,10 +126,7 @@ export default function ShoppingCartInteractive() {
           price: Number(item.discount_price ?? item.price) || 0,
           originalPrice: item.price ? Number(item.price) : undefined,
           quantity: Number(item.quantity) || 1,
-          variant:
-            item.variant_id && item.variant_id !== 'default'
-              ? item.variant_id
-              : undefined,
+          variant: item.variant_id && item.variant_id !== 'default' ? item.variant_id : undefined,
           packingStandard: item.packing_standard || undefined,
         };
       });
@@ -157,12 +154,12 @@ export default function ShoppingCartInteractive() {
           p.slug && String(p.slug).trim() !== ''
             ? String(p.slug)
             : String(p.name || '')
-              .toLowerCase()
-              .trim()
-              .replace(/[^a-z0-9\s-]/g, '')
-              .replace(/\s+/g, '-')
-              .replace(/-+/g, '-')
-              .replace(/^-|-$/g, ''),
+                .toLowerCase()
+                .trim()
+                .replace(/[^a-z0-9\s-]/g, '')
+                .replace(/\s+/g, '-')
+                .replace(/-+/g, '-')
+                .replace(/^-|-$/g, ''),
         name: p.name || '',
         image: extractFirstImage(p),
         alt: p.name || 'Product',
@@ -184,12 +181,12 @@ export default function ShoppingCartInteractive() {
         p.slug && String(p.slug).trim() !== ''
           ? String(p.slug)
           : String(p.name || '')
-            .toLowerCase()
-            .trim()
-            .replace(/[^a-z0-9\s-]/g, '')
-            .replace(/\s+/g, '-')
-            .replace(/-+/g, '-')
-            .replace(/^-|-$/g, ''),
+              .toLowerCase()
+              .trim()
+              .replace(/[^a-z0-9\s-]/g, '')
+              .replace(/\s+/g, '-')
+              .replace(/-+/g, '-')
+              .replace(/^-|-$/g, ''),
       name: p.name || '',
       image: extractFirstImage(p),
       alt: p.name || 'Product',
@@ -198,7 +195,7 @@ export default function ShoppingCartInteractive() {
   }, [productsData]);
 
   const handleQuantityChange = async (id: string, newQuantity: number) => {
-    const cartItem = cartItems.find((item) => item.id === id);
+    const cartItem = cartItems.find(item => item.id === id);
     const updateId = cartItem?.recordId ?? id;
 
     dispatch(updateQuantity({ id, quantity: newQuantity }));
@@ -210,7 +207,7 @@ export default function ShoppingCartInteractive() {
   };
 
   const handleRemoveItem = async (id: string) => {
-    const cartItem = cartItems.find((item) => item.id === id);
+    const cartItem = cartItems.find(item => item.id === id);
     const deleteId = cartItem?.recordId ?? id;
 
     dispatch(removeItem(id));
@@ -222,7 +219,7 @@ export default function ShoppingCartInteractive() {
   };
 
   const handleSaveForLater = async (id: string) => {
-    const cartItem = cartItems.find((item) => item.id === id);
+    const cartItem = cartItems.find(item => item.id === id);
     const deleteId = cartItem?.recordId ?? id;
 
     dispatch(removeItem(id));
@@ -259,7 +256,7 @@ export default function ShoppingCartInteractive() {
           <div className="h-8 w-48 animate-pulse rounded bg-[#F0EDEA]"></div>
           <div className="mt-8 grid gap-8 lg:grid-cols-3">
             <div className="space-y-4 lg:col-span-2">
-              {[1, 2, 3].map((i) => (
+              {[1, 2, 3].map(i => (
                 <div key={i} className="h-48 animate-pulse rounded-lg bg-[#F0EDEA]"></div>
               ))}
             </div>
@@ -293,9 +290,7 @@ export default function ShoppingCartInteractive() {
           <>
             <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h1 className="font-heading text-3xl font-bold text-[#1A1A2E]">
-                  Shopping Cart
-                </h1>
+                <h1 className="font-heading text-3xl font-bold text-[#1A1A2E]">Shopping Cart</h1>
                 <p className="mt-1 text-[#7A7A7A]">
                   {totalItems} {totalItems === 1 ? 'item' : 'items'} in your cart
                 </p>
@@ -311,7 +306,7 @@ export default function ShoppingCartInteractive() {
 
             <div className="grid gap-8 lg:grid-cols-3">
               <div className="space-y-4 lg:col-span-2">
-                {cartItems.map((item) => {
+                {cartItems.map(item => {
                   const itemData: {
                     id: string;
                     name: string;

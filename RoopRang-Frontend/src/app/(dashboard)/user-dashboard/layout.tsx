@@ -11,11 +11,7 @@ export default function UserDashboardLayout({ children }: { children: React.Reac
   const isAdmin = user?.role === 'admin';
 
   return (
-    <AuthGuard
-      requireAuth={true}
-      requireVerification={false}
-      allowedRoles={['user', 'admin']}
-    >
+    <AuthGuard requireAuth={true} requireVerification={false} allowedRoles={['user', 'admin']}>
       <div className="min-h-screen bg-background">
         <main className="flex">
           {isAdmin ? <AdminSidebar /> : <UserSidebar />}

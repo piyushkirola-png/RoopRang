@@ -13,22 +13,20 @@ export default function ReturnPolicyPage() {
           <h1 className="text-3xl md:text-4xl font-bold text-[#1A2A3A] mb-2">
             Return & Refund Policy
           </h1>
-          <p className="text-[#6B7280] text-sm">
-            Legal Entity: RoopRang TRADE PRIVATE LIMITED
-          </p>
-          <p className="text-[#6B7280] text-sm">
-            Last Updated: January 2026
-          </p>
+          <p className="text-[#6B7280] text-sm">Legal Entity: RoopRang TRADE PRIVATE LIMITED</p>
+          <p className="text-[#6B7280] text-sm">Last Updated: January 2026</p>
         </div>
 
         {/* Main Content */}
-        <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 md:p-8 lg:p-10" data-aos="fade-up">
+        <div
+          className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 md:p-8 lg:p-10"
+          data-aos="fade-up"
+        >
           <div className="prose prose-lg max-w-none text-[#374151]">
-
             <p className="text-base">
-              At <strong className="text-[#E63946]">RoopRang</strong>, we want you to be completely satisfied with your purchase.
-              If you are not entirely happy with your order, we are here to help. Please read our return policy carefully
-              before initiating a return.
+              At <strong className="text-[#E63946]">RoopRang</strong>, we want you to be completely
+              satisfied with your purchase. If you are not entirely happy with your order, we are
+              here to help. Please read our return policy carefully before initiating a return.
             </p>
 
             <hr className="my-6 border-gray-200" />
@@ -36,12 +34,17 @@ export default function ReturnPolicyPage() {
             {/* Section 1 */}
             <h2 className="text-xl font-semibold text-[#1A2A3A] mt-8 mb-3">1. Return Window</h2>
             <ul className="list-disc pl-6 space-y-1 text-base text-[#374151]">
-              <li>You may return most new, unopened items within <strong>7 days</strong> of delivery for a full refund</li>
+              <li>
+                You may return most new, unopened items within <strong>7 days</strong> of delivery
+                for a full refund
+              </li>
               <li>We also offer extended return periods during holiday seasons</li>
             </ul>
 
             {/* Section 2 */}
-            <h2 className="text-xl font-semibold text-[#1A2A3A] mt-8 mb-3">2. Eligible Items for Return</h2>
+            <h2 className="text-xl font-semibold text-[#1A2A3A] mt-8 mb-3">
+              2. Eligible Items for Return
+            </h2>
             <p className="text-base">The following items can be returned:</p>
             <ul className="list-disc pl-6 space-y-1 text-base text-[#374151]">
               <li>Unopened items in original packaging</li>
@@ -51,7 +54,9 @@ export default function ReturnPolicyPage() {
             </ul>
 
             {/* Section 3 */}
-            <h2 className="text-xl font-semibold text-[#1A2A3A] mt-8 mb-3">3. Non-Returnable Items</h2>
+            <h2 className="text-xl font-semibold text-[#1A2A3A] mt-8 mb-3">
+              3. Non-Returnable Items
+            </h2>
             <p className="text-base">Certain items cannot be returned:</p>
             <ul className="list-disc pl-6 space-y-1 text-base text-[#374151]">
               <li>Personal care items and hygiene products</li>
@@ -67,8 +72,13 @@ export default function ReturnPolicyPage() {
             <p className="text-base">To initiate a return:</p>
             <ol className="list-decimal pl-6 space-y-2 text-base text-[#374151]">
               <li>Log in to your RoopRang account</li>
-              <li>Go to <strong>"My Orders"</strong> and select the order containing the item you wish to return</li>
-              <li>Click <strong>"Return Item"</strong> and select your reason for return</li>
+              <li>
+                Go to <strong>"My Orders"</strong> and select the order containing the item you wish
+                to return
+              </li>
+              <li>
+                Click <strong>"Return Item"</strong> and select your reason for return
+              </li>
               <li>Choose your preferred return method (pickup or drop-off)</li>
               <li>Pack the item securely in its original packaging</li>
               <li>Ship or schedule pickup as instructed</li>
@@ -77,8 +87,12 @@ export default function ReturnPolicyPage() {
             {/* Section 5 */}
             <h2 className="text-xl font-semibold text-[#1A2A3A] mt-8 mb-3">5. Return Shipping</h2>
             <ul className="list-disc pl-6 space-y-1 text-base text-[#374151]">
-              <li><strong>Free returns:</strong> Defective, damaged, or wrong items</li>
-              <li><strong>Customer responsibility:</strong> Change of mind or other personal reasons</li>
+              <li>
+                <strong>Free returns:</strong> Defective, damaged, or wrong items
+              </li>
+              <li>
+                <strong>Customer responsibility:</strong> Change of mind or other personal reasons
+              </li>
               <li>We recommend using a trackable shipping service for returns</li>
             </ul>
 
@@ -86,10 +100,16 @@ export default function ReturnPolicyPage() {
             <h2 className="text-xl font-semibold text-[#1A2A3A] mt-8 mb-3">6. Refund Processing</h2>
             <p className="text-base">Once we receive and inspect your return:</p>
             <ul className="list-disc pl-6 space-y-1 text-base text-[#374151]">
-              <li>We will send you an email to notify you of the approval or rejection of your refund</li>
-              <li>If approved, refunds will be processed within <strong>3-5 business days</strong></li>
+              <li>
+                We will send you an email to notify you of the approval or rejection of your refund
+              </li>
+              <li>
+                If approved, refunds will be processed within <strong>3-5 business days</strong>
+              </li>
               <li>Refunds will be credited to your original payment method</li>
-              <li>Shipping charges are non-refundable (except in cases of defective or wrong items)</li>
+              <li>
+                Shipping charges are non-refundable (except in cases of defective or wrong items)
+              </li>
             </ul>
 
             {/* Section 7 */}
@@ -100,11 +120,14 @@ export default function ReturnPolicyPage() {
               <li>Size or color exchanges (subject to availability)</li>
             </ul>
             <p className="text-base mt-2">
-              To exchange an item, please follow the return process and place a new order for the desired item.
+              To exchange an item, please follow the return process and place a new order for the
+              desired item.
             </p>
 
             {/* Section 8 */}
-            <h2 className="text-xl font-semibold text-[#1A2A3A] mt-8 mb-3">8. Late or Missing Refunds</h2>
+            <h2 className="text-xl font-semibold text-[#1A2A3A] mt-8 mb-3">
+              8. Late or Missing Refunds
+            </h2>
             <p className="text-base">If you haven't received your refund:</p>
             <ul className="list-disc pl-6 space-y-1 text-base text-[#374151]">
               <li>Check your bank account again</li>
@@ -114,7 +137,9 @@ export default function ReturnPolicyPage() {
             </ul>
 
             {/* Section 9 */}
-            <h2 className="text-xl font-semibold text-[#1A2A3A] mt-8 mb-3">9. Damaged or Defective Items</h2>
+            <h2 className="text-xl font-semibold text-[#1A2A3A] mt-8 mb-3">
+              9. Damaged or Defective Items
+            </h2>
             <p className="text-base">If you receive a damaged or defective item:</p>
             <ul className="list-disc pl-6 space-y-1 text-base text-[#374151]">
               <li>Contact us immediately with photos of the damage</li>
@@ -129,7 +154,10 @@ export default function ReturnPolicyPage() {
             </p>
             <div className="mt-3 p-4 bg-[#F5F5F7] rounded-lg">
               <p className="text-base">
-                <strong>Email:</strong> <a href="mailto:Info@RoopRang.com" className="text-[#E63946] hover:underline">Info@RoopRang.com</a>
+                <strong>Email:</strong>{' '}
+                <a href="mailto:Info@RoopRang.com" className="text-[#E63946] hover:underline">
+                  Info@RoopRang.com
+                </a>
               </p>
               <p className="text-base">
                 <strong>Phone:</strong> +91-7217890016, 9217765016
@@ -138,7 +166,8 @@ export default function ReturnPolicyPage() {
                 <strong>Customer Support:</strong> Available 9 AM - 6 PM (Mon-Sat)
               </p>
               <p className="text-base">
-                <strong>Address:</strong> Shop no. 3 DDA MARKET CSC, JAGRITI ENCLAVE SHAHDARA DELHI 110092
+                <strong>Address:</strong> Shop no. 3 DDA MARKET CSC, JAGRITI ENCLAVE SHAHDARA DELHI
+                110092
               </p>
             </div>
 
@@ -147,8 +176,9 @@ export default function ReturnPolicyPage() {
             {/* Quick Tip */}
             <div className="bg-[#FFF4E5] border border-[#E63946] rounded-lg p-4">
               <p className="text-sm text-[#1A2A3A]">
-                <strong className="text-[#E63946]">💡 Quick Tip:</strong> Please inspect your order immediately upon delivery.
-                Report any issues within 48 hours to ensure faster resolution.
+                <strong className="text-[#E63946]">💡 Quick Tip:</strong> Please inspect your order
+                immediately upon delivery. Report any issues within 48 hours to ensure faster
+                resolution.
               </p>
             </div>
 

@@ -24,7 +24,6 @@ app.get("/unauthorized", (req, res) => {
   res.status(401).json({ message: "Unauthorized access" });
 });
 
-// Routes
 const authRoutes = require("./src/routes/authRoutes");
 const protectedRoutes = require("./src/routes/protectedRoutes");
 const adminRoutes = require("./src/routes/adminRoutes");
@@ -34,8 +33,6 @@ const publicRoutes = require("./src/routes/publicRoutes");
 const blogRoutes = require("./src/routes/blogRoutes");
 const orderRoutes = require("./src/routes/orderRoutes");
 const bulkProductRoutes = require("./src/routes/bulkProductRoutes");
-const paymentRoutes = require("./src/routes/paymentRoutes");
-const webhookRoutes = require("./src/routes/webhookRoutes");
 
 app.use("/api/auth", authRoutes);
 app.use("/api/protected", protectedRoutes);
@@ -46,10 +43,7 @@ app.use("/api", publicRoutes);
 app.use("/api/blogs", blogRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/bulk-products", bulkProductRoutes);
-app.use("/api/payments", paymentRoutes);
-app.use("/api/webhooks", webhookRoutes);
 
-// Start Server
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });

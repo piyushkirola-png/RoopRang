@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { useState, useEffect } from 'react';
 import { useGetAdminProductsQuery, useDeleteAdminProductMutation } from '@/store/api/productsApi';
@@ -57,29 +57,75 @@ export default function ProductsPage() {
               <table className="w-full text-sm min-w-[2500px]">
                 <thead className="bg-gray-50">
                   <tr>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase w-28">ID</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Image</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Name</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Description</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Category</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Brand</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Price</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Discount</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Stock</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Weight</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Materials</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Warranty</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Colors</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Sizes</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Features</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tags</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Delivery</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Featured</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">New</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Admin</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Created</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase w-28">
+                      ID
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Image
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Name
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Description
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Category
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Brand
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Price
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Discount
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Stock
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Weight
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Materials
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Warranty
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Colors
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Sizes
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Features
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Tags
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Delivery
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Featured
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      New
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Status
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Admin
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Created
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Actions
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200">
@@ -92,27 +138,41 @@ export default function ProductsPage() {
 
                     try {
                       // Handle both JSON strings and plain strings
-                      images = typeof product.product_images === 'string'
-                        ? (product.product_images.startsWith('[') || product.product_images.startsWith('{')
-                          ? JSON.parse(product.product_images)
-                          : [product.product_images])
-                        : (product.product_images || []);
+                      images =
+                        typeof product.product_images === 'string'
+                          ? product.product_images.startsWith('[') ||
+                            product.product_images.startsWith('{')
+                            ? JSON.parse(product.product_images)
+                            : [product.product_images]
+                          : product.product_images || [];
 
-                      colors = typeof product.colors === 'string'
-                        ? (product.colors.startsWith('[') ? JSON.parse(product.colors) : [product.colors])
-                        : (product.colors || []);
+                      colors =
+                        typeof product.colors === 'string'
+                          ? product.colors.startsWith('[')
+                            ? JSON.parse(product.colors)
+                            : [product.colors]
+                          : product.colors || [];
 
-                      sizes = typeof product.sizes === 'string'
-                        ? (product.sizes.startsWith('[') ? JSON.parse(product.sizes) : [product.sizes])
-                        : (product.sizes || []);
+                      sizes =
+                        typeof product.sizes === 'string'
+                          ? product.sizes.startsWith('[')
+                            ? JSON.parse(product.sizes)
+                            : [product.sizes]
+                          : product.sizes || [];
 
-                      features = typeof product.features === 'string'
-                        ? (product.features.startsWith('[') ? JSON.parse(product.features) : [product.features])
-                        : (product.features || []);
+                      features =
+                        typeof product.features === 'string'
+                          ? product.features.startsWith('[')
+                            ? JSON.parse(product.features)
+                            : [product.features]
+                          : product.features || [];
 
-                      tags = typeof product.tags === 'string'
-                        ? (product.tags.startsWith('[') ? JSON.parse(product.tags) : [product.tags])
-                        : (product.tags || []);
+                      tags =
+                        typeof product.tags === 'string'
+                          ? product.tags.startsWith('[')
+                            ? JSON.parse(product.tags)
+                            : [product.tags]
+                          : product.tags || [];
                     } catch (e) {
                       console.warn('Failed to parse product JSON fields:', e);
                     }
@@ -141,7 +201,9 @@ export default function ProductsPage() {
                         <td className="px-4 py-3 text-xs">{product.category}</td>
                         <td className="px-4 py-3 text-xs">{product.brand}</td>
                         <td className="px-4 py-3 text-xs">₹{product.price}</td>
-                        <td className="px-4 py-3 text-xs font-medium text-green-600">₹{product.discount_price}</td>
+                        <td className="px-4 py-3 text-xs font-medium text-green-600">
+                          ₹{product.discount_price}
+                        </td>
                         <td className="px-4 py-3 text-xs">{product.stock_quantity}</td>
                         <td className="px-4 py-3 text-xs">{product.weight}kg</td>
                         <td className="px-4 py-3 text-xs">{product.materials}</td>
@@ -156,7 +218,9 @@ export default function ProductsPage() {
                                 title={color}
                               />
                             ))}
-                            {colors.length > 3 && <span className="text-xs">+{colors.length - 3}</span>}
+                            {colors.length > 3 && (
+                              <span className="text-xs">+{colors.length - 3}</span>
+                            )}
                           </div>
                         </td>
                         <td className="px-4 py-3 text-xs">
@@ -173,22 +237,35 @@ export default function ProductsPage() {
                         </td>
                         <td className="px-4 py-3 text-xs">₹{product.default_delivery_charge}</td>
                         <td className="px-4 py-3">
-                          <span className={`inline-flex px-2 py-1 text-xs rounded-full ${product.is_featured ? 'bg-yellow-100 text-yellow-800' : 'bg-gray-100 text-gray-600'
-                            }`}>
+                          <span
+                            className={`inline-flex px-2 py-1 text-xs rounded-full ${
+                              product.is_featured
+                                ? 'bg-yellow-100 text-yellow-800'
+                                : 'bg-gray-100 text-gray-600'
+                            }`}
+                          >
                             {product.is_featured ? 'Yes' : 'No'}
                           </span>
                         </td>
                         <td className="px-4 py-3">
-                          <span className={`inline-flex px-2 py-1 text-xs rounded-full ${product.is_new_arrival ? 'bg-blue-100 text-blue-800' : 'bg-gray-100 text-gray-600'
-                            }`}>
+                          <span
+                            className={`inline-flex px-2 py-1 text-xs rounded-full ${
+                              product.is_new_arrival
+                                ? 'bg-blue-100 text-blue-800'
+                                : 'bg-gray-100 text-gray-600'
+                            }`}
+                          >
                             {product.is_new_arrival ? 'Yes' : 'No'}
                           </span>
                         </td>
                         <td className="px-4 py-3">
-                          <span className={`inline-flex px-2 py-1 text-xs rounded-full ${product.status === 'active'
-                            ? 'bg-green-100 text-green-800'
-                            : 'bg-red-100 text-red-800'
-                            }`}>
+                          <span
+                            className={`inline-flex px-2 py-1 text-xs rounded-full ${
+                              product.status === 'active'
+                                ? 'bg-green-100 text-green-800'
+                                : 'bg-red-100 text-red-800'
+                            }`}
+                          >
                             {product.status}
                           </span>
                         </td>

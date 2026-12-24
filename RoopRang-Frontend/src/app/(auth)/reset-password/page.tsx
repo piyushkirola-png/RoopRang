@@ -66,7 +66,7 @@ function ResetPasswordContent() {
       setSuccess(true);
     } catch (error: any) {
       setErrors({
-        general: error?.data?.message || 'Failed to reset password. Please try again.'
+        general: error?.data?.message || 'Failed to reset password. Please try again.',
       });
     }
   };
@@ -86,23 +86,29 @@ function ResetPasswordContent() {
         <div className="max-w-md w-full space-y-8">
           <div className="text-center">
             <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100">
-              <svg className="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+              <svg
+                className="h-6 w-6 text-green-600"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M5 13l4 4L19 7"
+                />
               </svg>
             </div>
             <h2 className="mt-6 text-3xl font-heading font-bold text-espresso">
               Password Reset Successful
             </h2>
-            <p className="mt-2 text-mocha-grey">
-              Your password has been successfully updated.
-            </p>
+            <p className="mt-2 text-mocha-grey">Your password has been successfully updated.</p>
           </div>
 
           <div className="bg-white rounded-xl shadow-lg p-8">
             <div className="text-center space-y-4">
-              <p className="text-mocha-grey">
-                You can now sign in with your new password.
-              </p>
+              <p className="text-mocha-grey">You can now sign in with your new password.</p>
 
               <Link
                 href="/login"
@@ -121,9 +127,7 @@ function ResetPasswordContent() {
     <div className="min-h-screen bg-soft-linen flex items-center justify-center py-12 px-4">
       <div className="max-w-md w-full space-y-8">
         <div className="text-center">
-          <h2 className="text-3xl font-heading font-bold text-espresso">
-            Reset Your Password
-          </h2>
+          <h2 className="text-3xl font-heading font-bold text-espresso">Reset Your Password</h2>
           <p className="mt-2 text-mocha-grey">
             Enter the OTP sent to {contact} and your new password
           </p>
@@ -182,10 +186,7 @@ function ResetPasswordContent() {
             </button>
 
             <div className="text-center">
-              <Link
-                href="/login"
-                className="text-mocha-grey hover:text-espresso transition-colors"
-              >
+              <Link href="/login" className="text-mocha-grey hover:text-espresso transition-colors">
                 ← Back to Login
               </Link>
             </div>
@@ -198,18 +199,17 @@ function ResetPasswordContent() {
 
 export default function ResetPasswordPage() {
   return (
-    <Suspense fallback={
-      <div className="min-h-screen bg-soft-linen flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-olive-green mx-auto"></div>
-          <p className="mt-4 text-mocha-grey">Loading...</p>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-soft-linen flex items-center justify-center">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-olive-green mx-auto"></div>
+            <p className="mt-4 text-mocha-grey">Loading...</p>
+          </div>
         </div>
-      </div>
-    }>
+      }
+    >
       <ResetPasswordContent />
     </Suspense>
   );
 }
-
-
-

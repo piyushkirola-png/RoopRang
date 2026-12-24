@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 export const useAuth = () => {
   const auth = useAppSelector(state => state.auth);
   const dispatch = useAppDispatch();
-  
+
   // Add a state to force re-render on storage changes
   const [, setStorageKey] = useState(0);
 
@@ -26,7 +26,7 @@ export const useAuth = () => {
     const interval = setInterval(() => {
       const token = localStorage.getItem('auth_token');
       const userData = localStorage.getItem('user_data');
-      
+
       // If token exists but Redux doesn't have it, sync
       if (token && userData && !auth.token) {
         try {

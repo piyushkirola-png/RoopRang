@@ -1,13 +1,17 @@
-"use client";
+'use client';
 
 import { useState, useRef } from 'react';
-// ❌ REMOVED: import AdminSidebar from '../components/AdminSidebar';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import Icon from '@/components/ui/AppIcon';
 import { toast, ToastContainer } from 'react-toastify';
 import Image from 'next/image';
 import { Editor } from '@tinymce/tinymce-react';
-import { useGetBlogsQuery, useCreateBlogMutation, useUpdateBlogMutation, useDeleteBlogMutation } from '@/store/api/blogApi';
+import {
+  useGetBlogsQuery,
+  useCreateBlogMutation,
+  useUpdateBlogMutation,
+  useDeleteBlogMutation,
+} from '@/store/api/blogApi';
 import { uploadImageToImageKit } from '@/lib/utils/imagekit';
 
 export default function BlogPage() {
@@ -18,7 +22,13 @@ export default function BlogPage() {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingBlog, setEditingBlog] = useState<any>(null);
-  const [formData, setFormData] = useState({ title: '', content: '', excerpt: '', category: 'General', status: 'draft' });
+  const [formData, setFormData] = useState({
+    title: '',
+    content: '',
+    excerpt: '',
+    category: 'General',
+    status: 'draft',
+  });
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState('');
   const editorRef = useRef<any>(null);
@@ -61,7 +71,7 @@ export default function BlogPage() {
         content: formData.content,
         category: formData.category,
         status: formData.status,
-        image: imageUrl
+        image: imageUrl,
       };
 
       if (editingBlog) {
@@ -83,7 +93,13 @@ export default function BlogPage() {
 
   const handleEdit = (blog: any) => {
     setEditingBlog(blog);
-    setFormData({ title: blog.title, content: blog.content, excerpt: blog.excerpt, category: blog.category, status: blog.status });
+    setFormData({
+      title: blog.title,
+      content: blog.content,
+      excerpt: blog.excerpt,
+      category: blog.category,
+      status: blog.status,
+    });
     setImagePreview(blog.image || '');
     setIsModalOpen(true);
   };
@@ -95,8 +111,24 @@ export default function BlogPage() {
         <Breadcrumb />
         <div className="space-y-6">
           <div className="flex justify-between items-center">
-            <h1 className="text-3xl font-bold text-espresso">Blog Posts ({data?.blogs?.length || 0})</h1>
-            <button onClick={() => { setEditingBlog(null); setFormData({ title: '', content: '', excerpt: '', category: 'General', status: 'draft' }); setImagePreview(''); setIsModalOpen(true); }} className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90">
+            <h1 className="text-3xl font-bold text-espresso">
+              Blog Posts ({data?.blogs?.length || 0})
+            </h1>
+            <button
+              onClick={() => {
+                setEditingBlog(null);
+                setFormData({
+                  title: '',
+                  content: '',
+                  excerpt: '',
+                  category: 'General',
+                  status: 'draft',
+                });
+                setImagePreview('');
+                setIsModalOpen(true);
+              }}
+              className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90"
+            >
               <Icon name="PlusIcon" size={20} />
               Add New Post
             </button>
@@ -106,18 +138,34 @@ export default function BlogPage() {
             <div className="text-center py-8">Loading...</div>
           ) : (
             <div className="bg-white rounded-2xl shadow-sm border border-border ">
-              <div className='overflow-x-auto sm:overflow-visible'>
+              <div className="overflow-x-auto sm:overflow-visible">
                 <table className="min-w-[1200px] md:min-w-full w-full text-sm">
                   <thead className="bg-gray-50">
                     <tr>
-                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID</th>
-                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Image</th>
-                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Title</th>
-                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Author</th>
-                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
-                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Views</th>
-                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                        ID
+                      </th>
+                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                        Image
+                      </th>
+                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                        Title
+                      </th>
+                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                        Author
+                      </th>
+                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                        Status
+                      </th>
+                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                        Date
+                      </th>
+                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                        Views
+                      </th>
+                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                        Actions
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-gray-200">
@@ -127,7 +175,12 @@ export default function BlogPage() {
                         <td className="px-4 py-3">
                           {blog.image ? (
                             <div className="relative w-12 h-12 rounded overflow-hidden">
-                              <Image src={blog.image} alt={blog.title} fill className="object-cover" />
+                              <Image
+                                src={blog.image}
+                                alt={blog.title}
+                                fill
+                                className="object-cover"
+                              />
                             </div>
                           ) : (
                             <div className="w-12 h-12 bg-gray-200 rounded flex items-center justify-center">
@@ -138,19 +191,34 @@ export default function BlogPage() {
                         <td className="px-4 py-3 font-medium">{blog.title}</td>
                         <td className="px-4 py-3 text-xs">{blog.author}</td>
                         <td className="px-4 py-3">
-                          <span className={`inline-flex px-2 py-1 text-xs rounded-full ${blog.status === 'published' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
-                            }`}>
+                          <span
+                            className={`inline-flex px-2 py-1 text-xs rounded-full ${
+                              blog.status === 'published'
+                                ? 'bg-green-100 text-green-800'
+                                : 'bg-yellow-100 text-yellow-800'
+                            }`}
+                          >
                             {blog.status}
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-xs">{new Date(blog.created_at).toLocaleDateString()}</td>
+                        <td className="px-4 py-3 text-xs">
+                          {new Date(blog.created_at).toLocaleDateString()}
+                        </td>
                         <td className="px-4 py-3 text-xs">{blog.views}</td>
                         <td className="px-4 py-3">
                           <div className="flex items-center space-x-2">
-                            <button className="p-1.5 rounded-lg bg-green-50 text-green-600 hover:bg-green-100" title="Edit" onClick={() => handleEdit(blog)}>
+                            <button
+                              className="p-1.5 rounded-lg bg-green-50 text-green-600 hover:bg-green-100"
+                              title="Edit"
+                              onClick={() => handleEdit(blog)}
+                            >
                               <Icon name="PencilSquareIcon" size={16} />
                             </button>
-                            <button className="p-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100" title="Delete" onClick={() => handleDelete(blog.id)}>
+                            <button
+                              className="p-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100"
+                              title="Delete"
+                              onClick={() => handleDelete(blog.id)}
+                            >
                               <Icon name="TrashIcon" size={16} />
                             </button>
                           </div>
@@ -169,19 +237,34 @@ export default function BlogPage() {
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
           <div className="bg-white rounded-2xl shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto m-4">
             <div className="sticky top-0 bg-white border-b px-6 py-4 flex justify-between items-center">
-              <h2 className="text-2xl font-bold text-espresso">{editingBlog ? 'Edit Blog Post' : 'Create New Blog Post'}</h2>
-              <button onClick={() => { setIsModalOpen(false); setEditingBlog(null); }} className="p-2 hover:bg-gray-100 rounded-lg">
+              <h2 className="text-2xl font-bold text-espresso">
+                {editingBlog ? 'Edit Blog Post' : 'Create New Blog Post'}
+              </h2>
+              <button
+                onClick={() => {
+                  setIsModalOpen(false);
+                  setEditingBlog(null);
+                }}
+                className="p-2 hover:bg-gray-100 rounded-lg"
+              >
                 <Icon name="XMarkIcon" size={24} />
               </button>
             </div>
             <form onSubmit={handleSubmit} className="p-6 space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Featured Image</label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Featured Image
+                </label>
                 <div className="flex items-center gap-4">
                   <label className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50">
                     <Icon name="PhotoIcon" size={20} />
                     <span className="text-sm">Upload Image</span>
-                    <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageUpload}
+                      className="hidden"
+                    />
                   </label>
                   {imagePreview && (
                     <div className="relative w-20 h-20 rounded-lg overflow-hidden border">
@@ -196,7 +279,7 @@ export default function BlogPage() {
                   type="text"
                   required
                   value={formData.title}
-                  onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                  onChange={e => setFormData({ ...formData, title: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
                   placeholder="Enter blog title"
                 />
@@ -205,7 +288,7 @@ export default function BlogPage() {
                 <label className="block text-sm font-medium text-gray-700 mb-2">Category</label>
                 <select
                   value={formData.category}
-                  onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                  onChange={e => setFormData({ ...formData, category: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
                 >
                   <option value="General">General</option>
@@ -216,11 +299,14 @@ export default function BlogPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Excerpt <span className="text-red-500">*</span> <span className="text-xs text-gray-500">(50-250 characters)</span></label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Excerpt <span className="text-red-500">*</span>{' '}
+                  <span className="text-xs text-gray-500">(50-250 characters)</span>
+                </label>
                 <textarea
                   required
                   value={formData.excerpt}
-                  onChange={(e) => setFormData({ ...formData, excerpt: e.target.value })}
+                  onChange={e => setFormData({ ...formData, excerpt: e.target.value })}
                   minLength={50}
                   maxLength={250}
                   rows={3}
@@ -233,19 +319,35 @@ export default function BlogPage() {
                 <Editor
                   tinymceScriptSrc="/tinymce/tinymce.min.js"
                   licenseKey="gpl"
-                  onInit={(evt, editor) => editorRef.current = editor}
+                  onInit={(evt, editor) => (editorRef.current = editor)}
                   value={formData.content}
-                  onEditorChange={(content) => setFormData({ ...formData, content })}
+                  onEditorChange={content => setFormData({ ...formData, content })}
                   init={{
                     height: 400,
                     menubar: true,
                     plugins: [
-                      'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
-                      'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
-                      'insertdatetime', 'media', 'table', 'help', 'wordcount'
+                      'advlist',
+                      'autolink',
+                      'lists',
+                      'link',
+                      'image',
+                      'charmap',
+                      'preview',
+                      'anchor',
+                      'searchreplace',
+                      'visualblocks',
+                      'code',
+                      'fullscreen',
+                      'insertdatetime',
+                      'media',
+                      'table',
+                      'help',
+                      'wordcount',
                     ],
-                    toolbar: 'undo redo | blocks | bold italic forecolor backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | removeformat | image media link | code fullscreen | help',
-                    content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:14px }'
+                    toolbar:
+                      'undo redo | blocks | bold italic forecolor backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | removeformat | image media link | code fullscreen | help',
+                    content_style:
+                      'body { font-family:Helvetica,Arial,sans-serif; font-size:14px }',
                   }}
                 />
               </div>
@@ -253,7 +355,7 @@ export default function BlogPage() {
                 <label className="block text-sm font-medium text-gray-700 mb-2">Status</label>
                 <select
                   value={formData.status}
-                  onChange={(e) => setFormData({ ...formData, status: e.target.value })}
+                  onChange={e => setFormData({ ...formData, status: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
                 >
                   <option value="draft">Draft</option>
@@ -261,10 +363,17 @@ export default function BlogPage() {
                 </select>
               </div>
               <div className="flex gap-3 pt-4">
-                <button type="submit" className="flex-1 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90">
+                <button
+                  type="submit"
+                  className="flex-1 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90"
+                >
                   {editingBlog ? 'Update Post' : 'Create Post'}
                 </button>
-                <button type="button" onClick={() => setIsModalOpen(false)} className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(false)}
+                  className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50"
+                >
                   Cancel
                 </button>
               </div>

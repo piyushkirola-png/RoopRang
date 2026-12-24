@@ -11,7 +11,7 @@ export default function LoginPage() {
   const router = useRouter();
   const { login } = useAuth();
   const [loginMutation, { isLoading }] = useLoginMutation();
-  
+
   const [formData, setFormData] = useState({
     emailOrMobile: '',
     password: '',
@@ -21,27 +21,29 @@ export default function LoginPage() {
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
-    
+
     if (!formData.emailOrMobile.trim()) {
       newErrors.emailOrMobile = 'Email or mobile number is required';
-    } else if (!/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(formData.emailOrMobile) && 
-               !/^[6-9]\d{9}$/.test(formData.emailOrMobile)) {
+    } else if (
+      !/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(formData.emailOrMobile) &&
+      !/^[6-9]\d{9}$/.test(formData.emailOrMobile)
+    ) {
       newErrors.emailOrMobile = 'Enter valid email or 10-digit mobile number';
     }
-    
+
     if (!formData.password) {
       newErrors.password = 'Password is required';
     } else if (formData.password.length < 8) {
       newErrors.password = 'Password must be at least 8 characters';
     }
-    
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!validateForm()) return;
 
     try {
@@ -49,8 +51,8 @@ export default function LoginPage() {
       login(result.user, result.token);
       router.push('/dashboard');
     } catch (error: any) {
-      setErrors({ 
-        general: error?.data?.message || 'Login failed. Please try again.' 
+      setErrors({
+        general: error?.data?.message || 'Login failed. Please try again.',
       });
     }
   };
@@ -59,9 +61,9 @@ export default function LoginPage() {
     const { name, value, type, checked } = e.target;
     setFormData(prev => ({
       ...prev,
-      [name]: type === 'checkbox' ? checked : value
+      [name]: type === 'checkbox' ? checked : value,
     }));
-    
+
     if (errors[name]) {
       setErrors(prev => ({ ...prev, [name]: '' }));
     }
@@ -71,12 +73,8 @@ export default function LoginPage() {
     <div className="min-h-screen bg-background flex items-center justify-center py-12 px-4">
       <div className="max-w-md w-full space-y-8">
         <div className="text-center">
-          <h2 className="text-3xl font-heading font-bold text-foreground">
-            Welcome Back
-          </h2>
-          <p className="mt-2 text-muted-foreground">
-            Sign in to your account
-          </p>
+          <h2 className="text-3xl font-heading font-bold text-foreground">Welcome Back</h2>
+          <p className="mt-2 text-muted-foreground">Sign in to your account</p>
         </div>
 
         <div className="bg-card rounded-xl shadow-elevation-3 p-8">
@@ -121,8 +119,8 @@ export default function LoginPage() {
                 <span className="ml-2 text-sm text-muted-foreground">Remember me</span>
               </label>
 
-              <Link 
-                href="/forgot-password" 
+              <Link
+                href="/forgot-password"
                 className="text-sm text-primary hover:text-secondary transition-colors"
               >
                 Forgot password?
@@ -139,8 +137,8 @@ export default function LoginPage() {
 
             <div className="text-center">
               <span className="text-muted-foreground">Don't have an account? </span>
-              <Link 
-                href="/register" 
+              <Link
+                href="/register"
                 className="text-primary hover:text-secondary font-medium transition-colors"
               >
                 Create account
@@ -168,6 +166,3 @@ export default function LoginPage() {
     </div>
   );
 }
-
-
-

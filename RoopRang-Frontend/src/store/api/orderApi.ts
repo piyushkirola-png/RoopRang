@@ -6,7 +6,7 @@ export const orderApi = createApi({
   reducerPath: 'orderApi',
   baseQuery: fetchBaseQuery({
     baseUrl: API_URL,
-    prepareHeaders: (headers) => {
+    prepareHeaders: headers => {
       const token = localStorage.getItem('auth_token');
       if (token) {
         headers.set('authorization', `Bearer ${token}`);
@@ -15,9 +15,9 @@ export const orderApi = createApi({
     },
   }),
   tagTypes: ['Addresses', 'Orders', 'Activity'],
-  endpoints: (builder) => ({
+  endpoints: builder => ({
     createOrder: builder.mutation({
-      query: (orderData) => ({
+      query: orderData => ({
         url: '/orders/create',
         method: 'POST',
         body: orderData,
@@ -36,7 +36,7 @@ export const orderApi = createApi({
       query: () => '/orders/user/recommended',
     }),
     getOrderById: builder.query({
-      query: (orderId) => `/orders/${orderId}`,
+      query: orderId => `/orders/${orderId}`,
       providesTags: (_result, _error, orderId) => [{ type: 'Orders', id: orderId }],
     }),
     getUserAddresses: builder.query<any, void>({
@@ -44,7 +44,7 @@ export const orderApi = createApi({
       providesTags: ['Addresses'],
     }),
     addAddress: builder.mutation({
-      query: (addressData) => ({
+      query: addressData => ({
         url: '/orders/addresses',
         method: 'POST',
         body: addressData,
@@ -52,7 +52,7 @@ export const orderApi = createApi({
       invalidatesTags: ['Addresses'],
     }),
     setDefaultAddress: builder.mutation({
-      query: (addressId) => ({
+      query: addressId => ({
         url: `/orders/addresses/${addressId}/default`,
         method: 'PUT',
       }),
@@ -61,13 +61,13 @@ export const orderApi = createApi({
   }),
 });
 
-export const { 
-  useCreateOrderMutation, 
+export const {
+  useCreateOrderMutation,
   useGetUserOrdersQuery,
   useGetUserActivityQuery,
   useGetRecommendedProductsQuery,
   useGetOrderByIdQuery,
-  useGetUserAddressesQuery, 
+  useGetUserAddressesQuery,
   useAddAddressMutation,
-  useSetDefaultAddressMutation
+  useSetDefaultAddressMutation,
 } = orderApi;

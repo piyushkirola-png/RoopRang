@@ -29,9 +29,7 @@ const AddressCard = ({
       <div className="mb-1 flex items-center space-x-2">
         <h3 className="font-heading text-base font-semibold text-card-foreground">{name}</h3>
         {isDefault && (
-          <span className="caption rounded-full bg-success/10 px-2 py-1 text-success">
-            Default
-          </span>
+          <span className="caption rounded-full bg-success/10 px-2 py-1 text-success">Default</span>
         )}
       </div>
       <p className="text-sm text-card-foreground">{addressLine1}</p>

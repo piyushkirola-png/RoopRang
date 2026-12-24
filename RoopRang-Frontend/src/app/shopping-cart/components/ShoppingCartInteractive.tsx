@@ -129,7 +129,7 @@ export default function ShoppingCartInteractive() {
           <div className="h-8 w-48 animate-pulse rounded bg-[#F0EDEA]"></div>
           <div className="mt-8 grid gap-8 lg:grid-cols-3">
             <div className="space-y-4 lg:col-span-2">
-              {[1, 2, 3].map((i) => (
+              {[1, 2, 3].map(i => (
                 <div key={i} className="h-48 animate-pulse rounded-lg bg-[#F0EDEA]"></div>
               ))}
             </div>
@@ -179,7 +179,7 @@ export default function ShoppingCartInteractive() {
 
             <div className="grid gap-8 lg:grid-cols-3">
               <div className="space-y-4 lg:col-span-2">
-                {cartItems.map((item) => (
+                {cartItems.map(item => (
                   <CartItem
                     key={item.id}
                     item={{

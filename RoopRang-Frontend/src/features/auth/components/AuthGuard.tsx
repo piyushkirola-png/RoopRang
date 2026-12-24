@@ -17,7 +17,7 @@ export default function AuthGuard({
   requireAuth = true,
   requireVerification = false,
   allowedRoles,
-  redirectTo = '/auth/login'
+  redirectTo = '/auth/login',
 }: AuthGuardProps) {
   const router = useRouter();
   const { isAuthenticated, isVerified, hasRole, user, loading } = useAuth();
@@ -50,7 +50,19 @@ export default function AuthGuard({
         return;
       }
     }
-  }, [mounted, isAuthenticated, isVerified, hasRole, user, loading, requireAuth, requireVerification, allowedRoles, router, redirectTo]);
+  }, [
+    mounted,
+    isAuthenticated,
+    isVerified,
+    hasRole,
+    user,
+    loading,
+    requireAuth,
+    requireVerification,
+    allowedRoles,
+    router,
+    redirectTo,
+  ]);
 
   if (!mounted || loading) {
     return (
@@ -61,9 +73,10 @@ export default function AuthGuard({
   }
 
   // ✅ Fix: isAuthenticated is boolean, not function
-  if (requireAuth && !isAuthenticated) return null;  // ✅ Removed ()
+  if (requireAuth && !isAuthenticated) return null; // ✅ Removed ()
   if (requireVerification && !isVerified()) return null;
-  if (allowedRoles && allowedRoles.length > 0 && !allowedRoles.some(role => hasRole(role))) return null;
+  if (allowedRoles && allowedRoles.length > 0 && !allowedRoles.some(role => hasRole(role)))
+    return null;
 
   return <>{children}</>;
 }

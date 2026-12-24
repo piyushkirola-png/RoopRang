@@ -27,7 +27,7 @@ const ProductCatalogInteractive = () => {
     if (categoryFromUrl) {
       setFilters(prev => ({
         ...prev,
-        categories: [categoryFromUrl]
+        categories: [categoryFromUrl],
       }));
     }
   }, [categoryFromUrl]);
@@ -51,7 +51,7 @@ const ProductCatalogInteractive = () => {
           const parsed = JSON.parse(val);
           return Array.isArray(parsed) ? parsed : [val];
         } catch {
-          return val.split(',').map((s) => s.trim());
+          return val.split(',').map(s => s.trim());
         }
       }
       return [];
@@ -59,19 +59,24 @@ const ProductCatalogInteractive = () => {
 
     return productsData.data.map((product: any, index: number) => ({
       id: product.id.toString(),
-      slug: product.slug || product.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+      slug:
+        product.slug ||
+        product.name
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/(^-|-$)/g, ''),
       name: product.name,
       category: product.category,
       price: product.discount_price || product.price,
       originalPrice: product.price !== product.discount_price ? product.price : undefined,
       image: product.product_images?.[0] || '/assets/products/placeholder.jpg',
       alt: product.description || product.name,
-      sizes: parseArray(product.sizes),     // <--- Now parsing real sizes
-      colors: parseArray(product.colors),   // <--- Now parsing real colors
+      sizes: parseArray(product.sizes), // <--- Now parsing real sizes
+      colors: parseArray(product.colors), // <--- Now parsing real colors
       capacity: product.capacity || '500ml',
       inStock: product.stock_quantity > 0,
       rating: 4.5,
-      reviewCount: 50 + (index * 13) % 200,
+      reviewCount: 50 + ((index * 13) % 200),
       isNew: product.is_new_arrival || false,
       isBestseller: product.is_featured || false,
     }));
@@ -84,34 +89,45 @@ const ProductCatalogInteractive = () => {
 
     if (searchQuery) {
       const q = searchQuery.toLowerCase();
-      result = result.filter((p) =>
-        p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)
+      result = result.filter(
+        p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)
       );
     }
 
     if (filters.categories.length > 0) {
-      result = result.filter((p) => {
+      result = result.filter(p => {
         const productCategorySlug = p.category.toLowerCase().trim().replace(/\s+/g, '-');
-        return filters.categories.some((cat) => productCategorySlug === cat);
+        return filters.categories.some(cat => productCategorySlug === cat);
       });
     }
 
     if (filters.sizes.length > 0) {
-      result = result.filter((p) => p.sizes.some((size) => filters.sizes.includes(size)));
+      result = result.filter(p => p.sizes.some(size => filters.sizes.includes(size)));
     }
 
     if (filters.colors.length > 0) {
-      result = result.filter((p) => p.colors.some((color) => filters.colors.includes(color)));
+      result = result.filter(p => p.colors.some(color => filters.colors.includes(color)));
     }
 
-    result = result.filter((p) => p.price >= filters.priceRange[0] && p.price <= filters.priceRange[1]);
+    result = result.filter(
+      p => p.price >= filters.priceRange[0] && p.price <= filters.priceRange[1]
+    );
 
     switch (sortBy) {
-      case 'price-low':  result.sort((a, b) => a.price - b.price); break;
-      case 'price-high': result.sort((a, b) => b.price - a.price); break;
-      case 'popularity': result.sort((a, b) => b.reviewCount - a.reviewCount); break;
-      case 'newest':     result.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0)); break;
-      default: break;
+      case 'price-low':
+        result.sort((a, b) => a.price - b.price);
+        break;
+      case 'price-high':
+        result.sort((a, b) => b.price - a.price);
+        break;
+      case 'popularity':
+        result.sort((a, b) => b.reviewCount - a.reviewCount);
+        break;
+      case 'newest':
+        result.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+        break;
+      default:
+        break;
     }
 
     setFilteredProducts(result);
@@ -181,10 +197,7 @@ const ProductCatalogInteractive = () => {
             <SortControls onSortChange={(sortBy: string) => setSortBy(sortBy as SortOption)} />
           </div>
 
-          <ProductGrid
-            products={filteredProducts}
-            onAddToCart={handleAddToCart}
-          />
+          <ProductGrid products={filteredProducts} onAddToCart={handleAddToCart} />
         </div>
       </div>
     </div>

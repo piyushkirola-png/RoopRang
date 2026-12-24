@@ -70,7 +70,7 @@ export default function LoginOTPPage() {
     try {
       const result = await verifyLoginOTP({
         emailOrMobile,
-        otp
+        otp,
       }).unwrap();
 
       login(result.user, result.token);
@@ -120,8 +120,7 @@ export default function LoginOTPPage() {
           <p className="mt-2 text-mocha-grey">
             {step === 'phone'
               ? 'Quick and secure login for Indian users'
-              : `Enter the 6-digit code sent to ${emailOrMobile}`
-            }
+              : `Enter the 6-digit code sent to ${emailOrMobile}`}
           </p>
         </div>
 
@@ -139,7 +138,7 @@ export default function LoginOTPPage() {
                 type="text"
                 name="emailOrMobile"
                 value={emailOrMobile}
-                onChange={(e) => {
+                onChange={e => {
                   setEmailOrMobile(e.target.value);
                   if (error) setError('');
                 }}
@@ -180,7 +179,7 @@ export default function LoginOTPPage() {
 
                 <OTPInput
                   value={otp}
-                  onChange={(value) => {
+                  onChange={value => {
                     setOtp(value);
                     if (value.length === 6) {
                       handleVerifyOTP();
@@ -192,9 +191,7 @@ export default function LoginOTPPage() {
 
               <div className="text-center space-y-4">
                 {timer > 0 ? (
-                  <p className="text-mocha-grey">
-                    Resend OTP in {formatTime(timer)}
-                  </p>
+                  <p className="text-mocha-grey">Resend OTP in {formatTime(timer)}</p>
                 ) : (
                   <button
                     onClick={handleResendOTP}
@@ -234,6 +231,3 @@ export default function LoginOTPPage() {
     </div>
   );
 }
-
-
-

@@ -1,7 +1,6 @@
-"use client";
+'use client';
 
 import { useGetAllUsersQuery, useUpdateUserRoleMutation } from '@/store/api/usersApi';
-// ❌ REMOVED: import AdminSidebar from '../components/AdminSidebar';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import Icon from '@/components/ui/AppIcon';
 import { toast, ToastContainer } from 'react-toastify';
@@ -13,7 +12,11 @@ export default function UsersPage() {
   const [updateUserRole] = useUpdateUserRoleMutation();
   const [updatingUserId, setUpdatingUserId] = useState<number | null>(null);
 
-  const handleRoleChange = async (userId: number, currentRole: 'user' | 'admin', userName: string) => {
+  const handleRoleChange = async (
+    userId: number,
+    currentRole: 'user' | 'admin',
+    userName: string
+  ) => {
     const newRole = currentRole === 'admin' ? 'user' : 'admin';
     const action = newRole === 'admin' ? 'promote' : 'demote';
 
@@ -51,16 +54,28 @@ export default function UsersPage() {
               <table className="w-full text-sm min-w-[1000px]">
                 <thead className="bg-gray-50">
                   <tr>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">User Info</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Contact</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Role</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Joined Date</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      User Info
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Contact
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Role
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Status
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Joined Date
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Actions
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200">
-                  {users.map((user) => (
+                  {users.map(user => (
                     <tr key={user.id} className="hover:bg-gray-50 transition-colors">
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
@@ -77,18 +92,24 @@ export default function UsersPage() {
                         <div className="font-mono text-gray-600">{user.mobile}</div>
                       </td>
                       <td className="px-4 py-3">
-                        <span className={`inline-flex px-2.5 py-1 text-xs font-medium rounded-full ${user.role === 'admin'
-                            ? 'bg-purple-100 text-purple-800 border border-purple-200'
-                            : 'bg-blue-100 text-blue-800 border border-blue-200'
-                          }`}>
+                        <span
+                          className={`inline-flex px-2.5 py-1 text-xs font-medium rounded-full ${
+                            user.role === 'admin'
+                              ? 'bg-purple-100 text-purple-800 border border-purple-200'
+                              : 'bg-blue-100 text-blue-800 border border-blue-200'
+                          }`}
+                        >
                           {user.role.toUpperCase()}
                         </span>
                       </td>
                       <td className="px-4 py-3">
-                        <span className={`inline-flex px-2.5 py-1 text-xs font-medium rounded-full ${user.is_verified
-                            ? 'bg-green-100 text-green-800 border border-green-200'
-                            : 'bg-red-100 text-red-800 border border-red-200'
-                          }`}>
+                        <span
+                          className={`inline-flex px-2.5 py-1 text-xs font-medium rounded-full ${
+                            user.is_verified
+                              ? 'bg-green-100 text-green-800 border border-green-200'
+                              : 'bg-red-100 text-red-800 border border-red-200'
+                          }`}
+                        >
                           {user.is_verified ? 'Verified' : 'Unverified'}
                         </span>
                       </td>
@@ -99,10 +120,11 @@ export default function UsersPage() {
                         <button
                           onClick={() => handleRoleChange(user.id, user.role, user.full_name)}
                           disabled={updatingUserId === user.id}
-                          className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed ${user.role === 'admin'
+                          className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed ${
+                            user.role === 'admin'
                               ? 'bg-orange-50 text-orange-700 border border-orange-200 hover:bg-orange-100'
                               : 'bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100'
-                            }`}
+                          }`}
                         >
                           {updatingUserId === user.id ? (
                             <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
@@ -124,7 +146,9 @@ export default function UsersPage() {
                   <Icon name="UsersIcon" size={32} className="text-gray-400" />
                 </div>
                 <h3 className="text-lg font-medium text-gray-900">No users found</h3>
-                <p className="text-gray-500 mt-1">There are no registered users in the system yet.</p>
+                <p className="text-gray-500 mt-1">
+                  There are no registered users in the system yet.
+                </p>
               </div>
             )}
           </div>

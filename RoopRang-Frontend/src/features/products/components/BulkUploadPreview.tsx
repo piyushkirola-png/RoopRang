@@ -10,7 +10,12 @@ interface BulkUploadPreviewProps {
   isImporting: boolean;
 }
 
-export const BulkUploadPreview = ({ preview, onImport, onCancel, isImporting }: BulkUploadPreviewProps) => {
+export const BulkUploadPreview = ({
+  preview,
+  onImport,
+  onCancel,
+  isImporting,
+}: BulkUploadPreviewProps) => {
   const { total, validCount, invalidCount, preview: items } = preview;
 
   return (
@@ -35,15 +40,20 @@ export const BulkUploadPreview = ({ preview, onImport, onCancel, isImporting }: 
               <th className="px-3 py-2 text-left text-xs font-semibold text-mocha-grey">#</th>
               <th className="px-3 py-2 text-left text-xs font-semibold text-mocha-grey">Name</th>
               <th className="px-3 py-2 text-left text-xs font-semibold text-mocha-grey">Price</th>
-              <th className="px-3 py-2 text-left text-xs font-semibold text-mocha-grey">Category</th>
+              <th className="px-3 py-2 text-left text-xs font-semibold text-mocha-grey">
+                Category
+              </th>
               <th className="px-3 py-2 text-left text-xs font-semibold text-mocha-grey">Brand</th>
               <th className="px-3 py-2 text-left text-xs font-semibold text-mocha-grey">Stock</th>
               <th className="px-3 py-2 text-left text-xs font-semibold text-mocha-grey">Status</th>
             </tr>
           </thead>
           <tbody>
-            {items.slice(0, 10).map((item) => (
-              <tr key={item.row} className="border-b border-border hover:bg-soft-linen/30 transition-colors">
+            {items.slice(0, 10).map(item => (
+              <tr
+                key={item.row}
+                className="border-b border-border hover:bg-soft-linen/30 transition-colors"
+              >
                 <td className="px-3 py-2 text-mocha-grey text-xs">{item.row}</td>
                 <td className="px-3 py-2 font-medium text-espresso text-sm">
                   <span className={!item.isValid ? 'text-error' : ''}>
@@ -60,9 +70,11 @@ export const BulkUploadPreview = ({ preview, onImport, onCancel, isImporting }: 
                 <td className="px-3 py-2 text-mocha-grey">{item.product.brand || '-'}</td>
                 <td className="px-3 py-2 text-mocha-grey">{item.product.stock_quantity || 0}</td>
                 <td className="px-3 py-2">
-                  <span className={`text-xs px-2 py-1 rounded-full ${
-                    item.isValid ? 'bg-success/20 text-success' : 'bg-error/20 text-error'
-                  }`}>
+                  <span
+                    className={`text-xs px-2 py-1 rounded-full ${
+                      item.isValid ? 'bg-success/20 text-success' : 'bg-error/20 text-error'
+                    }`}
+                  >
                     {item.isValid ? 'Valid' : 'Invalid'}
                   </span>
                 </td>

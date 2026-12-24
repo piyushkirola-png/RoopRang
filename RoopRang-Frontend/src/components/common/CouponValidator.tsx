@@ -16,7 +16,7 @@ export default function CouponValidator({
   cartTotal,
   onCouponApplied,
   onCouponRemoved,
-  appliedCoupon
+  appliedCoupon,
 }: CouponValidatorProps) {
   const [couponCode, setCouponCode] = useState('');
   const [loading, setLoading] = useState(false);
@@ -86,18 +86,11 @@ export default function CouponValidator({
           <div className="flex items-center gap-2">
             <Check className="w-5 h-5 text-green-600" />
             <div>
-              <p className="font-medium text-green-800">
-                Coupon Applied: {appliedCoupon.code}
-              </p>
-              <p className="text-sm text-green-600">
-                You saved ₹{appliedCoupon.discount_amount}
-              </p>
+              <p className="font-medium text-green-800">Coupon Applied: {appliedCoupon.code}</p>
+              <p className="text-sm text-green-600">You saved ₹{appliedCoupon.discount_amount}</p>
             </div>
           </div>
-          <button
-            onClick={removeCoupon}
-            className="text-green-600 hover:text-green-800"
-          >
+          <button onClick={removeCoupon} className="text-green-600 hover:text-green-800">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -113,10 +106,10 @@ export default function CouponValidator({
           <input
             type="text"
             value={couponCode}
-            onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
+            onChange={e => setCouponCode(e.target.value.toUpperCase())}
             placeholder="Enter coupon code"
             className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#E63946] focus:border-transparent outline-none"
-            onKeyPress={(e) => e.key === 'Enter' && validateCoupon()}
+            onKeyPress={e => e.key === 'Enter' && validateCoupon()}
           />
         </div>
         <button

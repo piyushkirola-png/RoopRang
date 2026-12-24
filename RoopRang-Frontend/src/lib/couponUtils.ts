@@ -83,7 +83,7 @@ export const validateCouponClient = (
     return {
       isValid: false,
       discount: 0,
-      message: 'This coupon is not active'
+      message: 'This coupon is not active',
     };
   }
 
@@ -92,7 +92,7 @@ export const validateCouponClient = (
     return {
       isValid: false,
       discount: 0,
-      message: 'This coupon is not yet valid'
+      message: 'This coupon is not yet valid',
     };
   }
 
@@ -100,7 +100,7 @@ export const validateCouponClient = (
     return {
       isValid: false,
       discount: 0,
-      message: 'This coupon has expired'
+      message: 'This coupon has expired',
     };
   }
 
@@ -109,7 +109,7 @@ export const validateCouponClient = (
     return {
       isValid: false,
       discount: 0,
-      message: 'This coupon has reached its usage limit'
+      message: 'This coupon has reached its usage limit',
     };
   }
 
@@ -118,7 +118,7 @@ export const validateCouponClient = (
     return {
       isValid: false,
       discount: 0,
-      message: 'You have already used this coupon the maximum number of times'
+      message: 'You have already used this coupon the maximum number of times',
     };
   }
 
@@ -127,7 +127,7 @@ export const validateCouponClient = (
     return {
       isValid: false,
       discount: 0,
-      message: `Minimum order amount of ₹${coupon.minimum_amount} required`
+      message: `Minimum order amount of ₹${coupon.minimum_amount} required`,
     };
   }
 
@@ -137,7 +137,7 @@ export const validateCouponClient = (
     isValid: true,
     discount,
     message: `Coupon applied successfully! You saved ₹${discount}`,
-    coupon
+    coupon,
   };
 };
 

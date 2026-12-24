@@ -17,8 +17,7 @@ export default function AnalyticsPage() {
         <div className="flex-1 min-h-screen">
           <div className="p-6 lg:p-8 lg:pl-8 pl-16">
             <Breadcrumb />
-            <div className="mt-6">
-            </div>
+            <div className="mt-6"></div>
           </div>
         </div>
       </main>

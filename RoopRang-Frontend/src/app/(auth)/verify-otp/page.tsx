@@ -28,7 +28,7 @@ function VerifyOTPContent() {
     try {
       const result = await verifyOTPMutation({
         emailOrMobile: contact,
-        otp
+        otp,
       }).unwrap();
 
       login(result.user, result.token);
@@ -84,12 +84,8 @@ function VerifyOTPContent() {
     <div className="min-h-screen bg-soft-linen flex items-center justify-center py-12 px-4">
       <div className="max-w-md w-full space-y-8">
         <div className="text-center">
-          <h2 className="text-3xl font-heading font-bold text-espresso">
-            Verify Your Account
-          </h2>
-          <p className="mt-2 text-mocha-grey">
-            Enter the 6-digit code sent to
-          </p>
+          <h2 className="text-3xl font-heading font-bold text-espresso">Verify Your Account</h2>
+          <p className="mt-2 text-mocha-grey">Enter the 6-digit code sent to</p>
           <p className="font-medium text-espresso">{contact}</p>
         </div>
 
@@ -112,11 +108,7 @@ function VerifyOTPContent() {
                 Enter OTP
               </label>
 
-              <OTPInput
-                value={otp}
-                onChange={setOtp}
-                disabled={isVerifying}
-              />
+              <OTPInput value={otp} onChange={setOtp} disabled={isVerifying} />
 
               <button
                 onClick={handleVerifyOTP}
@@ -129,9 +121,7 @@ function VerifyOTPContent() {
 
             <div className="text-center space-y-4">
               {timer > 0 ? (
-                <p className="text-mocha-grey">
-                  Resend OTP in {formatTime(timer)}
-                </p>
+                <p className="text-mocha-grey">Resend OTP in {formatTime(timer)}</p>
               ) : (
                 <button
                   onClick={handleResendOTP}
@@ -170,18 +160,17 @@ function VerifyOTPContent() {
 
 export default function VerifyOTPPage() {
   return (
-    <Suspense fallback={
-      <div className="min-h-screen bg-soft-linen flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-olive-green mx-auto"></div>
-          <p className="mt-4 text-mocha-grey">Loading...</p>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-soft-linen flex items-center justify-center">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-olive-green mx-auto"></div>
+            <p className="mt-4 text-mocha-grey">Loading...</p>
+          </div>
         </div>
-      </div>
-    }>
+      }
+    >
       <VerifyOTPContent />
     </Suspense>
   );
 }
-
-
-

@@ -15,7 +15,7 @@ const BulkOrderModal = () => {
     name: '',
     email: '',
     number: '',
-    message: ''
+    message: '',
   });
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -43,7 +43,7 @@ const BulkOrderModal = () => {
             <Icon name="XMarkIcon" size={20} />
           </button>
         </div>
-        
+
         <div className="mb-4 rounded-lg bg-gray-50 p-3">
           <p className="text-sm text-gray-600">Product:</p>
           <p className="font-medium">{productName}</p>
@@ -55,44 +55,44 @@ const BulkOrderModal = () => {
               type="text"
               placeholder="Your Name"
               value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              onChange={e => setFormData({ ...formData, name: e.target.value })}
               className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-amber-700 focus:outline-none"
               required
             />
           </div>
-          
+
           <div>
             <input
               type="email"
               placeholder="Email Address"
               value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              onChange={e => setFormData({ ...formData, email: e.target.value })}
               className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-amber-700 focus:outline-none"
               required
             />
           </div>
-          
+
           <div>
             <input
               type="tel"
               placeholder="Phone Number"
               value={formData.number}
-              onChange={(e) => setFormData({ ...formData, number: e.target.value })}
+              onChange={e => setFormData({ ...formData, number: e.target.value })}
               className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-amber-700 focus:outline-none"
               required
             />
           </div>
-          
+
           <div>
             <textarea
               placeholder="Message (quantity, requirements, etc.)"
               value={formData.message}
-              onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+              onChange={e => setFormData({ ...formData, message: e.target.value })}
               className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-amber-700 focus:outline-none"
               rows={3}
             />
           </div>
-          
+
           <button
             type="submit"
             disabled={loading}
@@ -100,18 +100,14 @@ const BulkOrderModal = () => {
           >
             {loading ? 'Submitting...' : 'Submit Request'}
           </button>
-          
+
           {success && (
             <div className="mt-2 text-center text-sm text-green-600">
               Request submitted successfully!
             </div>
           )}
-          
-          {error && (
-            <div className="mt-2 text-center text-sm text-red-600">
-              {error}
-            </div>
-          )}
+
+          {error && <div className="mt-2 text-center text-sm text-red-600">{error}</div>}
         </form>
       </div>
     </div>

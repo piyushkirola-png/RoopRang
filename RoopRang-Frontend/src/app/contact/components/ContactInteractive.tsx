@@ -16,7 +16,9 @@ const ContactInteractive = () => {
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
@@ -46,9 +48,7 @@ const ContactInteractive = () => {
             <h1 className="font-heading text-3xl font-bold text-[#1A1A2E] sm:text-4xl lg:text-5xl">
               Get in Touch
             </h1>
-            <p className="mt-4 text-lg text-[#7A7A7A]">
-              Premium Fashion Clothing
-            </p>
+            <p className="mt-4 text-lg text-[#7A7A7A]">Premium Fashion Clothing</p>
             <p className="mt-2 text-base text-[#7A7A7A] max-w-2xl mx-auto">
               Have a question about our clothing collection, need help with an order, or looking for
               something special? We'd love to hear from you.
@@ -81,7 +81,10 @@ const ContactInteractive = () => {
               </div>
               <h3 className="mb-2 font-semibold text-[#1A1A2E]">Email Us</h3>
               <p className="text-sm text-[#7A7A7A] mb-2">We'll respond within 24 hours</p>
-              <a href="mailto:Info@RoopRang.com" className="text-[#E63946] hover:underline font-medium">
+              <a
+                href="mailto:Info@RoopRang.com"
+                className="text-[#E63946] hover:underline font-medium"
+              >
                 Info@RoopRang.com
               </a>
             </div>
@@ -93,8 +96,10 @@ const ContactInteractive = () => {
               </div>
               <h3 className="mb-2 font-semibold text-[#1A1A2E]">Visit Us</h3>
               <p className="text-sm text-[#7A7A7A]">
-                RoopRang TRADE PRIVATE LIMITED<br />
-                Shop no. 3 DDA MARKET CSC<br />
+                RoopRang TRADE PRIVATE LIMITED
+                <br />
+                Shop no. 3 DDA MARKET CSC
+                <br />
                 JAGRITI ENCLAVE SHAHDARA DELHI 110092
               </p>
             </div>
@@ -131,7 +136,8 @@ const ContactInteractive = () => {
                   <div className="flex items-center">
                     <Icon name="CheckCircleIcon" size={20} className="text-green-600 mr-2" />
                     <p className="text-sm text-green-800">
-                      Thank you! Your message has been sent successfully. We'll get back to you soon.
+                      Thank you! Your message has been sent successfully. We'll get back to you
+                      soon.
                     </p>
                   </div>
                 </div>
@@ -167,7 +173,10 @@ const ContactInteractive = () => {
 
                   {/* Email */}
                   <div>
-                    <label htmlFor="email" className="mb-2 block text-sm font-medium text-[#1A1A2E]">
+                    <label
+                      htmlFor="email"
+                      className="mb-2 block text-sm font-medium text-[#1A1A2E]"
+                    >
                       Email Address <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -186,7 +195,10 @@ const ContactInteractive = () => {
                 <div className="grid gap-4 sm:grid-cols-2">
                   {/* Phone */}
                   <div>
-                    <label htmlFor="phone" className="mb-2 block text-sm font-medium text-[#1A1A2E]">
+                    <label
+                      htmlFor="phone"
+                      className="mb-2 block text-sm font-medium text-[#1A1A2E]"
+                    >
                       Phone Number <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -203,7 +215,10 @@ const ContactInteractive = () => {
 
                   {/* Subject */}
                   <div>
-                    <label htmlFor="subject" className="mb-2 block text-sm font-medium text-[#1A1A2E]">
+                    <label
+                      htmlFor="subject"
+                      className="mb-2 block text-sm font-medium text-[#1A1A2E]"
+                    >
                       Subject <span className="text-red-500">*</span>
                     </label>
                     <select
@@ -226,7 +241,10 @@ const ContactInteractive = () => {
 
                 {/* Message */}
                 <div>
-                  <label htmlFor="message" className="mb-2 block text-sm font-medium text-[#1A1A2E]">
+                  <label
+                    htmlFor="message"
+                    className="mb-2 block text-sm font-medium text-[#1A1A2E]"
+                  >
                     Message <span className="text-red-500">*</span>
                   </label>
                   <textarea
@@ -267,31 +285,55 @@ const ContactInteractive = () => {
               <h3 className="mb-4 font-semibold text-[#1A1A2E]">Quick Answers</h3>
               <div className="space-y-3 text-sm">
                 <div className="flex items-start space-x-2">
-                  <Icon name="QuestionMarkCircleIcon" size={16} className="mt-0.5 text-[#E63946] flex-shrink-0" />
+                  <Icon
+                    name="QuestionMarkCircleIcon"
+                    size={16}
+                    className="mt-0.5 text-[#E63946] flex-shrink-0"
+                  />
                   <div>
                     <p className="font-medium text-[#1A1A2E]">What are your business hours?</p>
-                    <p className="text-[#7A7A7A]">We're available Monday to Saturday, 10 AM - 7 PM IST.</p>
+                    <p className="text-[#7A7A7A]">
+                      We're available Monday to Saturday, 10 AM - 7 PM IST.
+                    </p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-2">
-                  <Icon name="QuestionMarkCircleIcon" size={16} className="mt-0.5 text-[#E63946] flex-shrink-0" />
+                  <Icon
+                    name="QuestionMarkCircleIcon"
+                    size={16}
+                    className="mt-0.5 text-[#E63946] flex-shrink-0"
+                  />
                   <div>
                     <p className="font-medium text-[#1A1A2E]">Do you offer bulk discounts?</p>
-                    <p className="text-[#7A7A7A]">Yes! Contact us for special pricing on bulk and wholesale orders.</p>
+                    <p className="text-[#7A7A7A]">
+                      Yes! Contact us for special pricing on bulk and wholesale orders.
+                    </p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-2">
-                  <Icon name="QuestionMarkCircleIcon" size={16} className="mt-0.5 text-[#E63946] flex-shrink-0" />
+                  <Icon
+                    name="QuestionMarkCircleIcon"
+                    size={16}
+                    className="mt-0.5 text-[#E63946] flex-shrink-0"
+                  />
                   <div>
                     <p className="font-medium text-[#1A1A2E]">How long does shipping take?</p>
-                    <p className="text-[#7A7A7A]">Standard delivery takes 3-7 business days across India.</p>
+                    <p className="text-[#7A7A7A]">
+                      Standard delivery takes 3-7 business days across India.
+                    </p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-2">
-                  <Icon name="QuestionMarkCircleIcon" size={16} className="mt-0.5 text-[#E63946] flex-shrink-0" />
+                  <Icon
+                    name="QuestionMarkCircleIcon"
+                    size={16}
+                    className="mt-0.5 text-[#E63946] flex-shrink-0"
+                  />
                   <div>
                     <p className="font-medium text-[#1A1A2E]">Do you offer gift wrapping?</p>
-                    <p className="text-[#7A7A7A]">Yes! We offer premium gift wrapping for all clothing orders.</p>
+                    <p className="text-[#7A7A7A]">
+                      Yes! We offer premium gift wrapping for all clothing orders.
+                    </p>
                   </div>
                 </div>
               </div>

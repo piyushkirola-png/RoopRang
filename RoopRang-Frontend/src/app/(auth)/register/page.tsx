@@ -10,7 +10,7 @@ import { useRegisterMutation } from '../../../store/api/authApi';
 export default function RegisterPage() {
   const router = useRouter();
   const [registerMutation, { isLoading }] = useRegisterMutation();
-  
+
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -23,25 +23,25 @@ export default function RegisterPage() {
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
-    
+
     if (!formData.fullName.trim()) {
       newErrors.fullName = 'Full name is required';
     } else if (formData.fullName.trim().length < 2) {
       newErrors.fullName = 'Full name must be at least 2 characters';
     }
-    
+
     if (!formData.email.trim()) {
       newErrors.email = 'Email is required';
     } else if (!/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(formData.email)) {
       newErrors.email = 'Enter a valid email address';
     }
-    
+
     if (!formData.mobile.trim()) {
       newErrors.mobile = 'Mobile number is required';
     } else if (!/^[6-9]\d{9}$/.test(formData.mobile)) {
       newErrors.mobile = 'Enter a valid 10-digit mobile number';
     }
-    
+
     if (!formData.password) {
       newErrors.password = 'Password is required';
     } else if (formData.password.length < 8) {
@@ -49,32 +49,32 @@ export default function RegisterPage() {
     } else if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(formData.password)) {
       newErrors.password = 'Password must contain uppercase, lowercase, and number';
     }
-    
+
     if (!formData.confirmPassword) {
       newErrors.confirmPassword = 'Please confirm your password';
     } else if (formData.password !== formData.confirmPassword) {
       newErrors.confirmPassword = 'Passwords do not match';
     }
-    
+
     if (!formData.acceptTerms) {
       newErrors.acceptTerms = 'You must accept the terms and conditions';
     }
-    
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!validateForm()) return;
 
     try {
       await registerMutation(formData).unwrap();
       router.push(`/verify-otp?contact=${encodeURIComponent(formData.email)}`);
     } catch (error: any) {
-      setErrors({ 
-        general: error?.data?.message || 'Registration failed. Please try again.' 
+      setErrors({
+        general: error?.data?.message || 'Registration failed. Please try again.',
       });
     }
   };
@@ -83,9 +83,9 @@ export default function RegisterPage() {
     const { name, value, type, checked } = e.target;
     setFormData(prev => ({
       ...prev,
-      [name]: type === 'checkbox' ? checked : value
+      [name]: type === 'checkbox' ? checked : value,
     }));
-    
+
     if (errors[name]) {
       setErrors(prev => ({ ...prev, [name]: '' }));
     }
@@ -95,12 +95,8 @@ export default function RegisterPage() {
     <div className="min-h-screen bg-background flex items-center justify-center py-12 px-4">
       <div className="max-w-md w-full space-y-8">
         <div className="text-center">
-          <h2 className="text-3xl font-heading font-bold text-foreground">
-            Create Account
-          </h2>
-          <p className="mt-2 text-muted-foreground">
-            Join us for the best shopping experience
-          </p>
+          <h2 className="text-3xl font-heading font-bold text-foreground">Create Account</h2>
+          <p className="mt-2 text-muted-foreground">Join us for the best shopping experience</p>
         </div>
 
         <div className="bg-card rounded-xl shadow-elevation-3 p-8">
@@ -189,9 +185,7 @@ export default function RegisterPage() {
                   </Link>
                 </span>
               </label>
-              {errors.acceptTerms && (
-                <p className="text-sm text-error">{errors.acceptTerms}</p>
-              )}
+              {errors.acceptTerms && <p className="text-sm text-error">{errors.acceptTerms}</p>}
             </div>
 
             <button
@@ -204,8 +198,8 @@ export default function RegisterPage() {
 
             <div className="text-center">
               <span className="text-muted-foreground">Already have an account? </span>
-              <Link 
-                href="/login" 
+              <Link
+                href="/login"
                 className="text-primary hover:text-secondary font-medium transition-colors"
               >
                 Sign in
@@ -217,6 +211,3 @@ export default function RegisterPage() {
     </div>
   );
 }
-
-
-

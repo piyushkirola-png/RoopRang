@@ -1,9 +1,9 @@
-'use client'
+'use client';
 
-import { useGetBulkOrdersQuery } from '@/store/api/bulkOrdersApi'
+import { useGetBulkOrdersQuery } from '@/store/api/bulkOrdersApi';
 
 export default function BulkInquiriesPage() {
-  const { data, isLoading, error } = useGetBulkOrdersQuery()
+  const { data, isLoading, error } = useGetBulkOrdersQuery();
 
   const getStatusColor = (status: string) => {
     const colors = {
@@ -12,9 +12,9 @@ export default function BulkInquiriesPage() {
       quoted: 'bg-purple-100 text-purple-800',
       completed: 'bg-green-100 text-green-800',
       cancelled: 'bg-red-100 text-red-800',
-    }
-    return colors[status as keyof typeof colors] || 'bg-gray-100 text-gray-800'
-  }
+    };
+    return colors[status as keyof typeof colors] || 'bg-gray-100 text-gray-800';
+  };
 
   return (
     <div>
@@ -39,7 +39,7 @@ export default function BulkInquiriesPage() {
                 </tr>
               </thead>
               <tbody>
-                {data.data.map((order) => (
+                {data.data.map(order => (
                   <tr key={order.id} className="border-b hover:bg-gray-50">
                     <td className="py-3 px-4">{order.product_name}</td>
                     <td className="py-3 px-4">{order.name}</td>
@@ -51,7 +51,9 @@ export default function BulkInquiriesPage() {
                     </td>
                     <td className="py-3 px-4 max-w-xs truncate">{order.message || '-'}</td>
                     <td className="py-3 px-4">
-                      <span className={`px-2 py-1 rounded-full text-xs ${getStatusColor(order.status)}`}>
+                      <span
+                        className={`px-2 py-1 rounded-full text-xs ${getStatusColor(order.status)}`}
+                      >
                         {order.status}
                       </span>
                     </td>
@@ -66,5 +68,5 @@ export default function BulkInquiriesPage() {
         )}
       </div>
     </div>
-  )
+  );
 }

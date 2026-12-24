@@ -25,10 +25,11 @@ const getPriorityStyles = (priority: string) => {
 export default function NotificationsPage() {
   const { data, isLoading, isError, refetch } = useGetUserNotificationsQuery({ limit: 100 });
   const [markAsRead, { isLoading: isMarkingRead }] = useMarkUserNotificationAsReadMutation();
-  const [markAllAsRead, { isLoading: isMarkingAllRead }] = useMarkAllUserNotificationsAsReadMutation();
+  const [markAllAsRead, { isLoading: isMarkingAllRead }] =
+    useMarkAllUserNotificationsAsReadMutation();
 
   const notifications = data?.notifications ?? [];
-  const unreadCount = notifications.filter((notification) => !notification.is_read).length;
+  const unreadCount = notifications.filter(notification => !notification.is_read).length;
 
   const handleMarkAsRead = async (id: number) => {
     await markAsRead(id).unwrap();
@@ -61,9 +62,7 @@ export default function NotificationsPage() {
       </div>
 
       <div className="bg-white rounded-2xl shadow-elevation-1 border border-border overflow-hidden">
-        {isLoading && (
-          <div className="p-6 text-mocha-grey text-sm">Loading notifications...</div>
-        )}
+        {isLoading && <div className="p-6 text-mocha-grey text-sm">Loading notifications...</div>}
 
         {!isLoading && notifications.length === 0 && (
           <div className="p-10 text-center">
@@ -83,7 +82,7 @@ export default function NotificationsPage() {
 
         {!isLoading && notifications.length > 0 && (
           <div className="divide-y divide-border">
-            {notifications.map((notification) => (
+            {notifications.map(notification => (
               <article
                 key={notification.id}
                 className={`p-4 md:p-5 transition-colors ${

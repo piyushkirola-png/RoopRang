@@ -20,16 +20,11 @@ export default function TestImagesPage() {
   return (
     <div className="container mx-auto px-4 py-8">
       <h1 className="text-2xl font-bold mb-2 text-[#1A1A2E]">📸 Test Category Images</h1>
-      <p className="text-sm text-[#7A7A7A] mb-6">
-        ✅ = Image found, ❌ = Image missing
-      </p>
+      <p className="text-sm text-[#7A7A7A] mb-6">✅ = Image found, ❌ = Image missing</p>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
-        {categories.map((cat) => (
-          <div 
-            key={cat.name} 
-            className="border rounded-lg p-3 text-center bg-white shadow-sm"
-          >
+        {categories.map(cat => (
+          <div key={cat.name} className="border rounded-lg p-3 text-center bg-white shadow-sm">
             <div className="w-full h-32 relative rounded-lg overflow-hidden bg-[#F0EDEA]">
               {/* Try using Next.js Image component */}
               <Image
@@ -38,7 +33,7 @@ export default function TestImagesPage() {
                 width={200}
                 height={128}
                 className="w-full h-full object-cover"
-                onError={(e) => {
+                onError={e => {
                   // Show fallback if image fails
                   const target = e.target as HTMLImageElement;
                   target.style.display = 'none';
@@ -72,8 +67,8 @@ export default function TestImagesPage() {
       </div>
 
       <div className="mt-6">
-        <Link 
-          href="/" 
+        <Link
+          href="/"
           className="inline-flex items-center gap-2 text-[#E63946] hover:text-[#D45A15] transition-colors"
         >
           ← Back to Home

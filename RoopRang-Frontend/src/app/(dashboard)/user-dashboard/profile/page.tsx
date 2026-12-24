@@ -17,7 +17,7 @@ export default function ProfilePage() {
     email: user?.email || '',
     mobile: user?.mobile || '',
   });
-  
+
   const [imagePreview, setImagePreview] = useState<string | null>(null);
 
   // Update form data when user changes
@@ -78,12 +78,12 @@ export default function ProfilePage() {
             <div className="relative">
               <div className="w-32 h-32 rounded-full overflow-hidden bg-gray-100 border-4 border-[#E63946]">
                 {imagePreview ? (
-                  <Image 
-                    src={imagePreview} 
-                    alt="Profile" 
-                    width={128} 
-                    height={128} 
-                    className="object-cover w-full h-full" 
+                  <Image
+                    src={imagePreview}
+                    alt="Profile"
+                    width={128}
+                    height={128}
+                    className="object-cover w-full h-full"
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-[#E63946] text-white text-4xl font-bold">
@@ -94,7 +94,12 @@ export default function ProfilePage() {
               {isEditing && (
                 <label className="absolute bottom-1 right-1 bg-[#E63946] text-[#1A1A2E] p-2.5 rounded-full cursor-pointer hover:bg-[#D45A15] transition shadow-lg">
                   <Icon name="CameraIcon" size={18} />
-                  <input type="file" accept="image/*" onChange={handleImageChange} className="hidden" />
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleImageChange}
+                    className="hidden"
+                  />
                 </label>
               )}
             </div>
@@ -108,7 +113,7 @@ export default function ProfilePage() {
               <input
                 type="text"
                 value={formData.fullName}
-                onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                onChange={e => setFormData({ ...formData, fullName: e.target.value })}
                 disabled={!isEditing}
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#E63946] focus:border-transparent disabled:bg-gray-50 disabled:text-gray-600 transition"
               />
@@ -119,7 +124,7 @@ export default function ProfilePage() {
               <input
                 type="email"
                 value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                onChange={e => setFormData({ ...formData, email: e.target.value })}
                 disabled={!isEditing}
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#E63946] focus:border-transparent disabled:bg-gray-50 disabled:text-gray-600 transition"
               />
@@ -130,7 +135,7 @@ export default function ProfilePage() {
               <input
                 type="tel"
                 value={formData.mobile}
-                onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
+                onChange={e => setFormData({ ...formData, mobile: e.target.value })}
                 disabled={!isEditing}
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#E63946] focus:border-transparent disabled:bg-gray-50 disabled:text-gray-600 transition"
               />

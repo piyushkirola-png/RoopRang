@@ -61,7 +61,7 @@ export default function CouponsPage() {
     activeCoupons: 0,
     expiredCoupons: 0,
     totalUsage: 0,
-    totalDiscountGiven: 0
+    totalDiscountGiven: 0,
   });
 
   const [formData, setFormData] = useState<CouponFormData>({
@@ -77,7 +77,7 @@ export default function CouponsPage() {
     applicable_to: 'all',
     applicable_ids: [],
     start_date: '',
-    end_date: ''
+    end_date: '',
   });
 
   useEffect(() => {
@@ -96,9 +96,9 @@ export default function CouponsPage() {
 
       const response = await fetch(`${config.apiUrl}/admin/coupons`, {
         headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        }
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
       });
 
       if (response.status === 401) {
@@ -134,21 +134,23 @@ export default function CouponsPage() {
 
       const response = await fetch(`${config.apiUrl}/admin/coupon/stats`, {
         headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        }
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
       });
 
       if (response.ok) {
         const data = await response.json();
         if (data.success) {
-          setStats(data.data || {
-            totalCoupons: 0,
-            activeCoupons: 0,
-            expiredCoupons: 0,
-            totalUsage: 0,
-            totalDiscountGiven: 0
-          });
+          setStats(
+            data.data || {
+              totalCoupons: 0,
+              activeCoupons: 0,
+              expiredCoupons: 0,
+              totalUsage: 0,
+              totalDiscountGiven: 0,
+            }
+          );
         }
       }
     } catch (error) {
@@ -174,15 +176,17 @@ export default function CouponsPage() {
         method,
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
+          Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify(formData),
       });
 
       const data = await response.json();
 
       if (data.success) {
-        toast.success(editingCoupon ? 'Coupon updated successfully!' : 'Coupon created successfully!');
+        toast.success(
+          editingCoupon ? 'Coupon updated successfully!' : 'Coupon created successfully!'
+        );
         fetchCoupons();
         fetchStats();
         resetForm();
@@ -203,9 +207,9 @@ export default function CouponsPage() {
       const response = await fetch(`${config.apiUrl}/admin/coupon/${id}`, {
         method: 'DELETE',
         headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        }
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
       });
 
       const data = await response.json();
@@ -237,7 +241,7 @@ export default function CouponsPage() {
       applicable_to: 'all',
       applicable_ids: [],
       start_date: '',
-      end_date: ''
+      end_date: '',
     });
     setEditingCoupon(null);
     setShowForm(false);
@@ -257,7 +261,7 @@ export default function CouponsPage() {
       applicable_to: coupon.applicable_to || 'all',
       applicable_ids: coupon.applicable_ids || [],
       start_date: coupon.start_date ? coupon.start_date.split('T')[0] : '',
-      end_date: coupon.end_date ? coupon.end_date.split('T')[0] : ''
+      end_date: coupon.end_date ? coupon.end_date.split('T')[0] : '',
     });
     setEditingCoupon(coupon);
     setShowForm(true);
@@ -265,20 +269,29 @@ export default function CouponsPage() {
 
   const getTypeIcon = (type: string) => {
     switch (type) {
-      case 'percentage': return <Percent className="w-4 h-4" />;
-      case 'fixed': return <DollarSign className="w-4 h-4" />;
-      case 'free_shipping': return <Truck className="w-4 h-4" />;
-      case 'buy_x_get_y': return <Gift className="w-4 h-4" />;
-      default: return <Percent className="w-4 h-4" />;
+      case 'percentage':
+        return <Percent className="w-4 h-4" />;
+      case 'fixed':
+        return <DollarSign className="w-4 h-4" />;
+      case 'free_shipping':
+        return <Truck className="w-4 h-4" />;
+      case 'buy_x_get_y':
+        return <Gift className="w-4 h-4" />;
+      default:
+        return <Percent className="w-4 h-4" />;
     }
   };
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'active': return 'bg-green-100 text-green-800';
-      case 'inactive': return 'bg-gray-100 text-gray-800';
-      case 'expired': return 'bg-red-100 text-red-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'active':
+        return 'bg-green-100 text-green-800';
+      case 'inactive':
+        return 'bg-gray-100 text-gray-800';
+      case 'expired':
+        return 'bg-red-100 text-red-800';
+      default:
+        return 'bg-gray-100 text-gray-800';
     }
   };
 
@@ -372,7 +385,9 @@ export default function CouponsPage() {
                     <input
                       type="text"
                       value={formData.code}
-                      onChange={(e) => setFormData({ ...formData, code: e.target.value.toUpperCase() })}
+                      onChange={e =>
+                        setFormData({ ...formData, code: e.target.value.toUpperCase() })
+                      }
                       className="w-full p-2 border rounded-lg text-sm"
                       required
                       placeholder="e.g., SUMMER25"
@@ -383,7 +398,7 @@ export default function CouponsPage() {
                     <input
                       type="text"
                       value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      onChange={e => setFormData({ ...formData, name: e.target.value })}
                       className="w-full p-2 border rounded-lg text-sm"
                       required
                       placeholder="e.g., Summer Sale 25% Off"
@@ -394,7 +409,7 @@ export default function CouponsPage() {
                     <label className="block text-sm font-medium mb-1">Description</label>
                     <textarea
                       value={formData.description}
-                      onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                      onChange={e => setFormData({ ...formData, description: e.target.value })}
                       className="w-full p-2 border rounded-lg text-sm"
                       rows={2}
                       placeholder="Brief description of the coupon"
@@ -406,7 +421,7 @@ export default function CouponsPage() {
                       <label className="block text-sm font-medium mb-1">Type *</label>
                       <select
                         value={formData.type}
-                        onChange={(e) => setFormData({ ...formData, type: e.target.value as any })}
+                        onChange={e => setFormData({ ...formData, type: e.target.value as any })}
                         className="w-full p-2 border rounded-lg text-sm"
                       >
                         <option value="percentage">Percentage</option>
@@ -422,7 +437,9 @@ export default function CouponsPage() {
                       <input
                         type="number"
                         value={formData.value}
-                        onChange={(e) => setFormData({ ...formData, value: parseFloat(e.target.value) || 0 })}
+                        onChange={e =>
+                          setFormData({ ...formData, value: parseFloat(e.target.value) || 0 })
+                        }
                         className="w-full p-2 border rounded-lg text-sm"
                         required
                         min="0"
@@ -436,7 +453,12 @@ export default function CouponsPage() {
                       <input
                         type="number"
                         value={formData.minimum_amount}
-                        onChange={(e) => setFormData({ ...formData, minimum_amount: parseFloat(e.target.value) || 0 })}
+                        onChange={e =>
+                          setFormData({
+                            ...formData,
+                            minimum_amount: parseFloat(e.target.value) || 0,
+                          })
+                        }
                         className="w-full p-2 border rounded-lg text-sm"
                         min="0"
                       />
@@ -446,7 +468,12 @@ export default function CouponsPage() {
                       <input
                         type="number"
                         value={formData.maximum_discount}
-                        onChange={(e) => setFormData({ ...formData, maximum_discount: parseFloat(e.target.value) || 0 })}
+                        onChange={e =>
+                          setFormData({
+                            ...formData,
+                            maximum_discount: parseFloat(e.target.value) || 0,
+                          })
+                        }
                         className="w-full p-2 border rounded-lg text-sm"
                         min="0"
                       />
@@ -459,7 +486,9 @@ export default function CouponsPage() {
                       <input
                         type="number"
                         value={formData.usage_limit}
-                        onChange={(e) => setFormData({ ...formData, usage_limit: parseInt(e.target.value) || 0 })}
+                        onChange={e =>
+                          setFormData({ ...formData, usage_limit: parseInt(e.target.value) || 0 })
+                        }
                         className="w-full p-2 border rounded-lg text-sm"
                         min="0"
                       />
@@ -469,7 +498,9 @@ export default function CouponsPage() {
                       <input
                         type="number"
                         value={formData.user_limit}
-                        onChange={(e) => setFormData({ ...formData, user_limit: parseInt(e.target.value) || 1 })}
+                        onChange={e =>
+                          setFormData({ ...formData, user_limit: parseInt(e.target.value) || 1 })
+                        }
                         className="w-full p-2 border rounded-lg text-sm"
                         min="1"
                       />
@@ -482,7 +513,7 @@ export default function CouponsPage() {
                       <input
                         type="date"
                         value={formData.start_date}
-                        onChange={(e) => setFormData({ ...formData, start_date: e.target.value })}
+                        onChange={e => setFormData({ ...formData, start_date: e.target.value })}
                         className="w-full p-2 border rounded-lg text-sm"
                         required
                       />
@@ -492,7 +523,7 @@ export default function CouponsPage() {
                       <input
                         type="date"
                         value={formData.end_date}
-                        onChange={(e) => setFormData({ ...formData, end_date: e.target.value })}
+                        onChange={e => setFormData({ ...formData, end_date: e.target.value })}
                         className="w-full p-2 border rounded-lg text-sm"
                         required
                       />
@@ -532,12 +563,14 @@ export default function CouponsPage() {
                   <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Value</th>
                   <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Usage</th>
                   <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Status</th>
-                  <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Valid Until</th>
+                  <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                    Valid Until
+                  </th>
                   <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
-                {coupons.map((coupon) => {
+                {coupons.map(coupon => {
                   const isExpired = new Date(coupon.end_date) < new Date();
                   const currentStatus = isExpired ? 'expired' : coupon.status;
 
@@ -558,7 +591,9 @@ export default function CouponsPage() {
                         {coupon.used_count}/{coupon.usage_limit || '∞'}
                       </td>
                       <td className="px-4 py-3 text-sm">
-                        <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(currentStatus)}`}>
+                        <span
+                          className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(currentStatus)}`}
+                        >
                           {currentStatus}
                         </span>
                       </td>

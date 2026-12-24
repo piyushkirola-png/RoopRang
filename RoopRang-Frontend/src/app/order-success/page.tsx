@@ -54,22 +54,15 @@ function OrderSuccessContent() {
   let address: any = {};
   if (order?.address) {
     try {
-      address =
-        typeof order.address === 'string'
-          ? JSON.parse(order.address)
-          : order.address;
+      address = typeof order.address === 'string' ? JSON.parse(order.address) : order.address;
     } catch {
       address = {};
     }
   }
 
-  const orderNumber = order
-    ? `ORD-${String(order.id).padStart(3, '0')}`
-    : fallbackData.orderNumber;
+  const orderNumber = order ? `ORD-${String(order.id).padStart(3, '0')}` : fallbackData.orderNumber;
   const total = order ? Number(order.total) : fallbackData.total;
-  const paymentMethod = order
-    ? order.payment_method
-    : fallbackData.paymentMethod;
+  const paymentMethod = order ? order.payment_method : fallbackData.paymentMethod;
   const status = order ? order.status : 'pending';
   const items = order?.items || [];
 
@@ -88,25 +81,21 @@ function OrderSuccessContent() {
             <h1 className="text-3xl font-bold text-white font-heading">
               Order Placed Successfully! 🎉
             </h1>
-            <p className="text-green-100 mt-2">
-              Thank you for shopping with RoopRang
-            </p>
+            <p className="text-green-100 mt-2">Thank you for shopping with RoopRang</p>
           </div>
 
           <div className="p-8">
             {/* Order Number */}
             <div className="bg-gray-50 rounded-xl p-4 mb-6 text-center">
               <p className="text-sm text-gray-500">Order Number</p>
-              <p className="text-2xl font-bold text-gray-800 font-mono">
-                #{orderNumber}
-              </p>
+              <p className="text-2xl font-bold text-gray-800 font-mono">#{orderNumber}</p>
               <p className="text-xs text-gray-400 mt-1">Order ID: {orderId}</p>
             </div>
 
             {isError && (
               <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-3 mb-6 text-sm text-yellow-800">
-                We couldn't refresh full order details right now, but your
-                order was placed successfully.
+                We couldn't refresh full order details right now, but your order was placed
+                successfully.
               </div>
             )}
 
@@ -115,9 +104,7 @@ function OrderSuccessContent() {
               <div className="flex justify-between items-center border-b border-gray-100 pb-3">
                 <span className="text-gray-600">Payment Method</span>
                 <span className="font-medium text-gray-800 capitalize">
-                  {paymentMethod === 'cod'
-                    ? 'Cash on Delivery'
-                    : paymentMethod}
+                  {paymentMethod === 'cod' ? 'Cash on Delivery' : paymentMethod}
                 </span>
               </div>
               <div className="flex justify-between items-center border-b border-gray-100 pb-3">
@@ -141,9 +128,7 @@ function OrderSuccessContent() {
                   <Icon name="MapPinIcon" size={18} />
                   Delivering To
                 </h3>
-                <p className="text-sm text-gray-700 font-medium">
-                  {address.name}
-                </p>
+                <p className="text-sm text-gray-700 font-medium">{address.name}</p>
                 <p className="text-sm text-gray-600">{address.phone}</p>
                 <p className="text-sm text-gray-600 mt-1">
                   {address.address_line1 || address.addressLine1}
@@ -165,10 +150,7 @@ function OrderSuccessContent() {
                 </h3>
                 <ul className="space-y-3">
                   {items.map((item: any, idx: number) => (
-                    <li
-                      key={idx}
-                      className="flex justify-between items-center text-sm"
-                    >
+                    <li key={idx} className="flex justify-between items-center text-sm">
                       <div>
                         <p className="text-gray-800 font-medium">
                           {item.product_name || item.name}
@@ -194,12 +176,10 @@ function OrderSuccessContent() {
                     className="text-blue-600 flex-shrink-0 mt-0.5"
                   />
                   <div>
-                    <p className="text-sm font-medium text-blue-800">
-                      Cash on Delivery
-                    </p>
+                    <p className="text-sm font-medium text-blue-800">Cash on Delivery</p>
                     <p className="text-sm text-blue-700">
-                      Please keep the exact amount ready for delivery. Our
-                      delivery partner will collect the payment.
+                      Please keep the exact amount ready for delivery. Our delivery partner will
+                      collect the payment.
                     </p>
                   </div>
                 </div>
@@ -268,8 +248,7 @@ function OrderSuccessContent() {
 
           <div className="bg-gray-50 px-8 py-4 text-center border-t border-gray-100">
             <p className="text-xs text-gray-400">
-              A confirmation email with your invoice has been sent to your
-              registered email address.
+              A confirmation email with your invoice has been sent to your registered email address.
             </p>
             <p className="text-xs text-gray-400 mt-1">
               Need help?{' '}

@@ -19,9 +19,7 @@ const BulkPricingCalculator = ({ pricingTiers, basePrice }: BulkPricingCalculato
   const [calculatorQty, setCalculatorQty] = useState(100);
 
   const calculatePrice = (qty: number): { total: number; perUnit: number; savings: number } => {
-    const tier = pricingTiers.find(
-      (t) => qty >= t.minQty && (t.maxQty === null || qty <= t.maxQty)
-    );
+    const tier = pricingTiers.find(t => qty >= t.minQty && (t.maxQty === null || qty <= t.maxQty));
 
     const pricePerUnit = tier ? tier.pricePerUnit : basePrice;
     const total = pricePerUnit * qty;
@@ -38,12 +36,8 @@ const BulkPricingCalculator = ({ pricingTiers, basePrice }: BulkPricingCalculato
         <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4">
           <Icon name="CalculatorIcon" size={32} className="text-blue-600" />
         </div>
-        <h3 className="text-2xl font-bold text-gray-900 mb-2">
-          Bulk Pricing Calculator
-        </h3>
-        <p className="text-gray-600">
-          Calculate savings on bulk orders
-        </p>
+        <h3 className="text-2xl font-bold text-gray-900 mb-2">Bulk Pricing Calculator</h3>
+        <p className="text-gray-600">Calculate savings on bulk orders</p>
       </div>
 
       <div className="grid lg:grid-cols-2 gap-8">
@@ -51,13 +45,11 @@ const BulkPricingCalculator = ({ pricingTiers, basePrice }: BulkPricingCalculato
         <div className="space-y-6">
           {/* Quantity Input */}
           <div>
-            <label className="block text-sm font-semibold text-gray-900 mb-3">
-              Enter Quantity
-            </label>
+            <label className="block text-sm font-semibold text-gray-900 mb-3">Enter Quantity</label>
             <input
               type="number"
               value={calculatorQty}
-              onChange={(e) => setCalculatorQty(parseInt(e.target.value) || 0)}
+              onChange={e => setCalculatorQty(parseInt(e.target.value) || 0)}
               className="w-full text-2xl font-bold text-center rounded-lg border-2 border-gray-200 bg-gray-50 px-4 py-4 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               min="1"
             />
@@ -93,7 +85,9 @@ const BulkPricingCalculator = ({ pricingTiers, basePrice }: BulkPricingCalculato
           <h4 className="text-lg font-bold text-gray-900 mb-4">Bulk Pricing Tiers:</h4>
           <div className="space-y-3">
             {pricingTiers.map((tier, index) => {
-              const isActive = calculatorQty >= tier.minQty && (tier.maxQty === null || calculatorQty <= tier.maxQty);
+              const isActive =
+                calculatorQty >= tier.minQty &&
+                (tier.maxQty === null || calculatorQty <= tier.maxQty);
               return (
                 <div
                   key={index}
@@ -105,10 +99,11 @@ const BulkPricingCalculator = ({ pricingTiers, basePrice }: BulkPricingCalculato
                 >
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className={`font-semibold ${
-                        isActive ? 'text-blue-900' : 'text-gray-900'
-                      }`}>
-                        {tier.minQty}{tier.maxQty ? `-${tier.maxQty}` : '+'} units
+                      <span
+                        className={`font-semibold ${isActive ? 'text-blue-900' : 'text-gray-900'}`}
+                      >
+                        {tier.minQty}
+                        {tier.maxQty ? `-${tier.maxQty}` : '+'} units
                       </span>
                       {tier.discount > 0 && (
                         <span className="ml-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
@@ -116,9 +111,11 @@ const BulkPricingCalculator = ({ pricingTiers, basePrice }: BulkPricingCalculato
                         </span>
                       )}
                     </div>
-                    <span className={`text-xl font-bold ${
-                      isActive ? 'text-blue-600' : 'text-gray-700'
-                    }`}>
+                    <span
+                      className={`text-xl font-bold ${
+                        isActive ? 'text-blue-600' : 'text-gray-700'
+                      }`}
+                    >
                       ₹{tier.pricePerUnit.toLocaleString('en-IN')}
                     </span>
                   </div>
@@ -133,6 +130,3 @@ const BulkPricingCalculator = ({ pricingTiers, basePrice }: BulkPricingCalculato
 };
 
 export default BulkPricingCalculator;
-
-
-

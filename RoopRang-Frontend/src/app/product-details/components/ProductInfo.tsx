@@ -61,14 +61,16 @@ const ProductInfo = ({
 
   const packingQty = getPackingQty(packingStandard);
 
-  const [selectedVariant, setSelectedVariant] = useState<ProductVariant | undefined>(initialSelectedVariant || variants[0]);
+  const [selectedVariant, setSelectedVariant] = useState<ProductVariant | undefined>(
+    initialSelectedVariant || variants[0]
+  );
   const [quantity, setQuantity] = useState(packingQty);
   const [isWishlisted, setIsWishlisted] = useState(false);
 
-  const uniqueSizes = Array.from(new Set(variants.map((v) => v.size)));
+  const uniqueSizes = Array.from(new Set(variants.map(v => v.size)));
   const uniqueColors = Array.from(
-    new Set(variants.map((v) => JSON.stringify({ color: v.color, hex: v.colorHex })))
-  ).map((str) => JSON.parse(str));
+    new Set(variants.map(v => JSON.stringify({ color: v.color, hex: v.colorHex })))
+  ).map(str => JSON.parse(str));
 
   const [selectedSize, setSelectedSize] = useState(selectedVariant?.size || '');
   const [selectedColor, setSelectedColor] = useState(selectedVariant?.color || '');
@@ -90,7 +92,7 @@ const ProductInfo = ({
 
   const handleSizeChange = (size: string) => {
     setSelectedSize(size);
-    const newVariant = variants.find((v) => v.size === size && v.color === selectedColor);
+    const newVariant = variants.find(v => v.size === size && v.color === selectedColor);
     if (newVariant) {
       setSelectedVariant(newVariant);
       setQuantity(newVariant.minOrderQty);
@@ -100,7 +102,7 @@ const ProductInfo = ({
 
   const handleColorChange = (color: string) => {
     setSelectedColor(color);
-    const newVariant = variants.find((v) => v.size === selectedSize && v.color === color);
+    const newVariant = variants.find(v => v.size === selectedSize && v.color === color);
     if (newVariant) {
       setSelectedVariant(newVariant);
       setQuantity(newVariant.minOrderQty);
@@ -118,7 +120,11 @@ const ProductInfo = ({
       adjustedQuantity = Math.round(newQuantity / packingQty) * packingQty;
     }
 
-    if (selectedVariant && adjustedQuantity >= packingQty && adjustedQuantity <= selectedVariant.stock) {
+    if (
+      selectedVariant &&
+      adjustedQuantity >= packingQty &&
+      adjustedQuantity <= selectedVariant.stock
+    ) {
       setQuantity(adjustedQuantity);
     } else if (selectedVariant && adjustedQuantity < packingQty) {
       setQuantity(packingQty);
@@ -172,7 +178,10 @@ const ProductInfo = ({
   };
 
   const discountPercentage = selectedVariant?.originalPrice
-    ? Math.round(((selectedVariant.originalPrice - selectedVariant.price) / selectedVariant.originalPrice) * 100)
+    ? Math.round(
+        ((selectedVariant.originalPrice - selectedVariant.price) / selectedVariant.originalPrice) *
+          100
+      )
     : 0;
 
   return (
@@ -187,9 +196,7 @@ const ProductInfo = ({
         </div>
 
         {/* Product Title */}
-        <h1 className="text-2xl font-bold text-foreground lg:text-3xl">
-          {productName}
-        </h1>
+        <h1 className="text-2xl font-bold text-foreground lg:text-3xl">{productName}</h1>
 
         {/* Rating & Reviews */}
         <div className="flex items-center space-x-4">
@@ -204,9 +211,7 @@ const ProductInfo = ({
               />
             ))}
           </div>
-          <span className="text-sm font-medium">
-            {rating.toFixed(1)}
-          </span>
+          <span className="text-sm font-medium">{rating.toFixed(1)}</span>
           <span className="text-sm text-muted-foreground">
             ({reviewCount.toLocaleString('en-IN')} reviews)
           </span>
@@ -234,7 +239,9 @@ const ProductInfo = ({
         {/* Stock Status */}
         <div className="flex items-center space-x-2">
           <Icon
-            name={(selectedVariant?.stock || 0) > 10 ? 'CheckCircleIcon' : 'ExclamationTriangleIcon'}
+            name={
+              (selectedVariant?.stock || 0) > 10 ? 'CheckCircleIcon' : 'ExclamationTriangleIcon'
+            }
             size={18}
             variant="solid"
             className={(selectedVariant?.stock || 0) > 10 ? 'text-green-600' : 'text-orange-500'}
@@ -251,18 +258,17 @@ const ProductInfo = ({
       <div className="flex flex-wrap items-center gap-6">
         {/* Size Selection */}
         <div className="flex items-center gap-3">
-          <label className="text-base font-semibold text-foreground whitespace-nowrap">
-            Size:
-          </label>
+          <label className="text-base font-semibold text-foreground whitespace-nowrap">Size:</label>
           <div className="flex items-center gap-2">
-            {uniqueSizes.map((size) => (
+            {uniqueSizes.map(size => (
               <button
                 key={size}
                 onClick={() => handleSizeChange(size)}
-                className={`min-w-[70px] rounded-lg border-2 px-5 py-2.5 text-sm font-semibold transition-all hover:scale-105 ${selectedSize === size
-                  ? 'border-primary bg-primary text-white shadow-lg'
-                  : 'border-gray-300 bg-white text-gray-700 hover:border-primary hover:shadow-md'
-                  }`}
+                className={`min-w-[70px] rounded-lg border-2 px-5 py-2.5 text-sm font-semibold transition-all hover:scale-105 ${
+                  selectedSize === size
+                    ? 'border-primary bg-primary text-white shadow-lg'
+                    : 'border-gray-300 bg-white text-gray-700 hover:border-primary hover:shadow-md'
+                }`}
               >
                 {size}
               </button>
@@ -276,14 +282,15 @@ const ProductInfo = ({
             Color:
           </label>
           <div className="flex items-center gap-2">
-            {uniqueColors.map((colorObj) => (
+            {uniqueColors.map(colorObj => (
               <button
                 key={colorObj.color}
                 onClick={() => handleColorChange(colorObj.color)}
-                className={`rounded-full border-2 p-1 transition-all hover:scale-110 ${selectedColor === colorObj.color
-                  ? 'border-primary shadow-lg ring-4 ring-primary/20'
-                  : 'border-gray-300 hover:border-gray-400 hover:shadow-md'
-                  }`}
+                className={`rounded-full border-2 p-1 transition-all hover:scale-110 ${
+                  selectedColor === colorObj.color
+                    ? 'border-primary shadow-lg ring-4 ring-primary/20'
+                    : 'border-gray-300 hover:border-gray-400 hover:shadow-md'
+                }`}
               >
                 <div
                   className="h-8 w-8 rounded-full border-2 border-white shadow-sm"
@@ -300,7 +307,9 @@ const ProductInfo = ({
       <div className="flex flex-wrap items-center gap-6">
         {/* Quantity Selector */}
         <div className="flex items-center gap-3">
-          <label className="text-base font-semibold text-foreground whitespace-nowrap">Quantity</label>
+          <label className="text-base font-semibold text-foreground whitespace-nowrap">
+            Quantity
+          </label>
           <div className="flex items-center rounded-lg border-2 border-gray-300 bg-white shadow-sm">
             <button
               onClick={() => handleQuantityChange(quantity - packingQty)}
@@ -313,7 +322,7 @@ const ProductInfo = ({
               type="number"
               value={quantity}
               step={packingQty}
-              onChange={(e) => handleQuantityChange(parseInt(e.target.value) || packingQty)}
+              onChange={e => handleQuantityChange(parseInt(e.target.value) || packingQty)}
               className="h-12 w-20 border-x-2 border-gray-300 bg-transparent text-center font-medium text-foreground focus:outline-none"
               min={packingQty}
               max={selectedVariant?.stock || 999}
@@ -333,13 +342,13 @@ const ProductInfo = ({
           <div className="flex items-center gap-3 rounded-xl bg-blue-50 px-4 py-2.5 border-2 border-dashed border-blue-200">
             <div className="flex items-center gap-2">
               <Icon name="BoxIcon" size={20} className="text-primary" />
-              <span className="text-sm font-bold text-foreground uppercase tracking-wide whitespace-nowrap">Packing Standard</span>
+              <span className="text-sm font-bold text-foreground uppercase tracking-wide whitespace-nowrap">
+                Packing Standard
+              </span>
             </div>
             <span className="text-base font-bold text-primary">{packingStandard}</span>
           </div>
         )}
-
-        
 
         {/* Wishlist Button */}
         <button
@@ -357,7 +366,8 @@ const ProductInfo = ({
       </div>
 
       <span className="text-xs text-muted-foreground block">
-        {packingQty > 1 ? `Packed in ${packingQty}s` : `Min: 1`} | Max: {selectedVariant?.stock || 999}
+        {packingQty > 1 ? `Packed in ${packingQty}s` : `Min: 1`} | Max:{' '}
+        {selectedVariant?.stock || 999}
       </span>
 
       {/* Buy Now and Add to Cart in Row */}
@@ -396,6 +406,3 @@ const ProductInfo = ({
 };
 
 export default ProductInfo;
-
-
-

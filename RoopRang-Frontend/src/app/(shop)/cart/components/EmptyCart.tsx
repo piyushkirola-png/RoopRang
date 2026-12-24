@@ -18,13 +18,13 @@ interface EmptyCartProps {
 }
 
 export default function EmptyCart({ recentProducts }: EmptyCartProps) {
-const categories = [
-  { name: 'Women\'s Wear', icon: 'ShoppingBagIcon', path: '/products/' },
-  { name: 'Men\'s Wear', icon: 'UserIcon', path: '/products/' },
-  { name: 'Dresses', icon: 'SparklesIcon', path: '/products/' },
-  { name: 'Ethnic Wear', icon: 'SunIcon', path: '/products/' },
-  { name: 'Accessories', icon: 'GlassesIcon', path: '/products/' },
-];
+  const categories = [
+    { name: "Women's Wear", icon: 'ShoppingBagIcon', path: '/products/' },
+    { name: "Men's Wear", icon: 'UserIcon', path: '/products/' },
+    { name: 'Dresses', icon: 'SparklesIcon', path: '/products/' },
+    { name: 'Ethnic Wear', icon: 'SunIcon', path: '/products/' },
+    { name: 'Accessories', icon: 'GlassesIcon', path: '/products/' },
+  ];
 
   return (
     <div className="mx-auto max-w-4xl py-12 text-center">
@@ -56,7 +56,7 @@ const categories = [
           Browse by Category
         </h3>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          {categories.map((category) => (
+          {categories.map(category => (
             <Link
               key={category.name}
               href={category.path}
@@ -78,7 +78,7 @@ const categories = [
             Recently Viewed Products
           </h3>
           <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
-            {recentProducts.map((product) => (
+            {recentProducts.map(product => (
               <Link
                 key={product.id}
                 href={`/product/${product.slug}`}
@@ -107,6 +107,3 @@ const categories = [
     </div>
   );
 }
-
-
-

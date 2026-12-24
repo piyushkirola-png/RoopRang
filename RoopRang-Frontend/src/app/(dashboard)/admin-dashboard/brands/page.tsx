@@ -3,7 +3,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import Breadcrumb from '@/components/common/Breadcrumb';
-// ❌ REMOVED: import AdminSidebar from '../components/AdminSidebar';
 import { config } from '@/config/env';
 
 interface Brand {
@@ -15,18 +14,24 @@ interface Brand {
   created_at: string;
 }
 
+const API_BASE = config.apiUrl || '';
+
 export default function BrandsPage() {
   const [brands, setBrands] = useState<Brand[]>([]);
   const [showForm, setShowForm] = useState(false);
-  const [formData, setFormData] = useState({ name: '', image: null as File | null, status: 'active' });
+  const [formData, setFormData] = useState({
+    name: '',
+    image: null as File | null,
+    status: 'active',
+  });
   const [editingId, setEditingId] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
 
   const fetchBrands = useCallback(async () => {
     try {
       const token = localStorage.getItem('auth_token');
-      const response = await fetch(`${config.apiUrl}/admin/brands`, {
-        headers: { 'Authorization': `Bearer ${token}` }
+      const response = await fetch(`${API_BASE}/admin/brands`, {
+        headers: { Authorization: `Bearer ${token}` },
       });
       const data = await response.json();
       if (response.ok) setBrands(data.brands);
@@ -50,9 +55,7 @@ export default function BrandsPage() {
         return;
       }
 
-      const url = editingId
-        ? `${config.apiUrl}/admin/brand/${editingId}`
-        : `${config.apiUrl}/admin/brand`;
+      const url = editingId ? `${API_BASE}/admin/brand/${editingId}` : `${API_BASE}/admin/brand`;
 
       const formDataToSend = new FormData();
       formDataToSend.append('name', formData.name);
@@ -64,9 +67,9 @@ export default function BrandsPage() {
       const response = await fetch(url, {
         method: editingId ? 'PUT' : 'POST',
         headers: {
-          'Authorization': `Bearer ${token}`
+          Authorization: `Bearer ${token}`,
         },
-        body: formDataToSend
+        body: formDataToSend,
       });
 
       if (response.ok) {
@@ -91,9 +94,9 @@ export default function BrandsPage() {
 
     try {
       const token = localStorage.getItem('auth_token');
-      const response = await fetch(`${config.apiUrl}/admin/brand/${id}`, {
+      const response = await fetch(`${API_BASE}/admin/brand/${id}`, {
         method: 'DELETE',
-        headers: { 'Authorization': `Bearer ${token}` }
+        headers: { Authorization: `Bearer ${token}` },
       });
 
       if (response.ok) fetchBrands();
@@ -133,7 +136,7 @@ export default function BrandsPage() {
                 <input
                   type="text"
                   value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  onChange={e => setFormData({ ...formData, name: e.target.value })}
                   className="w-full p-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-espresso"
                   required
                 />
@@ -143,7 +146,7 @@ export default function BrandsPage() {
                 <input
                   type="file"
                   accept="image/*"
-                  onChange={(e) => setFormData({ ...formData, image: e.target.files?.[0] || null })}
+                  onChange={e => setFormData({ ...formData, image: e.target.files?.[0] || null })}
                   className="w-full p-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-espresso"
                 />
               </div>
@@ -151,7 +154,9 @@ export default function BrandsPage() {
                 <label className="block text-sm font-medium mb-2">Status</label>
                 <select
                   value={formData.status}
-                  onChange={(e) => setFormData({ ...formData, status: e.target.value as 'active' | 'inactive' })}
+                  onChange={e =>
+                    setFormData({ ...formData, status: e.target.value as 'active' | 'inactive' })
+                  }
                   className="w-full p-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-espresso"
                 >
                   <option value="active">Active</option>
@@ -186,21 +191,35 @@ export default function BrandsPage() {
             <table className="min-w-[800px] sm:min-w-full w-full">
               <thead className="bg-gray-50">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Image</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Created</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Name
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Image
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Status
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Created
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Actions
+                  </th>
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-gray-200">
-                {brands.map((brand) => (
+                {brands.map(brand => (
                   <tr key={brand.id}>
                     <td className="px-6 py-4 whitespace-nowrap font-medium">{brand.name}</td>
                     <td className="px-6 py-4">
                       {brand.image && brand.image.trim() ? (
                         <Image
-                          src={brand.image.startsWith('http') ? brand.image : `${config.apiUrl.replace('/api', '')}${brand.image}`}
+                          src={
+                            brand.image.startsWith('http')
+                              ? brand.image
+                              : `${API_BASE.replace('/api', '')}${brand.image}`
+                          }
                           alt={brand.name}
                           width={48}
                           height={48}
@@ -211,8 +230,13 @@ export default function BrandsPage() {
                       )}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <span className={`px-2 py-1 text-xs rounded-full ${brand.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
-                        }`}>
+                      <span
+                        className={`px-2 py-1 text-xs rounded-full ${
+                          brand.status === 'active'
+                            ? 'bg-green-100 text-green-800'
+                            : 'bg-red-100 text-red-800'
+                        }`}
+                      >
                         {brand.status}
                       </span>
                     </td>

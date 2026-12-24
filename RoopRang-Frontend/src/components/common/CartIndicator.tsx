@@ -14,7 +14,7 @@ interface CartItem {
 
 const CartIndicator = () => {
   const [isCartPreviewOpen, setIsCartPreviewOpen] = useState(false);
-  
+
   // Mock cart data - in real app, this would come from context/state management
   const cartItems: CartItem[] = [
     {
@@ -57,10 +57,7 @@ const CartIndicator = () => {
 
       {isCartPreviewOpen && (
         <>
-          <div
-            className="fixed inset-0 z-[150]"
-            onClick={() => setIsCartPreviewOpen(false)}
-          />
+          <div className="fixed inset-0 z-[150]" onClick={() => setIsCartPreviewOpen(false)} />
           <div className="absolute right-0 top-full z-[200] mt-2 w-80 rounded-md bg-popover shadow-elevation-3 transition-smooth">
             <div className="border-b border-border p-4">
               <h3 className="font-heading text-lg font-semibold text-popover-foreground">
@@ -74,7 +71,7 @@ const CartIndicator = () => {
             {cartItems.length > 0 ? (
               <>
                 <div className="max-h-64 overflow-y-auto">
-                  {cartItems.map((item) => (
+                  {cartItems.map(item => (
                     <div
                       key={item.id}
                       className="flex items-center space-x-3 border-b border-border p-4 transition-smooth hover:bg-muted"
@@ -84,7 +81,7 @@ const CartIndicator = () => {
                           src={item.image}
                           alt={item.name}
                           className="h-full w-full object-cover"
-                          onError={(e) => {
+                          onError={e => {
                             e.currentTarget.src = '/assets/images/no_image.png';
                           }}
                         />
@@ -93,9 +90,7 @@ const CartIndicator = () => {
                         <p className="text-sm font-medium text-popover-foreground truncate">
                           {item.name}
                         </p>
-                        <p className="caption text-muted-foreground">
-                          Qty: {item.quantity}
-                        </p>
+                        <p className="caption text-muted-foreground">Qty: {item.quantity}</p>
                         <p className="data-text text-sm font-medium text-primary">
                           ₹{item.price * item.quantity}
                         </p>
@@ -106,9 +101,7 @@ const CartIndicator = () => {
 
                 <div className="border-t border-border p-4">
                   <div className="mb-3 flex items-center justify-between">
-                    <span className="text-sm font-medium text-popover-foreground">
-                      Subtotal:
-                    </span>
+                    <span className="text-sm font-medium text-popover-foreground">Subtotal:</span>
                     <span className="data-text text-lg font-semibold text-primary">
                       ₹{cartTotal}
                     </span>
@@ -131,7 +124,11 @@ const CartIndicator = () => {
               </>
             ) : (
               <div className="p-8 text-center">
-                <Icon name="ShoppingCartIcon" size={48} className="mx-auto mb-3 text-muted-foreground" />
+                <Icon
+                  name="ShoppingCartIcon"
+                  size={48}
+                  className="mx-auto mb-3 text-muted-foreground"
+                />
                 <p className="text-sm text-muted-foreground">Your cart is empty</p>
                 <Link
                   href="/products"
@@ -150,6 +147,3 @@ const CartIndicator = () => {
 };
 
 export default CartIndicator;
-
-
-

@@ -3,7 +3,7 @@ import type { RootState } from '../store';
 
 export const blogApi = createApi({
   reducerPath: 'blogApi',
-  baseQuery: fetchBaseQuery({ 
+  baseQuery: fetchBaseQuery({
     baseUrl: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api',
     prepareHeaders: (headers, { getState }) => {
       let token = (getState() as RootState).auth?.token;
@@ -17,21 +17,21 @@ export const blogApi = createApi({
     },
   }),
   tagTypes: ['Blog'],
-  endpoints: (builder) => ({
+  endpoints: builder => ({
     getBlogs: builder.query({
-      query: (status) => `/blogs${status ? `?status=${status}` : ''}`,
+      query: status => `/blogs${status ? `?status=${status}` : ''}`,
       providesTags: ['Blog'],
     }),
     getBlog: builder.query({
-      query: (id) => `/blogs/${id}`,
+      query: id => `/blogs/${id}`,
       providesTags: ['Blog'],
     }),
     getBlogBySlug: builder.query({
-      query: (slug) => `/blogs/slug/${slug}`,
+      query: slug => `/blogs/slug/${slug}`,
       providesTags: ['Blog'],
     }),
     createBlog: builder.mutation({
-      query: (formData) => ({
+      query: formData => ({
         url: '/blogs',
         method: 'POST',
         body: formData,
@@ -47,7 +47,7 @@ export const blogApi = createApi({
       invalidatesTags: ['Blog'],
     }),
     deleteBlog: builder.mutation({
-      query: (id) => ({
+      query: id => ({
         url: `/blogs/${id}`,
         method: 'DELETE',
       }),
@@ -56,4 +56,11 @@ export const blogApi = createApi({
   }),
 });
 
-export const { useGetBlogsQuery, useGetBlogQuery, useGetBlogBySlugQuery, useCreateBlogMutation, useUpdateBlogMutation, useDeleteBlogMutation } = blogApi;
+export const {
+  useGetBlogsQuery,
+  useGetBlogQuery,
+  useGetBlogBySlugQuery,
+  useCreateBlogMutation,
+  useUpdateBlogMutation,
+  useDeleteBlogMutation,
+} = blogApi;

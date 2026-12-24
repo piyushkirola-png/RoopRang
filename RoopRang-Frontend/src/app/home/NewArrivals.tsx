@@ -1,112 +1,152 @@
 'use client';
 
-import Link from 'next/link';
 import Image from 'next/image';
-import { useGetProductsQuery } from '@/store/api/productsApi';
+import Link from 'next/link';
+
+const GRID_PRODUCTS = [
+  {
+    image: '/assets/images/new-arrivals/new-arrivals-1.webp',
+    title: 'printed sweatshirt',
+    price: 1680,
+    mrp: 3799,
+    slug: 'women-apparel',
+  },
+  {
+    image: '/assets/images/new-arrivals/new-arrivals-2.webp',
+    title: 'printed sweatshirt',
+    price: 1680,
+    mrp: 3799,
+    slug: 'women-apparel',
+  },
+  {
+    image: '/assets/images/new-arrivals/new-arrivals-3.png',
+    title: 'printed sweatshirt',
+    price: 1680,
+    mrp: 3799,
+    slug: 'women-apparel',
+  },
+  {
+    image: '/assets/images/new-arrivals/new-arrivals-4.jpg',
+    title: 'printed sweatshirt',
+    price: 1580,
+    mrp: 3799,
+    slug: 'women-apparel',
+  },
+  {
+    image: '/assets/images/new-arrivals/new-arrivals-5.jpg',
+    title: 'printed sweatshirt',
+    price: 1580,
+    mrp: 3799,
+    slug: 'women-apparel',
+  },
+  {
+    image: '/assets/images/new-arrivals/new-arrivals-6.jpg',
+    title: 'printed sweatshirt',
+    price: 1580,
+    mrp: 3799,
+    slug: 'women-apparel',
+  },
+];
 
 const NewArrivals = () => {
-  const { data: productsData, isLoading } = useGetProductsQuery({});
-
-  const newProducts = (productsData?.data || [])
-    .filter((p: any) => p.is_new_arrival === 1 || p.is_new_arrival === true)
-    .slice(0, 6);
-
-  const displayProducts =
-    newProducts.length > 0 ? newProducts : (productsData?.data || []).slice(0, 6);
-
-  if (isLoading) {
-    return (
-      <section className="py-10 md:py-14 bg-white">
-        <div className="container mx-auto px-4">
-          <h2 className="font-heading text-2xl md:text-3xl font-bold text-[#1A1A2E] mb-6">
-            New Arrivals
-          </h2>
-          <div className="text-center text-[#7A7A7A] py-12">Loading...</div>
-        </div>
-      </section>
-    );
-  }
-
-  if (displayProducts.length === 0) return null;
-
   return (
-    <section className="py-10 md:py-14 bg-white">
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="font-heading text-2xl md:text-3xl font-bold text-[#1A1A2E]">
-            New Arrivals
-          </h2>
-          <Link
-            href="/products"
-            className="text-sm font-medium text-[#E63946] hover:text-[#D45A15] transition-colors"
-          >
-            View All →
-          </Link>
-        </div>
+    <section
+      className="relative w-full overflow-hidden bg-[#161F30] pt-14 md:pt-20 pb-10 md:pb-12"
+      style={{
+        backgroundImage: 'url(/assets/images/new-arrivals/new-arrivals-bg.webp)',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+      }}
+    >
+      {/* Reduced left/right space */}
+      <div className="mx-auto max-w-[1350px] px-2 md:px-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          {/* LEFT COLUMN */}
+          <div className="lg:col-span-5">
+            {/* Gold Offer Text */}
+            <p className="font-serif italic text-2xl md:text-3xl lg:text-4xl text-[#E6D7A3] leading-snug">
+              cosy sweatshirts · any 2 for
+            </p>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6">
-          {displayProducts.map((product: any) => {
-            let images: string[] = [];
-            if (Array.isArray(product.product_images)) {
-              images = product.product_images;
-            } else if (typeof product.product_images === 'string') {
-              try {
-                const parsed = JSON.parse(product.product_images || '[]');
-                images = Array.isArray(parsed) ? parsed : [];
-              } catch {
-                images = [];
-              }
-            }
-            const image = images[0] || '/assets/images/placeholder-product.jpg';
+            <p className="font-serif italic text-2xl md:text-3xl lg:text-4xl text-[#E6D7A3] mb-2">
+              ₹1,500
+            </p>
 
-            const price =
-              Number(product.discount_price) &&
-              Number(product.discount_price) < Number(product.price)
-                ? Number(product.discount_price)
-                : Number(product.price);
+            <h2 className="font-heading text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight mb-7">
+              2 FOR ₹1500
+            </h2>
 
-            const originalPrice =
-              Number(product.discount_price) &&
-              Number(product.discount_price) < Number(product.price)
-                ? Number(product.price)
-                : null;
+            {/* Feature Image */}
+            <Link href="/products/women-apparel" className="group block relative max-w-lg">
+              <div className="relative w-full aspect-[4/5] overflow-hidden rounded bg-white/5">
+                <Image
+                  src="/assets/images/new-arrivals/new-arrivals-7.webp"
+                  alt="the alia auntie sweatshirt"
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 1024px) 100vw, 35vw"
+                />
 
-            const slug =
-              product.slug ||
-              String(product.name || '')
-                .toLowerCase()
-                .replace(/[^a-z0-9]+/g, '-')
-                .replace(/(^-|-$)/g, '');
-
-            return (
-              <Link key={product.id} href={`/product/${slug}`} className="group flex flex-col items-center text-center">
-                {/* OVAL image wrapper */}
-                <div className="relative w-full aspect-[3/4] overflow-hidden rounded-full bg-[#F0EDEA] shadow-sm group-hover:shadow-lg transition-shadow">
-                  <Image
-                    src={image}
-                    alt={product.name}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 16vw"
-                  />
-                </div>
-                <h3 className="mt-3 text-sm font-semibold text-[#1A1A2E] group-hover:text-[#E63946] transition-colors line-clamp-1">
-                  {product.name}
-                </h3>
-                <p className="text-xs text-[#7A7A7A]">{product.category}</p>
-                <div className="flex items-center gap-2 mt-0.5">
-                  <span className="text-sm font-semibold text-[#1A1A2E]">
-                    ₹{price.toLocaleString('en-IN')}
+                {/* Bottom Overlay Text */}
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 flex items-end justify-between">
+                  <span className="text-xs md:text-sm font-medium text-white">
+                    the alia auntie sweatshirt
                   </span>
-                  {originalPrice && (
-                    <span className="text-xs text-[#7A7A7A] line-through">
-                      ₹{originalPrice.toLocaleString('en-IN')}
-                    </span>
-                  )}
+
+                  <span className="text-xs md:text-sm font-bold text-white">₹1,680</span>
                 </div>
+              </div>
+            </Link>
+          </div>
+
+          {/* RIGHT COLUMN — wider cards */}
+          <div className="lg:col-span-7">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-5 md:gap-x-7 gap-y-7">
+              {GRID_PRODUCTS.map((item, idx) => (
+                <Link
+                  key={idx}
+                  href={`/products/${item.slug}`}
+                  className="group block w-full max-w-[260px] mx-auto"
+                >
+                  <div className="relative w-full aspect-[3/4] overflow-hidden rounded bg-white/5">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      sizes="(max-width: 640px) 45vw, 24vw"
+                    />
+                  </div>
+
+                  {/* Product Title */}
+                  <p className="mt-2 text-xs md:text-sm font-medium text-white line-clamp-1">
+                    {item.title}
+                  </p>
+
+                  {/* Price + MRP */}
+                  <div className="mt-1 flex items-baseline gap-1.5">
+                    <span className="text-xs md:text-sm font-bold text-white">
+                      ₹{item.price.toLocaleString('en-IN')}
+                    </span>
+
+                    <span className="text-[11px] md:text-xs text-white/50 line-through">
+                      ₹{item.mrp.toLocaleString('en-IN')}
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+            {/* CTA Button */}
+            <div className="mt-7">
+              <Link
+                href="/products"
+                className="inline-flex items-center justify-center rounded-full bg-[#F4E3A1] px-7 py-3 text-sm font-bold text-[#111111] transition-all duration-300 hover:bg-[#e6d27a] hover:scale-105"
+              >
+                shop the offer
               </Link>
-            );
-          })}
+            </div>
+          </div>
         </div>
       </div>
     </section>

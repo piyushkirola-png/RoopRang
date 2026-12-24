@@ -18,16 +18,22 @@ export interface FilterState {
 }
 
 const FilterPanel = ({ onFilterChange, productCount, initialFilters }: FilterPanelProps) => {
-  const [filters, setFilters] = useState<FilterState>(initialFilters || {
-    categories: [],
-    sizes: [],
-    colors: [],
-    capacityRange: [0, 10000],
-    priceRange: [0, 5000],
-  });
+  const [filters, setFilters] = useState<FilterState>(
+    initialFilters || {
+      categories: [],
+      sizes: [],
+      colors: [],
+      capacityRange: [0, 10000],
+      priceRange: [0, 5000],
+    }
+  );
 
-  const [categories, setCategories] = useState<Array<{ id: string; name: string; slug: string; image: string }>>([]);
-  const [brands, setBrands] = useState<Array<{ id: string; name: string; slug: string; image: string }>>([]);
+  const [categories, setCategories] = useState<
+    Array<{ id: string; name: string; slug: string; image: string }>
+  >([]);
+  const [brands, setBrands] = useState<
+    Array<{ id: string; name: string; slug: string; image: string }>
+  >([]);
   const [loading, setLoading] = useState(true);
 
   const initialCategoriesKey = initialFilters?.categories.join(',') || '';
@@ -44,14 +50,16 @@ const FilterPanel = ({ onFilterChange, productCount, initialFilters }: FilterPan
       try {
         const [categoriesRes, brandsRes] = await Promise.all([
           fetch(`${config.apiUrl}/categories`),
-          fetch(`${config.apiUrl}/brands`)
+          fetch(`${config.apiUrl}/brands`),
         ]);
         const categoriesData = await categoriesRes.json();
         const brandsData = await brandsRes.json();
-        
-        const activeCategories = (categoriesData.categories || []).filter((c: any) => c.status === 'active');
+
+        const activeCategories = (categoriesData.categories || []).filter(
+          (c: any) => c.status === 'active'
+        );
         const activeBrands = (brandsData.brands || []).filter((b: any) => b.status === 'active');
-        
+
         setCategories(activeCategories);
         setBrands(activeBrands);
       } catch (error) {
@@ -65,9 +73,9 @@ const FilterPanel = ({ onFilterChange, productCount, initialFilters }: FilterPan
 
   const toggleCategory = (categoryId: string) => {
     const newCategories = filters.categories.includes(categoryId)
-      ? filters.categories.filter((c) => c !== categoryId)
+      ? filters.categories.filter(c => c !== categoryId)
       : [...filters.categories, categoryId];
-    
+
     const newFilters = { ...filters, categories: newCategories };
     setFilters(newFilters);
     onFilterChange(newFilters);
@@ -91,7 +99,7 @@ const FilterPanel = ({ onFilterChange, productCount, initialFilters }: FilterPan
     onFilterChange(resetFilters);
   };
 
-  const hasActiveFilters = 
+  const hasActiveFilters =
     filters.categories.length > 0 ||
     filters.sizes.length > 0 ||
     filters.colors.length > 0 ||
@@ -105,12 +113,8 @@ const FilterPanel = ({ onFilterChange, productCount, initialFilters }: FilterPan
       {/* Filter Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="font-heading text-lg font-semibold text-foreground">
-            Filters
-          </h2>
-          <p className="caption text-muted-foreground">
-            {productCount} products found
-          </p>
+          <h2 className="font-heading text-lg font-semibold text-foreground">Filters</h2>
+          <p className="caption text-muted-foreground">{productCount} products found</p>
         </div>
         {hasActiveFilters && (
           <button
@@ -132,7 +136,7 @@ const FilterPanel = ({ onFilterChange, productCount, initialFilters }: FilterPan
           </div>
         ) : categories.length > 0 ? (
           <div className="space-y-2">
-            {categories.map((category) => (
+            {categories.map(category => (
               <label
                 key={category.id}
                 className="flex cursor-pointer items-center gap-3 hover:opacity-80"
@@ -162,7 +166,7 @@ const FilterPanel = ({ onFilterChange, productCount, initialFilters }: FilterPan
           </div>
         ) : brands.length > 0 ? (
           <div className="space-y-2">
-            {brands.map((brand) => (
+            {brands.map(brand => (
               <label
                 key={brand.id}
                 className="flex cursor-pointer items-center gap-3 hover:opacity-80"
@@ -184,15 +188,13 @@ const FilterPanel = ({ onFilterChange, productCount, initialFilters }: FilterPan
 
       {/* Price Range (Lowest to Highest) */}
       <div className="space-y-3">
-        <h3 className="text-sm font-medium text-foreground">
-          Price Range (₹)
-        </h3>
+        <h3 className="text-sm font-medium text-foreground">Price Range (₹)</h3>
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <input
               type="number"
               value={filters.priceRange[0]}
-              onChange={(e) => updatePriceRange(Number(e.target.value), filters.priceRange[1])}
+              onChange={e => updatePriceRange(Number(e.target.value), filters.priceRange[1])}
               className="w-24 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground"
               placeholder="Min"
             />
@@ -200,14 +202,12 @@ const FilterPanel = ({ onFilterChange, productCount, initialFilters }: FilterPan
             <input
               type="number"
               value={filters.priceRange[1]}
-              onChange={(e) => updatePriceRange(filters.priceRange[0], Number(e.target.value))}
+              onChange={e => updatePriceRange(filters.priceRange[0], Number(e.target.value))}
               className="w-24 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground"
               placeholder="Max"
             />
           </div>
-          <p className="caption text-muted-foreground">
-            Filter products by price range
-          </p>
+          <p className="caption text-muted-foreground">Filter products by price range</p>
         </div>
       </div>
     </div>

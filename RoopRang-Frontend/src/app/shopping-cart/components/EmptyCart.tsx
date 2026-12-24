@@ -55,7 +55,7 @@ export default function EmptyCart({ recentProducts }: EmptyCartProps) {
           Browse by Category 1
         </h3>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          {categories.map((category) => (
+          {categories.map(category => (
             <Link
               key={category.name}
               href={category.path}
@@ -77,7 +77,7 @@ export default function EmptyCart({ recentProducts }: EmptyCartProps) {
             Recently Viewed Products
           </h3>
           <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
-            {recentProducts.map((product) => (
+            {recentProducts.map(product => (
               <Link
                 key={product.id}
                 href={`/product-details?id=${product.id}`}
@@ -106,6 +106,3 @@ export default function EmptyCart({ recentProducts }: EmptyCartProps) {
     </div>
   );
 }
-
-
-

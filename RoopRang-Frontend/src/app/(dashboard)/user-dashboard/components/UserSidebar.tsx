@@ -14,15 +14,17 @@ const UserSidebar = () => {
   const menuGroups = [
     {
       groupName: 'DASHBOARD',
-      items: [
-        { title: 'Dashboard', icon: 'ChartBarIcon', href: '/user-dashboard' },
-      ],
+      items: [{ title: 'Dashboard', icon: 'ChartBarIcon', href: '/user-dashboard' }],
     },
     {
       groupName: 'MY ORDERS',
       items: [
         { title: 'All Orders', icon: 'ShoppingBagIcon', href: '/user-dashboard/orders' },
-        { title: 'Bulk Inquiries', icon: 'ChatBubbleLeftRightIcon', href: '/user-dashboard/bulk-inquiries' },
+        {
+          title: 'Bulk Inquiries',
+          icon: 'ChatBubbleLeftRightIcon',
+          href: '/user-dashboard/bulk-inquiries',
+        },
       ],
     },
     {
@@ -44,7 +46,12 @@ const UserSidebar = () => {
       items: [
         { title: 'My Coupons', icon: 'TicketIcon', href: '/user-dashboard/coupons' },
         { title: 'My Reviews & Ratings', icon: 'StarIcon', href: '/user-dashboard/reviews' },
-        { title: 'All Notifications', icon: 'BellIcon', href: '/user-dashboard/notifications', badge: unreadData?.count },
+        {
+          title: 'All Notifications',
+          icon: 'BellIcon',
+          href: '/user-dashboard/notifications',
+          badge: unreadData?.count,
+        },
         { title: 'My Wishlist', icon: 'HeartIcon', href: '/user-dashboard/wishlist' },
       ],
     },
@@ -74,17 +81,19 @@ const UserSidebar = () => {
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`group flex items-center space-x-2 px-3 py-2 rounded-lg transition-all duration-200 relative ${isActive
-                        ? 'bg-primary text-primary-foreground shadow-elevation-1'
-                        : 'text-mocha-grey hover:bg-soft-linen hover:text-espresso hover:shadow-elevation-1'
-                        }`}
+                      className={`group flex items-center space-x-2 px-3 py-2 rounded-lg transition-all duration-200 relative ${
+                        isActive
+                          ? 'bg-primary text-primary-foreground shadow-elevation-1'
+                          : 'text-mocha-grey hover:bg-soft-linen hover:text-espresso hover:shadow-elevation-1'
+                      }`}
                     >
                       {isActive && (
                         <div className="absolute -left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-primary-foreground rounded-r-full" />
                       )}
                       <div
-                        className={`p-1 rounded-md transition-colors ${isActive ? 'bg-primary-foreground/20' : 'group-hover:bg-primary/10'
-                          }`}
+                        className={`p-1 rounded-md transition-colors ${
+                          isActive ? 'bg-primary-foreground/20' : 'group-hover:bg-primary/10'
+                        }`}
                       >
                         <Icon name={item.icon as any} size={14} />
                       </div>

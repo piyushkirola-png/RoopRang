@@ -52,16 +52,13 @@ export const updateBulkOrderStatus = createAsyncThunk(
   }
 );
 
-export const fetchBulkOrders = createAsyncThunk(
-  'bulkOrder/fetchAll',
-  async () => {
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/bulk-orders`);
-    if (!response.ok) {
-      throw new Error('Failed to fetch bulk orders');
-    }
-    return await response.json();
+export const fetchBulkOrders = createAsyncThunk('bulkOrder/fetchAll', async () => {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/bulk-orders`);
+  if (!response.ok) {
+    throw new Error('Failed to fetch bulk orders');
   }
-);
+  return await response.json();
+});
 
 export const submitBulkOrder = createAsyncThunk(
   'bulkOrder/submit',
@@ -86,19 +83,19 @@ const bulkOrderSlice = createSlice({
   name: 'bulkOrder',
   initialState,
   reducers: {
-    resetBulkOrder: (state) => {
+    resetBulkOrder: state => {
       state.loading = false;
       state.success = false;
       state.error = null;
     },
   },
-  extraReducers: (builder) => {
+  extraReducers: builder => {
     builder
-      .addCase(submitBulkOrder.pending, (state) => {
+      .addCase(submitBulkOrder.pending, state => {
         state.loading = true;
         state.error = null;
       })
-      .addCase(submitBulkOrder.fulfilled, (state) => {
+      .addCase(submitBulkOrder.fulfilled, state => {
         state.loading = false;
         state.success = true;
       })
@@ -106,7 +103,7 @@ const bulkOrderSlice = createSlice({
         state.loading = false;
         state.error = action.error.message || 'Failed to submit bulk order';
       })
-      .addCase(fetchBulkOrders.pending, (state) => {
+      .addCase(fetchBulkOrders.pending, state => {
         state.fetchLoading = true;
         state.error = null;
       })

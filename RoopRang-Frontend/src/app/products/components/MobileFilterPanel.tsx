@@ -10,7 +10,11 @@ interface MobileFilterPanelProps {
   initialFilters?: FilterState;
 }
 
-const MobileFilterPanel = ({ onFilterChange, productCount, initialFilters }: MobileFilterPanelProps) => {
+const MobileFilterPanel = ({
+  onFilterChange,
+  productCount,
+  initialFilters,
+}: MobileFilterPanelProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const handleFilterChange = (_filters: FilterState) => {
@@ -38,9 +42,7 @@ const MobileFilterPanel = ({ onFilterChange, productCount, initialFilters }: Mob
           <div className="fixed bottom-0 left-0 top-0 z-[300] flex sm:w-1/2 flex-col bg-card shadow-xl lg:hidden">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-border p-4">
-              <h2 className="font-heading text-lg font-semibold text-card-foreground">
-                Filters
-              </h2>
+              <h2 className="font-heading text-lg font-semibold text-card-foreground">Filters</h2>
               <button
                 onClick={() => setIsOpen(false)}
                 className="text-muted-foreground transition-smooth hover:text-foreground"

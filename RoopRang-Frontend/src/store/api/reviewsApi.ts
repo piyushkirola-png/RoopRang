@@ -6,7 +6,7 @@ export const reviewsApi = createApi({
   reducerPath: 'reviewsApi',
   baseQuery: fetchBaseQuery({
     baseUrl: API_URL,
-    prepareHeaders: (headers) => {
+    prepareHeaders: headers => {
       const token = localStorage.getItem('auth_token');
       if (token) {
         headers.set('Authorization', `Bearer ${token}`);
@@ -15,9 +15,9 @@ export const reviewsApi = createApi({
     },
   }),
   tagTypes: ['Reviews'],
-  endpoints: (builder) => ({
+  endpoints: builder => ({
     createReview: builder.mutation({
-      query: (reviewData) => ({
+      query: reviewData => ({
         url: '/reviews',
         method: 'POST',
         body: reviewData,
@@ -25,7 +25,7 @@ export const reviewsApi = createApi({
       invalidatesTags: ['Reviews'],
     }),
     getProductReviews: builder.query({
-      query: (productId) => `/reviews/${productId}`,
+      query: productId => `/reviews/${productId}`,
       providesTags: ['Reviews'],
     }),
     getUserReviews: builder.query<any, void>({
@@ -35,4 +35,5 @@ export const reviewsApi = createApi({
   }),
 });
 
-export const { useCreateReviewMutation, useGetProductReviewsQuery, useGetUserReviewsQuery } = reviewsApi;
+export const { useCreateReviewMutation, useGetProductReviewsQuery, useGetUserReviewsQuery } =
+  reviewsApi;

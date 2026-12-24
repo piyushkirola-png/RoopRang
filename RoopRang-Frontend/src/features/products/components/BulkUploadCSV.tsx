@@ -11,7 +11,12 @@ interface BulkUploadCSVProps {
   isPreviewing: boolean;
 }
 
-export const BulkUploadCSV = ({ onUpload, onPreview, isUploading, isPreviewing }: BulkUploadCSVProps) => {
+export const BulkUploadCSV = ({
+  onUpload,
+  onPreview,
+  isUploading,
+  isPreviewing,
+}: BulkUploadCSVProps) => {
   const [file, setFile] = useState<File | null>(null);
   const [dragActive, setDragActive] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -98,8 +103,9 @@ export const BulkUploadCSV = ({ onUpload, onPreview, isUploading, isPreviewing }
 
       {/* Drag & Drop Area */}
       <div
-        className={`border-2 border-dashed rounded-lg p-8 text-center transition-all ${dragActive ? 'border-secondary bg-secondary/5' : 'border-border hover:border-secondary/50'
-          }`}
+        className={`border-2 border-dashed rounded-lg p-8 text-center transition-all ${
+          dragActive ? 'border-secondary bg-secondary/5' : 'border-border hover:border-secondary/50'
+        }`}
         onDragEnter={handleDrag}
         onDragLeave={handleDrag}
         onDragOver={handleDrag}

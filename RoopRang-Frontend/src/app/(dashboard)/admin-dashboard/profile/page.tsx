@@ -95,7 +95,12 @@ export default function AdminProfilePage() {
               {isEditing && (
                 <label className="absolute bottom-1 right-1 bg-[#E63946] text-[#1A1A2E] p-2.5 rounded-full cursor-pointer hover:bg-[#D45A15] transition shadow-lg">
                   <Icon name="CameraIcon" size={18} />
-                  <input type="file" accept="image/*" onChange={handleImageChange} className="hidden" />
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleImageChange}
+                    className="hidden"
+                  />
                 </label>
               )}
             </div>
@@ -109,7 +114,7 @@ export default function AdminProfilePage() {
               <input
                 type="text"
                 value={formData.fullName}
-                onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                onChange={e => setFormData({ ...formData, fullName: e.target.value })}
                 disabled={!isEditing}
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#E63946] focus:border-transparent disabled:bg-gray-50 disabled:text-gray-600 transition"
               />
@@ -120,7 +125,7 @@ export default function AdminProfilePage() {
               <input
                 type="email"
                 value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                onChange={e => setFormData({ ...formData, email: e.target.value })}
                 disabled={!isEditing}
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#E63946] focus:border-transparent disabled:bg-gray-50 disabled:text-gray-600 transition"
               />
@@ -131,7 +136,7 @@ export default function AdminProfilePage() {
               <input
                 type="tel"
                 value={formData.mobile}
-                onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
+                onChange={e => setFormData({ ...formData, mobile: e.target.value })}
                 disabled={!isEditing}
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#E63946] focus:border-transparent disabled:bg-gray-50 disabled:text-gray-600 transition"
               />

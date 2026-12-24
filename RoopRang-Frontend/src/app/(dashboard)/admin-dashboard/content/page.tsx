@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { useState } from 'react';
 import Breadcrumb from '@/components/common/Breadcrumb';
@@ -61,7 +61,9 @@ export default function ContentPage() {
             </button>
           </div>
           <div className="bg-white p-8 rounded-2xl shadow-sm border border-border">
-            <p className="text-mocha-grey">Create and manage SEO content from the Add Content form.</p>
+            <p className="text-mocha-grey">
+              Create and manage SEO content from the Add Content form.
+            </p>
           </div>
         </div>
       </div>
@@ -76,14 +78,17 @@ export default function ContentPage() {
               </button>
             </div>
 
-            <form onSubmit={handleSubmit} className="p-6 space-y-6 max-h-[calc(80vh-80px)] overflow-y-auto">
+            <form
+              onSubmit={handleSubmit}
+              className="p-6 space-y-6 max-h-[calc(80vh-80px)] overflow-y-auto"
+            >
               <div className="space-y-2">
                 <label className="block text-sm font-semibold text-gray-700">SLUG / URL PATH</label>
                 <input
                   type="text"
                   required
                   value={formData.slug}
-                  onChange={(e) => setFormData({ ...formData, slug: e.target.value })}
+                  onChange={e => setFormData({ ...formData, slug: e.target.value })}
                   placeholder="e.g. electronics/wireless-earbuds"
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
                 />
@@ -96,17 +101,19 @@ export default function ContentPage() {
                   <input
                     type="text"
                     value={formData.metaTitle}
-                    onChange={(e) => setFormData({ ...formData, metaTitle: e.target.value })}
+                    onChange={e => setFormData({ ...formData, metaTitle: e.target.value })}
                     placeholder="Buy Wireless Earbuds Online | Fast Delivery"
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="block text-sm font-medium text-gray-700">META DESCRIPTION</label>
+                  <label className="block text-sm font-medium text-gray-700">
+                    META DESCRIPTION
+                  </label>
                   <textarea
                     rows={3}
                     value={formData.metaDescription}
-                    onChange={(e) => setFormData({ ...formData, metaDescription: e.target.value })}
+                    onChange={e => setFormData({ ...formData, metaDescription: e.target.value })}
                     placeholder="Shop latest wireless earbuds with clear sound, long battery life, and secure checkout."
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
                   />
@@ -116,7 +123,7 @@ export default function ContentPage() {
                   <input
                     type="text"
                     value={formData.metaKeywords}
-                    onChange={(e) => setFormData({ ...formData, metaKeywords: e.target.value })}
+                    onChange={e => setFormData({ ...formData, metaKeywords: e.target.value })}
                     placeholder="wireless earbuds, bluetooth earphones, electronics store, online shopping"
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
                   />
@@ -127,23 +134,42 @@ export default function ContentPage() {
                 <h3 className="text-sm font-semibold text-gray-700">DETAILED CONTENT</h3>
 
                 <div className="space-y-2">
-                  <label className="block text-sm font-medium text-gray-700">TOP ABOUT SECTION</label>
+                  <label className="block text-sm font-medium text-gray-700">
+                    TOP ABOUT SECTION
+                  </label>
                   <Editor
                     tinymceScriptSrc="/tinymce/tinymce.min.js"
                     licenseKey="gpl"
                     value={formData.topAboutSection}
-                    onEditorChange={(content) => setFormData({ ...formData, topAboutSection: content })}
+                    onEditorChange={content =>
+                      setFormData({ ...formData, topAboutSection: content })
+                    }
                     init={{
                       height: 400,
                       menubar: true,
                       plugins: [
-                        'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
-                        'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
-                        'insertdatetime', 'media', 'table', 'help', 'wordcount',
+                        'advlist',
+                        'autolink',
+                        'lists',
+                        'link',
+                        'image',
+                        'charmap',
+                        'preview',
+                        'anchor',
+                        'searchreplace',
+                        'visualblocks',
+                        'code',
+                        'fullscreen',
+                        'insertdatetime',
+                        'media',
+                        'table',
+                        'help',
+                        'wordcount',
                       ],
                       toolbar:
                         'undo redo | blocks | bold italic forecolor backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | removeformat | link image media | code fullscreen | help',
-                      content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:14px }',
+                      content_style:
+                        'body { font-family:Helvetica,Arial,sans-serif; font-size:14px }',
                     }}
                   />
                 </div>
@@ -153,51 +179,89 @@ export default function ContentPage() {
                   <input
                     type="text"
                     value={formData.bottomTitle}
-                    onChange={(e) => setFormData({ ...formData, bottomTitle: e.target.value })}
+                    onChange={e => setFormData({ ...formData, bottomTitle: e.target.value })}
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <label className="block text-sm font-medium text-gray-700">BOTTOM DESCRIPTION</label>
+                  <label className="block text-sm font-medium text-gray-700">
+                    BOTTOM DESCRIPTION
+                  </label>
                   <Editor
                     tinymceScriptSrc="/tinymce/tinymce.min.js"
                     licenseKey="gpl"
                     value={formData.bottomDescription}
-                    onEditorChange={(content) => setFormData({ ...formData, bottomDescription: content })}
+                    onEditorChange={content =>
+                      setFormData({ ...formData, bottomDescription: content })
+                    }
                     init={{
                       height: 400,
                       menubar: true,
                       plugins: [
-                        'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
-                        'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
-                        'insertdatetime', 'media', 'table', 'help', 'wordcount',
+                        'advlist',
+                        'autolink',
+                        'lists',
+                        'link',
+                        'image',
+                        'charmap',
+                        'preview',
+                        'anchor',
+                        'searchreplace',
+                        'visualblocks',
+                        'code',
+                        'fullscreen',
+                        'insertdatetime',
+                        'media',
+                        'table',
+                        'help',
+                        'wordcount',
                       ],
                       toolbar:
                         'undo redo | blocks | bold italic forecolor backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | removeformat | link image media | code fullscreen | help',
-                      content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:14px }',
+                      content_style:
+                        'body { font-family:Helvetica,Arial,sans-serif; font-size:14px }',
                     }}
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <label className="block text-sm font-medium text-gray-700">FAQ SCHEMA &amp; CONTENT</label>
+                  <label className="block text-sm font-medium text-gray-700">
+                    FAQ SCHEMA &amp; CONTENT
+                  </label>
                   <Editor
                     tinymceScriptSrc="/tinymce/tinymce.min.js"
                     licenseKey="gpl"
                     value={formData.faqSchemaContent}
-                    onEditorChange={(content) => setFormData({ ...formData, faqSchemaContent: content })}
+                    onEditorChange={content =>
+                      setFormData({ ...formData, faqSchemaContent: content })
+                    }
                     init={{
                       height: 400,
                       menubar: true,
                       plugins: [
-                        'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
-                        'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
-                        'insertdatetime', 'media', 'table', 'help', 'wordcount',
+                        'advlist',
+                        'autolink',
+                        'lists',
+                        'link',
+                        'image',
+                        'charmap',
+                        'preview',
+                        'anchor',
+                        'searchreplace',
+                        'visualblocks',
+                        'code',
+                        'fullscreen',
+                        'insertdatetime',
+                        'media',
+                        'table',
+                        'help',
+                        'wordcount',
                       ],
                       toolbar:
                         'undo redo | blocks | bold italic forecolor backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | removeformat | link image media | code fullscreen | help',
-                      content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:14px }',
+                      content_style:
+                        'body { font-family:Helvetica,Arial,sans-serif; font-size:14px }',
                     }}
                   />
                 </div>

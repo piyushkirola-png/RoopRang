@@ -63,12 +63,12 @@ const timeline = [
 ];
 
 const categories = [
-  { name: 'Men\'s Shirts', icon: 'FireIcon' },
-  { name: 'Men\'s Kurtas', icon: 'ClockIcon' },
-  { name: 'Men\'s Jeans', icon: 'PhotoIcon' },
-  { name: 'Women\'s Shirts', icon: 'BeakerIcon' },
-  { name: 'Women\'s Kurtas', icon: 'HomeIcon' },
-  { name: 'Women\'s Jeans', icon: 'GiftIcon' },
+  { name: "Men's Shirts", icon: 'FireIcon' },
+  { name: "Men's Kurtas", icon: 'ClockIcon' },
+  { name: "Men's Jeans", icon: 'PhotoIcon' },
+  { name: "Women's Shirts", icon: 'BeakerIcon' },
+  { name: "Women's Kurtas", icon: 'HomeIcon' },
+  { name: "Women's Jeans", icon: 'GiftIcon' },
   { name: 'Casual Wear', icon: 'ViewfinderCircleIcon' },
   { name: 'Ethnic Wear', icon: 'SparklesIcon' },
 ];
@@ -76,7 +76,6 @@ const categories = [
 export default function AboutPage() {
   return (
     <div className="bg-[#FAFAFA]">
-
       {/* Hero Section */}
       <div className="bg-gradient-to-br from-[#1A1A2E]/5 via-[#E63946]/10 to-[#FAFAFA] py-12 sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 text-center">
@@ -94,13 +93,11 @@ export default function AboutPage() {
               RoopRang<span className="text-[#E63946]"></span>
             </span>
           </div>
-          <h1 className="font-heading text-4xl font-bold text-[#1A1A2E] sm:text-5xl">
-            Our Story
-          </h1>
+          <h1 className="font-heading text-4xl font-bold text-[#1A1A2E] sm:text-5xl">Our Story</h1>
           <p className="mt-5 text-lg text-[#7A7A7A] leading-relaxed max-w-2xl mx-auto">
-            From a small passion project to thousands of stylish wardrobes across India —
-            RoopRang is your destination for premium fashion clothing, casual wear,
-            ethnic wear, jeans, and curated style essentials.
+            From a small passion project to thousands of stylish wardrobes across India — RoopRang
+            is your destination for premium fashion clothing, casual wear, ethnic wear, jeans, and
+            curated style essentials.
           </p>
           <p className="mt-3 text-base font-semibold text-[#E63946]">
             ✦ Curated with love for your style ✦
@@ -112,7 +109,7 @@ export default function AboutPage() {
       <div className="border-y border-[#E8E4E0] bg-white">
         <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 text-center">
-            {stats.map((s) => (
+            {stats.map(s => (
               <div key={s.label}>
                 <p className="font-heading text-4xl font-bold text-[#E63946]">{s.value}</p>
                 <p className="mt-1 text-sm text-[#7A7A7A]">{s.label}</p>
@@ -131,20 +128,22 @@ export default function AboutPage() {
             </h2>
             <p className="mt-4 text-[#7A7A7A] leading-relaxed">
               RoopRang is a premium fashion clothing brand dedicated to curating the finest
-              collection of stylish garments for your wardrobe. From elegant shirts and
-              trendy jeans to beautiful ethnic wear and thoughtful style essentials —
-              we bring you quality clothing that makes you look and feel special.
+              collection of stylish garments for your wardrobe. From elegant shirts and trendy jeans
+              to beautiful ethnic wear and thoughtful style essentials — we bring you quality
+              clothing that makes you look and feel special.
             </p>
             <p className="mt-4 text-[#7A7A7A] leading-relaxed">
-              <strong className="text-[#1A1A2E]">RoopRang is managed and handled by RoopRang TRADE PRIVATE LIMITED</strong>,
-              a Private Limited Company incorporated on <strong className="text-[#1A1A2E]">23 December 2025</strong>.
-              We believe that every outfit tells a story, and our carefully curated
-              collections help you tell yours — with pieces that reflect your
-              personality, style, and the confidence you carry.
+              <strong className="text-[#1A1A2E]">
+                RoopRang is managed and handled by RoopRang TRADE PRIVATE LIMITED
+              </strong>
+              , a Private Limited Company incorporated on{' '}
+              <strong className="text-[#1A1A2E]">23 December 2025</strong>. We believe that every
+              outfit tells a story, and our carefully curated collections help you tell yours — with
+              pieces that reflect your personality, style, and the confidence you carry.
             </p>
             <p className="mt-4 text-[#7A7A7A] leading-relaxed">
-              Whether you're looking to refresh your wardrobe, find the perfect outfit, or
-              discover something unique for your style — RoopRang is here to inspire you.
+              Whether you're looking to refresh your wardrobe, find the perfect outfit, or discover
+              something unique for your style — RoopRang is here to inspire you.
             </p>
           </div>
 
@@ -179,7 +178,8 @@ export default function AboutPage() {
               <div className="col-span-2">
                 <p className="text-[#7A7A7A]">Registered Address</p>
                 <p className="font-semibold text-[#1A1A2E] leading-snug">
-                  Shop no. 3 DDA MARKET CSC,<br />
+                  Shop no. 3 DDA MARKET CSC,
+                  <br />
                   JAGRITI ENCLAVE SHAHDARA DELHI 110092
                 </p>
               </div>
@@ -193,7 +193,10 @@ export default function AboutPage() {
               </div>
               <div>
                 <p className="text-[#7A7A7A]">Phone</p>
-                <a href="tel:+917217890016" className="font-semibold text-[#E63946] hover:underline">
+                <a
+                  href="tel:+917217890016"
+                  className="font-semibold text-[#E63946] hover:underline"
+                >
                   +91-7217890016, 9217765016
                 </a>
               </div>
@@ -232,7 +235,7 @@ export default function AboutPage() {
             <p className="mt-2 text-[#7A7A7A]">The values that guide everything we do.</p>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {values.map((v) => (
+            {values.map(v => (
               <div
                 key={v.title}
                 className="rounded-xl border border-[#E8E4E0] bg-white p-6 shadow-sm transition-smooth hover:shadow-md"
@@ -251,7 +254,9 @@ export default function AboutPage() {
       {/* Journey / Timeline */}
       <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:py-16">
         <div className="mb-10 text-center">
-          <h2 className="font-heading text-2xl font-bold text-[#1A1A2E] sm:text-3xl">Our Journey</h2>
+          <h2 className="font-heading text-2xl font-bold text-[#1A1A2E] sm:text-3xl">
+            Our Journey
+          </h2>
           <p className="mt-2 text-[#7A7A7A]">Growing with you, one stylish piece at a time.</p>
         </div>
         <div className="relative space-y-8 before:absolute before:left-5 before:top-2 before:h-full before:w-0.5 before:bg-[#E8E4E0] sm:before:left-[calc(50%-1px)]">
@@ -260,9 +265,13 @@ export default function AboutPage() {
               key={item.year}
               className={`relative flex gap-6 sm:gap-0 ${i % 2 === 0 ? 'sm:flex-row' : 'sm:flex-row-reverse'}`}
             >
-              <div className={`flex-1 pl-14 sm:pl-0 ${i % 2 === 0 ? 'sm:pr-12 sm:text-right' : 'sm:pl-12'}`}>
+              <div
+                className={`flex-1 pl-14 sm:pl-0 ${i % 2 === 0 ? 'sm:pr-12 sm:text-right' : 'sm:pl-12'}`}
+              >
                 <div className="rounded-lg border border-[#E8E4E0] bg-white p-4 shadow-sm">
-                  <span className="text-xs font-bold text-[#E63946] uppercase tracking-wide">{item.year}</span>
+                  <span className="text-xs font-bold text-[#E63946] uppercase tracking-wide">
+                    {item.year}
+                  </span>
                   <h3 className="mt-1 font-semibold text-[#1A1A2E]">{item.title}</h3>
                   <p className="mt-1 text-sm text-[#7A7A7A]">{item.desc}</p>
                 </div>
@@ -285,7 +294,7 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {categories.map((cat) => (
+            {categories.map(cat => (
               <Link
                 key={cat.name}
                 href={`/products`}
@@ -315,8 +324,8 @@ export default function AboutPage() {
             Find Your Perfect Style
           </h2>
           <p className="mt-3 text-white/70 leading-relaxed">
-            Looking for something special? Browse our curated collection of premium fashion clothing,
-            casual wear, ethnic wear, jeans, and style essentials.
+            Looking for something special? Browse our curated collection of premium fashion
+            clothing, casual wear, ethnic wear, jeans, and style essentials.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
@@ -334,7 +343,6 @@ export default function AboutPage() {
           </div>
         </div>
       </div>
-
     </div>
   );
 }

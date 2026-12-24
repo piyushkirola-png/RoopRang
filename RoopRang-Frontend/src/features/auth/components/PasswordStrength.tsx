@@ -17,14 +17,20 @@ export default function PasswordStrength({ password }: PasswordStrengthProps) {
 
   const strength = getStrength(password);
   const strengthLabels = ['Very Weak', 'Weak', 'Fair', 'Good', 'Strong'];
-  const strengthColors = ['bg-red-500', 'bg-orange-500', 'bg-yellow-500', 'bg-blue-500', 'bg-green-500'];
+  const strengthColors = [
+    'bg-red-500',
+    'bg-orange-500',
+    'bg-yellow-500',
+    'bg-blue-500',
+    'bg-green-500',
+  ];
 
   if (!password) return null;
 
   return (
     <div className="mt-2">
       <div className="flex space-x-1 mb-2">
-        {[1, 2, 3, 4, 5].map((level) => (
+        {[1, 2, 3, 4, 5].map(level => (
           <div
             key={level}
             className={`h-2 flex-1 rounded ${
@@ -39,6 +45,3 @@ export default function PasswordStrength({ password }: PasswordStrengthProps) {
     </div>
   );
 }
-
-
-

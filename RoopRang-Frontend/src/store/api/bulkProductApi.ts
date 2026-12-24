@@ -28,7 +28,7 @@ export const bulkProductApi = createApi({
   reducerPath: 'bulkProductApi',
   baseQuery: fetchBaseQuery({
     baseUrl: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000',
-    prepareHeaders: (headers) => {
+    prepareHeaders: headers => {
       const token = localStorage.getItem('auth_token');
       if (token) {
         headers.set('Authorization', `Bearer ${token}`);
@@ -37,10 +37,10 @@ export const bulkProductApi = createApi({
     },
   }),
   tagTypes: ['BulkProduct'],
-  endpoints: (builder) => ({
+  endpoints: builder => ({
     // Upload CSV file
     uploadCSV: builder.mutation<UploadCSVResponse, FormData>({
-      query: (formData) => ({
+      query: formData => ({
         url: '/bulk-products/upload-csv',
         method: 'POST',
         body: formData,
@@ -50,7 +50,7 @@ export const bulkProductApi = createApi({
 
     // Preview CSV file
     previewCSV: builder.mutation<PreviewCSVResponse, FormData>({
-      query: (formData) => ({
+      query: formData => ({
         url: '/bulk-products/preview-csv',
         method: 'POST',
         body: formData,
@@ -59,7 +59,7 @@ export const bulkProductApi = createApi({
 
     // Process manual products (JSON array)
     processProducts: builder.mutation<ProcessProductsResponse, { products: BulkProduct[] }>({
-      query: (data) => ({
+      query: data => ({
         url: '/bulk-products/process',
         method: 'POST',
         body: data,

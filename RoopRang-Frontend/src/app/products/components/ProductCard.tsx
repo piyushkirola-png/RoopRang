@@ -50,7 +50,7 @@ const ProductCard = ({ product, onAddToCart }: ProductCardProps) => {
   const addToCart = () => {
     setIsAddingToCart(true);
     onAddToCart(product.id, selectedSize || '', selectedColor || '');
-    
+
     setTimeout(() => {
       setIsAddingToCart(false);
       setShowVariantModal(false);
@@ -87,7 +87,10 @@ const ProductCard = ({ product, onAddToCart }: ProductCardProps) => {
         )}
 
         {/* Product Image */}
-        <Link href={`/product/${product.slug}`} className="relative aspect-square overflow-hidden rounded-t-2xl bg-muted">
+        <Link
+          href={`/product/${product.slug}`}
+          className="relative aspect-square overflow-hidden rounded-t-2xl bg-muted"
+        >
           <AppImage
             src={product.image}
             alt={product.alt}
@@ -105,9 +108,7 @@ const ProductCard = ({ product, onAddToCart }: ProductCardProps) => {
           </Link>
 
           {/* Capacity */}
-          <p className="caption mb-1 text-muted-foreground">
-            Capacity: {product.capacity}
-          </p>
+          <p className="caption mb-1 text-muted-foreground">Capacity: {product.capacity}</p>
 
           {/* Rating */}
           <div className="mb-2 flex items-center space-x-2">
@@ -118,13 +119,13 @@ const ProductCard = ({ product, onAddToCart }: ProductCardProps) => {
                   name="StarIcon"
                   size={12}
                   variant={i < Math.floor(product.rating) ? 'solid' : 'outline'}
-                  className={i < Math.floor(product.rating) ? 'text-accent' : 'text-muted-foreground'}
+                  className={
+                    i < Math.floor(product.rating) ? 'text-accent' : 'text-muted-foreground'
+                  }
                 />
               ))}
             </div>
-            <span className="caption text-muted-foreground">
-              ({product.reviewCount})
-            </span>
+            <span className="caption text-muted-foreground">({product.reviewCount})</span>
           </div>
 
           {/* Price */}
@@ -143,7 +144,7 @@ const ProductCard = ({ product, onAddToCart }: ProductCardProps) => {
           <div className="mb-2 space-y-1">
             {product.sizes.length > 1 && (
               <div className="flex flex-wrap gap-1">
-                {product.sizes.slice(0, 2).map((size) => (
+                {product.sizes.slice(0, 2).map(size => (
                   <span
                     key={size}
                     className="caption rounded border border-border px-1 py-0.5 text-muted-foreground"
@@ -161,9 +162,7 @@ const ProductCard = ({ product, onAddToCart }: ProductCardProps) => {
             {product.colors.length > 1 && (
               <div className="flex items-center space-x-1">
                 <span className="caption text-muted-foreground">Colors:</span>
-                <span className="caption font-medium text-foreground">
-                  {product.colors.length}
-                </span>
+                <span className="caption font-medium text-foreground">{product.colors.length}</span>
               </div>
             )}
           </div>
@@ -216,11 +215,9 @@ const ProductCard = ({ product, onAddToCart }: ProductCardProps) => {
             {/* Size Selection */}
             {product.sizes.length > 1 && (
               <div className="mb-4">
-                <label className="mb-2 block text-sm font-medium text-card-foreground">
-                  Size
-                </label>
+                <label className="mb-2 block text-sm font-medium text-card-foreground">Size</label>
                 <div className="flex flex-wrap gap-2">
-                  {product.sizes.map((size) => (
+                  {product.sizes.map(size => (
                     <button
                       key={size}
                       onClick={() => setSelectedSize(size)}
@@ -240,11 +237,9 @@ const ProductCard = ({ product, onAddToCart }: ProductCardProps) => {
             {/* Color Selection */}
             {product.colors.length > 1 && (
               <div className="mb-6">
-                <label className="mb-2 block text-sm font-medium text-card-foreground">
-                  Color
-                </label>
+                <label className="mb-2 block text-sm font-medium text-card-foreground">Color</label>
                 <div className="flex flex-wrap gap-2">
-                  {product.colors.map((color) => (
+                  {product.colors.map(color => (
                     <button
                       key={color}
                       onClick={() => setSelectedColor(color)}

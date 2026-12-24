@@ -64,14 +64,8 @@ export default function OrderSummary({ summary, itemCount, onApplyPromo }: Order
 
       if (data.success && data.data) {
         setPromoStatus('success');
-        setPromoMessage(
-          `Promo code applied! You saved ₹${data.data.discount_amount}`
-        );
-        onApplyPromo(
-          data.data.code,
-          Number(data.data.discount_amount) || 0,
-          data.data
-        );
+        setPromoMessage(`Promo code applied! You saved ₹${data.data.discount_amount}`);
+        onApplyPromo(data.data.code, Number(data.data.discount_amount) || 0, data.data);
 
         setTimeout(() => {
           setPromoStatus('idle');
@@ -106,7 +100,7 @@ export default function OrderSummary({ summary, itemCount, onApplyPromo }: Order
             id="promoCode"
             type="text"
             value={promoCode}
-            onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
+            onChange={e => setPromoCode(e.target.value.toUpperCase())}
             placeholder="Enter code"
             disabled={isApplying}
             className="flex-1 rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
@@ -125,10 +119,7 @@ export default function OrderSummary({ summary, itemCount, onApplyPromo }: Order
               promoStatus === 'success' ? 'text-success' : 'text-error'
             }`}
           >
-            <Icon
-              name={promoStatus === 'success' ? 'CheckCircleIcon' : 'XCircleIcon'}
-              size={16}
-            />
+            <Icon name={promoStatus === 'success' ? 'CheckCircleIcon' : 'XCircleIcon'} size={16} />
             {promoMessage}
           </p>
         )}

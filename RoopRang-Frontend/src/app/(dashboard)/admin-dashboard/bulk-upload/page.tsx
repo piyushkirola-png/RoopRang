@@ -38,9 +38,7 @@ export default function BulkUploadPage() {
   };
 
   const handleImport = async () => {
-    await handleProcessProducts(
-      state.products.filter(p => p._validation?.isValid !== false)
-    );
+    await handleProcessProducts(state.products.filter(p => p._validation?.isValid !== false));
     clearManualRows();
   };
 
@@ -64,9 +62,7 @@ export default function BulkUploadPage() {
                 ✅ {state.result.successful} imported
               </span>
               {state.result.failed > 0 && (
-                <span className="text-error font-semibold">
-                  ❌ {state.result.failed} failed
-                </span>
+                <span className="text-error font-semibold">❌ {state.result.failed} failed</span>
               )}
             </div>
           )}
@@ -77,20 +73,22 @@ export default function BulkUploadPage() {
       <div className="flex gap-2 border-b border-border">
         <button
           onClick={() => setActiveTab('csv')}
-          className={`px-4 py-2 text-sm font-medium transition-colors border-b-2 ${activeTab === 'csv'
-            ? 'border-primary text-primary'
-            : 'border-transparent text-mocha-grey hover:text-espresso'
-            }`}
+          className={`px-4 py-2 text-sm font-medium transition-colors border-b-2 ${
+            activeTab === 'csv'
+              ? 'border-primary text-primary'
+              : 'border-transparent text-mocha-grey hover:text-espresso'
+          }`}
         >
           <Icon name="DocumentTextIcon" size={16} className="inline mr-2" />
           CSV Upload
         </button>
         <button
           onClick={() => setActiveTab('manual')}
-          className={`px-4 py-2 text-sm font-medium transition-colors border-b-2 ${activeTab === 'manual'
-            ? 'border-primary text-primary'
-            : 'border-transparent text-mocha-grey hover:text-espresso'
-            }`}
+          className={`px-4 py-2 text-sm font-medium transition-colors border-b-2 ${
+            activeTab === 'manual'
+              ? 'border-primary text-primary'
+              : 'border-transparent text-mocha-grey hover:text-espresso'
+          }`}
         >
           <Icon name="PencilSquareIcon" size={16} className="inline mr-2" />
           Manual Entry
@@ -128,9 +126,7 @@ export default function BulkUploadPage() {
               <Icon name="CheckCircleIcon" size={24} className="text-success" />
               <div>
                 <p className="font-medium text-success">Import Complete!</p>
-                <p className="text-sm text-success/80">
-                  {state.result.message}
-                </p>
+                <p className="text-sm text-success/80">{state.result.message}</p>
               </div>
             </div>
           )}
@@ -140,14 +136,13 @@ export default function BulkUploadPage() {
       {/* Manual Entry Tab */}
       {activeTab === 'manual' && (
         <div className="space-y-4">
-          {/* Add/Edit Row */}
           <BulkUploadRow
             index={state.products.length}
             onAdd={addManualRow}
-            editingIndex={editingIndex}           // ✅ Added
-            products={state.products}              // ✅ Added
-            onUpdate={updateProduct}               // ✅ Added
-            onCancel={cancelEdit}                  // ✅ Added
+            editingIndex={editingIndex}
+            products={state.products}
+            onUpdate={updateProduct}
+            onCancel={cancelEdit}
           />
 
           {/* Product Table */}
@@ -169,10 +164,10 @@ export default function BulkUploadPage() {
 
             <BulkUploadTable
               products={state.products}
-              onRemove={(index) => {
+              onRemove={index => {
                 removeManualRow(index);
               }}
-              onEdit={(index) => {
+              onEdit={index => {
                 startEdit(index);
               }}
             />
@@ -212,9 +207,7 @@ export default function BulkUploadPage() {
               <Icon name="CheckCircleIcon" size={24} className="text-success" />
               <div>
                 <p className="font-medium text-success">Import Complete!</p>
-                <p className="text-sm text-success/80">
-                  {state.result.message}
-                </p>
+                <p className="text-sm text-success/80">{state.result.message}</p>
               </div>
             </div>
           )}

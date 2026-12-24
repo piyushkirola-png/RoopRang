@@ -7,10 +7,10 @@ dotenv.config();
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST || "localhost",
-  port: process.env.DB_PORT || 3307,
+  port: process.env.DB_PORT,
   user: process.env.DB_USER || "mysql",
   password: process.env.DB_PASSWORD || "12345",
-  database: process.env.DB_NAME || "decorvault",
+  database: process.env.DB_NAME,
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,

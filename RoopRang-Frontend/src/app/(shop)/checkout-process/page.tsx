@@ -4,7 +4,8 @@ import CheckoutInteractive from './components/CheckoutInteractive';
 
 export const metadata: Metadata = {
   title: 'Checkout - RoopRang',
-  description: 'Complete your purchase securely with Razorpay. Review your order, select payment method, and place your order.',
+  description:
+    'Complete your purchase securely with Razorpay. Review your order, select payment method, and place your order.',
 };
 
 export default function CheckoutPage() {

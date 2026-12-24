@@ -130,34 +130,39 @@ const ProductDetailsInteractive = () => {
     }
   }, [isHydrated, productId, productsData]);
 
+  const specifications: Specification[] = product
+    ? [
+        { label: 'Material', value: product.materials || 'N/A' },
+        { label: 'Brand', value: product.brand || 'N/A' },
+        { label: 'Weight', value: product.weight ? `${product.weight}kg` : 'N/A' },
+        { label: 'Warranty', value: product.warranty || 'N/A' },
+        { label: 'Category', value: product.category || 'N/A' },
+        {
+          label: 'Sizes',
+          value: (() => {
+            try {
+              return JSON.parse(product.sizes || '[]').join(', ') || 'N/A';
+            } catch (e) {
+              return 'N/A';
+            }
+          })(),
+        },
+        { label: 'Care Instructions', value: product.care_instructions || 'N/A' },
+        { label: 'Additional Info', value: product.additional_info || 'N/A' },
+        { label: 'Stock Quantity', value: product.stock_quantity?.toString() || 'N/A' },
+      ]
+    : [];
 
+  const careInstructions: string[] = product
+    ? [
+        product.care_instructions || 'No care instructions available',
+        product.additional_info || 'No additional information available',
+      ].filter(Boolean)
+    : [];
 
-  const specifications: Specification[] = product ? [
-    { label: 'Material', value: product.materials || 'N/A' },
-    { label: 'Brand', value: product.brand || 'N/A' },
-    { label: 'Weight', value: product.weight ? `${product.weight}kg` : 'N/A' },
-    { label: 'Warranty', value: product.warranty || 'N/A' },
-    { label: 'Category', value: product.category || 'N/A' },
-    {
-      label: 'Sizes', value: (() => {
-        try {
-          return JSON.parse(product.sizes || '[]').join(', ') || 'N/A';
-        } catch (e) {
-          return 'N/A';
-        }
-      })()
-    },
-    { label: 'Care Instructions', value: product.care_instructions || 'N/A' },
-    { label: 'Additional Info', value: product.additional_info || 'N/A' },
-    { label: 'Stock Quantity', value: product.stock_quantity?.toString() || 'N/A' },
-  ] : [];
-
-  const careInstructions: string[] = product ? [
-    product.care_instructions || 'No care instructions available',
-    product.additional_info || 'No additional information available',
-  ].filter(Boolean) : [];
-
-  const warrantyInfo = product?.warranty ? `This product comes with ${product.warranty} warranty. ${product.additional_info || ''}` : 'No warranty information available.';
+  const warrantyInfo = product?.warranty
+    ? `This product comes with ${product.warranty} warranty. ${product.additional_info || ''}`
+    : 'No warranty information available.';
 
   const reviews: Review[] = [
     {
@@ -310,7 +315,8 @@ const ProductDetailsInteractive = () => {
     setSelectedVariant(variant);
 
     // Find variant-specific images from the product's variants data
-    let productVariants: Array<{ size?: string; color?: { code?: string }; images?: unknown[] }> = [];
+    let productVariants: Array<{ size?: string; color?: { code?: string }; images?: unknown[] }> =
+      [];
     if (Array.isArray(product.variants)) {
       productVariants = product.variants;
     } else if (typeof product.variants === 'string') {
@@ -322,8 +328,8 @@ const ProductDetailsInteractive = () => {
         productVariants = [];
       }
     }
-    const matchingVariant = productVariants.find((v: any) =>
-      v.color?.code === variant.colorHex && v.size === variant.size
+    const matchingVariant = productVariants.find(
+      (v: any) => v.color?.code === variant.colorHex && v.size === variant.size
     );
 
     const variantImages = (Array.isArray(matchingVariant?.images) ? matchingVariant.images : [])
@@ -439,10 +445,7 @@ const ProductDetailsInteractive = () => {
 
         {/* Bulk Pricing Calculator */}
         <div className="rounded-xl bg-gradient-to-r from-[#F7F3F0] to-[#FAFAFA] p-8 border border-[#E8E4E0]">
-          <BulkPricingCalculator
-            pricingTiers={pricingTiers}
-            basePrice={selectedVariant.price}
-          />
+          <BulkPricingCalculator pricingTiers={pricingTiers} basePrice={selectedVariant.price} />
         </div>
 
         {/* Product Details Tabs */}

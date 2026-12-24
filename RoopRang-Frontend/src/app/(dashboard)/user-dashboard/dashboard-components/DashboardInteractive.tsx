@@ -14,7 +14,12 @@ import AdminSidebar from '../../admin-dashboard/components/AdminSidebar';
 import AdminDashboardView from '../../admin-dashboard/components/AdminDashboardView';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import { useGetProfileQuery } from '@/store/api/authApi';
-import { useGetUserOrdersQuery, useGetUserActivityQuery, useGetRecommendedProductsQuery, useGetUserAddressesQuery } from '@/store/api/orderApi';
+import {
+  useGetUserOrdersQuery,
+  useGetUserActivityQuery,
+  useGetRecommendedProductsQuery,
+  useGetUserAddressesQuery,
+} from '@/store/api/orderApi';
 import { useGetWishlistQuery, useRemoveFromWishlistMutation } from '@/store/api/wishlistApi';
 
 function extractFirstImage(raw: any): string {
@@ -67,7 +72,7 @@ const DashboardInteractive = () => {
   const {
     data: recommendedData,
     isLoading: recommendedLoading,
-    error: recommendedError
+    error: recommendedError,
   } = useGetRecommendedProductsQuery(undefined, {
     skip: !isLoggedIn,
   });
@@ -97,7 +102,14 @@ const DashboardInteractive = () => {
     );
   }
 
-  if (profileLoading || ordersLoading || wishlistLoading || addressesLoading || activityLoading || recommendedLoading) {
+  if (
+    profileLoading ||
+    ordersLoading ||
+    wishlistLoading ||
+    addressesLoading ||
+    activityLoading ||
+    recommendedLoading
+  ) {
     return (
       <div className="flex items-center justify-center p-20">
         <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary"></div>
@@ -129,8 +141,18 @@ const DashboardInteractive = () => {
     return {
       orderId: `ORD-${String(order.id).padStart(3, '0')}`,
       orderDate: new Date(order.created_at).toLocaleDateString('en-GB'),
-      status: order.status === 'delivered' ? 'Delivered' : order.status === 'pending' ? 'Pending' : 'In Transit',
-      statusColor: order.status === 'delivered' ? 'bg-success/10 text-success' : order.status === 'pending' ? 'bg-warning/10 text-warning' : 'bg-accent/10 text-accent',
+      status:
+        order.status === 'delivered'
+          ? 'Delivered'
+          : order.status === 'pending'
+            ? 'Pending'
+            : 'In Transit',
+      statusColor:
+        order.status === 'delivered'
+          ? 'bg-success/10 text-success'
+          : order.status === 'pending'
+            ? 'bg-warning/10 text-warning'
+            : 'bg-accent/10 text-accent',
       totalAmount: order.total,
       products: names.map((name: string, idx: number) => ({
         id: String(idx),
@@ -172,28 +194,29 @@ const DashboardInteractive = () => {
     isDefault: Boolean(addr.is_default),
   }));
 
-  const recommendedProducts = (!recommendedError && recommendedData?.products)
-    ? (recommendedData.products || []).map((product: any) => ({
-      id: String(product.id),
-      slug:
-        product.slug && String(product.slug).trim() !== ''
-          ? String(product.slug)
-          : String(product.name || '')
-            .toLowerCase()
-            .trim()
-            .replace(/[^a-z0-9\s-]/g, '')
-            .replace(/\s+/g, '-')
-            .replace(/-+/g, '-')
-            .replace(/^-|-$/g, ''),
-      name: product.name,
-      price: product.price,
-      originalPrice: product.original_price,
-      image: extractFirstImage(product.product_images),
-      alt: product.name,
-      rating: 4.5,
-      reviewCount: 0,
-    }))
-    : [];
+  const recommendedProducts =
+    !recommendedError && recommendedData?.products
+      ? (recommendedData.products || []).map((product: any) => ({
+          id: String(product.id),
+          slug:
+            product.slug && String(product.slug).trim() !== ''
+              ? String(product.slug)
+              : String(product.name || '')
+                  .toLowerCase()
+                  .trim()
+                  .replace(/[^a-z0-9\s-]/g, '')
+                  .replace(/\s+/g, '-')
+                  .replace(/-+/g, '-')
+                  .replace(/^-|-$/g, ''),
+          name: product.name,
+          price: product.price,
+          originalPrice: product.original_price,
+          image: extractFirstImage(product.product_images),
+          alt: product.name,
+          rating: 4.5,
+          reviewCount: 0,
+        }))
+      : [];
 
   const getTimeAgo = (timestamp: string) => {
     const now = new Date();
@@ -280,10 +303,11 @@ const DashboardInteractive = () => {
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`flex flex-1 items-center justify-center space-x-2 whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium transition-smooth ${activeTab === tab.id
-                      ? 'border-primary text-primary'
-                      : 'border-transparent text-muted-foreground hover:text-foreground'
-                      }`}
+                    className={`flex flex-1 items-center justify-center space-x-2 whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium transition-smooth ${
+                      activeTab === tab.id
+                        ? 'border-primary text-primary'
+                        : 'border-transparent text-muted-foreground hover:text-foreground'
+                    }`}
                   >
                     <Icon name={tab.icon as any} size={18} />
                     <span className="hidden sm:inline">{tab.label}</span>

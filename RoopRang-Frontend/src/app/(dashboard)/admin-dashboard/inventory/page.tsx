@@ -1,13 +1,12 @@
-"use client";
+'use client';
 
 import { useState, useEffect } from 'react';
-import { 
-  useGetInventoryQuery, 
-  useUpdateStockMutation, 
-  useGetLowStockProductsQuery, 
-  useGetInventoryStatsQuery 
+import {
+  useGetInventoryQuery,
+  useUpdateStockMutation,
+  useGetLowStockProductsQuery,
+  useGetInventoryStatsQuery,
 } from '@/store/api/productsApi';
-// ❌ REMOVED: import AdminSidebar from '../components/AdminSidebar';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import Icon from '@/components/ui/AppIcon';
 import { toast, ToastContainer } from 'react-toastify';
@@ -22,7 +21,9 @@ export default function InventoryPage() {
   const [activeTab, setActiveTab] = useState<'all' | 'low-stock'>('all');
 
   const { data: inventoryData, isLoading: inventoryLoading } = useGetInventoryQuery();
-  const { data: lowStockData, isLoading: lowStockLoading } = useGetLowStockProductsQuery({ threshold: lowStockThreshold });
+  const { data: lowStockData, isLoading: lowStockLoading } = useGetLowStockProductsQuery({
+    threshold: lowStockThreshold,
+  });
   const { data: statsData, isLoading: statsLoading } = useGetInventoryStatsQuery();
   const [updateStock] = useUpdateStockMutation();
 
@@ -40,9 +41,9 @@ export default function InventoryPage() {
       await updateStock({
         id: selectedProduct.id,
         stock_quantity: parseInt(stockQuantity),
-        action: stockAction
+        action: stockAction,
       }).unwrap();
-      
+
       toast.success('Stock updated successfully');
       setSelectedProduct(null);
       setStockQuantity('');
@@ -53,7 +54,8 @@ export default function InventoryPage() {
 
   const getStockStatus = (stock: number) => {
     if (stock === 0) return { label: 'Out of Stock', color: 'bg-red-100 text-red-800' };
-    if (stock <= lowStockThreshold) return { label: 'Low Stock', color: 'bg-yellow-100 text-yellow-800' };
+    if (stock <= lowStockThreshold)
+      return { label: 'Low Stock', color: 'bg-yellow-100 text-yellow-800' };
     return { label: 'In Stock', color: 'bg-green-100 text-green-800' };
   };
 
@@ -70,50 +72,58 @@ export default function InventoryPage() {
         <Breadcrumb />
         <div className="space-y-6">
           <h1 className="text-3xl font-bold text-espresso">Inventory Management</h1>
-          
+
           {/* Stats Cards */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div className="bg-white p-6 rounded-2xl shadow-sm border border-border">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-medium text-gray-600">Total Products</p>
-                  <p className="text-2xl font-bold text-gray-900">{statsLoading ? '...' : stats.totalProducts || 0}</p>
+                  <p className="text-2xl font-bold text-gray-900">
+                    {statsLoading ? '...' : stats.totalProducts || 0}
+                  </p>
                 </div>
                 <div className="p-3 bg-blue-100 rounded-full">
                   <Icon name="CubeIcon" size={24} className="text-blue-600" />
                 </div>
               </div>
             </div>
-            
+
             <div className="bg-white p-6 rounded-2xl shadow-sm border border-border">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-medium text-gray-600">Low Stock Items</p>
-                  <p className="text-2xl font-bold text-yellow-600">{statsLoading ? '...' : stats.lowStockProducts || 0}</p>
+                  <p className="text-2xl font-bold text-yellow-600">
+                    {statsLoading ? '...' : stats.lowStockProducts || 0}
+                  </p>
                 </div>
                 <div className="p-3 bg-yellow-100 rounded-full">
                   <Icon name="ExclamationTriangleIcon" size={24} className="text-yellow-600" />
                 </div>
               </div>
             </div>
-            
+
             <div className="bg-white p-6 rounded-2xl shadow-sm border border-border">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-medium text-gray-600">Out of Stock</p>
-                  <p className="text-2xl font-bold text-red-600">{statsLoading ? '...' : stats.outOfStockProducts || 0}</p>
+                  <p className="text-2xl font-bold text-red-600">
+                    {statsLoading ? '...' : stats.outOfStockProducts || 0}
+                  </p>
                 </div>
                 <div className="p-3 bg-red-100 rounded-full">
                   <Icon name="XCircleIcon" size={24} className="text-red-600" />
                 </div>
               </div>
             </div>
-            
+
             <div className="bg-white p-6 rounded-2xl shadow-sm border border-border">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-medium text-gray-600">Total Value</p>
-                  <p className="text-2xl font-bold text-green-600">₹{statsLoading ? '...' : (stats.totalInventoryValue || 0).toLocaleString()}</p>
+                  <p className="text-2xl font-bold text-green-600">
+                    ₹{statsLoading ? '...' : (stats.totalInventoryValue || 0).toLocaleString()}
+                  </p>
                 </div>
                 <div className="p-3 bg-green-100 rounded-full">
                   <Icon name="CurrencyRupeeIcon" size={24} className="text-green-600" />
@@ -157,7 +167,7 @@ export default function InventoryPage() {
                   <input
                     type="number"
                     value={lowStockThreshold}
-                    onChange={(e) => setLowStockThreshold(parseInt(e.target.value) || 10)}
+                    onChange={e => setLowStockThreshold(parseInt(e.target.value) || 10)}
                     className="px-3 py-1 border border-gray-300 rounded-md text-sm w-20"
                     min="1"
                   />
@@ -171,13 +181,27 @@ export default function InventoryPage() {
               <table className="w-full text-sm">
                 <thead className="bg-gray-50">
                   <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Product</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Category</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Brand</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Price</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Stock</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Product
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Category
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Brand
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Price
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Stock
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Status
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Actions
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200">
@@ -190,7 +214,7 @@ export default function InventoryPage() {
                       console.warn('Failed to parse product images:', e);
                       images = [];
                     }
-                    
+
                     return (
                       <tr key={product.id} className="hover:bg-gray-50">
                         <td className="px-6 py-4">
@@ -209,17 +233,25 @@ export default function InventoryPage() {
                               )}
                             </div>
                             <div className="ml-4">
-                              <div className="text-sm font-medium text-gray-900">{product.name}</div>
+                              <div className="text-sm font-medium text-gray-900">
+                                {product.name}
+                              </div>
                               <div className="text-sm text-gray-500">{product.slug}</div>
                             </div>
                           </div>
                         </td>
                         <td className="px-6 py-4 text-sm text-gray-900">{product.category}</td>
-                        <td className="px-6 py-4 text-sm text-gray-900">{product.brand || 'N/A'}</td>
+                        <td className="px-6 py-4 text-sm text-gray-900">
+                          {product.brand || 'N/A'}
+                        </td>
                         <td className="px-6 py-4 text-sm text-gray-900">₹{product.price}</td>
-                        <td className="px-6 py-4 text-sm font-medium text-gray-900">{product.stock_quantity}</td>
+                        <td className="px-6 py-4 text-sm font-medium text-gray-900">
+                          {product.stock_quantity}
+                        </td>
                         <td className="px-6 py-4">
-                          <span className={`inline-flex px-2 py-1 text-xs rounded-full ${stockStatus.color}`}>
+                          <span
+                            className={`inline-flex px-2 py-1 text-xs rounded-full ${stockStatus.color}`}
+                          >
                             {stockStatus.label}
                           </span>
                         </td>
@@ -244,13 +276,14 @@ export default function InventoryPage() {
               </div>
             )}
 
-            {(activeTab === 'all' ? inventory : lowStock).length === 0 && !(activeTab === 'all' ? inventoryLoading : lowStockLoading) && (
-              <div className="text-center py-12">
-                <p className="text-gray-500">
-                  {activeTab === 'all' ? 'No products found' : 'No low stock products'}
-                </p>
-              </div>
-            )}
+            {(activeTab === 'all' ? inventory : lowStock).length === 0 &&
+              !(activeTab === 'all' ? inventoryLoading : lowStockLoading) && (
+                <div className="text-center py-12">
+                  <p className="text-gray-500">
+                    {activeTab === 'all' ? 'No products found' : 'No low stock products'}
+                  </p>
+                </div>
+              )}
           </div>
         </div>
       </div>
@@ -269,10 +302,15 @@ export default function InventoryPage() {
                   <Icon name="XMarkIcon" size={20} />
                 </button>
               </div>
-              
+
               <div className="mb-4">
-                <p className="text-sm text-gray-600">Product: <span className="font-medium">{selectedProduct.name}</span></p>
-                <p className="text-sm text-gray-600">Current Stock: <span className="font-medium">{selectedProduct.stock_quantity}</span></p>
+                <p className="text-sm text-gray-600">
+                  Product: <span className="font-medium">{selectedProduct.name}</span>
+                </p>
+                <p className="text-sm text-gray-600">
+                  Current Stock:{' '}
+                  <span className="font-medium">{selectedProduct.stock_quantity}</span>
+                </p>
               </div>
 
               <div className="space-y-4">
@@ -280,7 +318,7 @@ export default function InventoryPage() {
                   <label className="block text-sm font-medium text-gray-700 mb-2">Action</label>
                   <select
                     value={stockAction}
-                    onChange={(e) => setStockAction(e.target.value as 'set' | 'add' | 'subtract')}
+                    onChange={e => setStockAction(e.target.value as 'set' | 'add' | 'subtract')}
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                   >
                     <option value="set">Set Stock To</option>
@@ -294,7 +332,7 @@ export default function InventoryPage() {
                   <input
                     type="number"
                     value={stockQuantity}
-                    onChange={(e) => setStockQuantity(e.target.value)}
+                    onChange={e => setStockQuantity(e.target.value)}
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                     placeholder="Enter quantity"
                     min="0"

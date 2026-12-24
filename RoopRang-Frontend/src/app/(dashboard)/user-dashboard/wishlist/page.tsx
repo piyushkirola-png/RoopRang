@@ -27,7 +27,7 @@ export default function WishlistPage() {
       <div>
         <h1 className="text-2xl font-bold text-foreground font-heading mb-4">My Wishlist</h1>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {[1, 2, 3].map((i) => (
+          {[1, 2, 3].map(i => (
             <div key={i} className="h-64 animate-pulse rounded-lg bg-muted" />
           ))}
         </div>
@@ -69,7 +69,9 @@ export default function WishlistPage() {
                 <th className="px-4 py-3 text-left text-sm font-medium text-foreground">Product</th>
                 <th className="px-4 py-3 text-left text-sm font-medium text-foreground">Price</th>
                 <th className="px-4 py-3 text-left text-sm font-medium text-foreground">Status</th>
-                <th className="px-4 py-3 text-center text-sm font-medium text-foreground">Actions</th>
+                <th className="px-4 py-3 text-center text-sm font-medium text-foreground">
+                  Actions
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
@@ -78,7 +80,10 @@ export default function WishlistPage() {
                 try {
                   if (item.product_images) {
                     if (typeof item.product_images === 'string') {
-                      if (item.product_images.startsWith('[') || item.product_images.startsWith('{')) {
+                      if (
+                        item.product_images.startsWith('[') ||
+                        item.product_images.startsWith('{')
+                      ) {
                         const parsed = JSON.parse(item.product_images);
                         imageUrl = Array.isArray(parsed) ? parsed[0] : parsed;
                       } else {
@@ -99,7 +104,9 @@ export default function WishlistPage() {
                           src={imageUrl}
                           alt={item.name}
                           className="w-16 h-16 object-cover rounded-md"
-                          onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder.png'; }}
+                          onError={e => {
+                            (e.target as HTMLImageElement).src = '/placeholder.png';
+                          }}
                         />
                         <div>
                           <p className="font-medium text-foreground">{item.name}</p>
@@ -109,9 +116,13 @@ export default function WishlistPage() {
                     </td>
                     <td className="px-4 py-4">
                       <div>
-                        <p className="font-semibold text-primary">₹{item.discount_price || item.price}</p>
+                        <p className="font-semibold text-primary">
+                          ₹{item.discount_price || item.price}
+                        </p>
                         {item.discount_price && item.price > item.discount_price && (
-                          <p className="text-sm text-muted-foreground line-through">₹{item.price}</p>
+                          <p className="text-sm text-muted-foreground line-through">
+                            ₹{item.price}
+                          </p>
                         )}
                       </div>
                     </td>

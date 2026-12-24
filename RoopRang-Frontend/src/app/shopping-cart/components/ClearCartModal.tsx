@@ -13,18 +13,13 @@ export default function ClearCartModal({ isOpen, onClose, onConfirm }: ClearCart
 
   return (
     <>
-      <div
-        className="fixed inset-0 z-[500] bg-background/80 backdrop-blur-sm"
-        onClick={onClose}
-      />
+      <div className="fixed inset-0 z-[500] bg-background/80 backdrop-blur-sm" onClick={onClose} />
       <div className="fixed left-1/2 top-1/2 z-[600] w-full max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg bg-card p-6 shadow-elevation-4">
         <div className="mb-4 flex items-center gap-3">
           <div className="rounded-full bg-warning/10 p-3">
             <Icon name="ExclamationTriangleIcon" size={24} className="text-warning" />
           </div>
-          <h3 className="font-heading text-xl font-semibold text-card-foreground">
-            Clear Cart?
-          </h3>
+          <h3 className="font-heading text-xl font-semibold text-card-foreground">Clear Cart?</h3>
         </div>
 
         <p className="mb-6 text-muted-foreground">
@@ -49,6 +44,3 @@ export default function ClearCartModal({ isOpen, onClose, onConfirm }: ClearCart
     </>
   );
 }
-
-
-

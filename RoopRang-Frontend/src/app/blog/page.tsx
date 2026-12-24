@@ -49,7 +49,13 @@ export default function BlogPage() {
                     <div className="flex items-center gap-3 text-sm text-muted-foreground">
                       <span className="flex items-center gap-2">
                         <Icon name="CalendarIcon" size={16} />
-                        <span className="font-medium">{new Date(latestPost.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+                        <span className="font-medium">
+                          {new Date(latestPost.created_at).toLocaleDateString('en-US', {
+                            month: 'long',
+                            day: 'numeric',
+                            year: 'numeric',
+                          })}
+                        </span>
                       </span>
                       <span className="text-border">•</span>
                       <span className="font-medium">By {latestPost.author}</span>
@@ -63,47 +69,55 @@ export default function BlogPage() {
             {otherPosts.length > 0 && (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {otherPosts.map((post: any) => (
-              <Link key={post.id} href={`/blog/${post.slug}`}>
-                <article className="group overflow-hidden rounded-lg border border-border bg-card shadow-elevation-1 hover:shadow-elevation-2 transition-smooth h-full">
-                  <div className="relative aspect-[16/9] overflow-hidden bg-muted">
-                    <AppImage
-                      src={post.image || '/assets/products/1.jpg'}
-                      alt={post.title}
-                      className="h-full w-full object-cover group-hover:scale-105 transition-smooth"
-                    />
-                    <div className="absolute left-4 top-4 rounded-md bg-primary px-3 py-1 text-xs font-medium text-primary-foreground">
-                      {post.category}
-                    </div>
-                  </div>
-                  <div className="p-6">
-                    <h3 className="mb-2 line-clamp-2 font-heading text-lg font-bold text-card-foreground group-hover:text-primary transition-smooth">
-                      {post.title}
-                    </h3>
-                    <p className="mb-4 line-clamp-3 text-sm text-muted-foreground">{post.excerpt}</p>
-                    <div className="flex items-center justify-between text-xs text-muted-foreground">
-                      <div className="flex items-center space-x-4">
-                        <span className="flex items-center space-x-1">
-                          <Icon name="CalendarIcon" size={14} />
-                          <span>{new Date(post.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
-                        </span>
-                        <span className="flex items-center space-x-1">
-                          <Icon name="EyeIcon" size={14} />
-                          <span>{post.views} views</span>
-                        </span>
+                  <Link key={post.id} href={`/blog/${post.slug}`}>
+                    <article className="group overflow-hidden rounded-lg border border-border bg-card shadow-elevation-1 hover:shadow-elevation-2 transition-smooth h-full">
+                      <div className="relative aspect-[16/9] overflow-hidden bg-muted">
+                        <AppImage
+                          src={post.image || '/assets/products/1.jpg'}
+                          alt={post.title}
+                          className="h-full w-full object-cover group-hover:scale-105 transition-smooth"
+                        />
+                        <div className="absolute left-4 top-4 rounded-md bg-primary px-3 py-1 text-xs font-medium text-primary-foreground">
+                          {post.category}
+                        </div>
                       </div>
-                      <span className="flex items-center space-x-1 font-medium text-primary">
-                        <span>Read More</span>
-                        <Icon name="ArrowRightIcon" size={14} />
-                      </span>
-                    </div>
-                  </div>
-                </article>
-              </Link>
-            ))}
-          </div>
+                      <div className="p-6">
+                        <h3 className="mb-2 line-clamp-2 font-heading text-lg font-bold text-card-foreground group-hover:text-primary transition-smooth">
+                          {post.title}
+                        </h3>
+                        <p className="mb-4 line-clamp-3 text-sm text-muted-foreground">
+                          {post.excerpt}
+                        </p>
+                        <div className="flex items-center justify-between text-xs text-muted-foreground">
+                          <div className="flex items-center space-x-4">
+                            <span className="flex items-center space-x-1">
+                              <Icon name="CalendarIcon" size={14} />
+                              <span>
+                                {new Date(post.created_at).toLocaleDateString('en-US', {
+                                  month: 'short',
+                                  day: 'numeric',
+                                  year: 'numeric',
+                                })}
+                              </span>
+                            </span>
+                            <span className="flex items-center space-x-1">
+                              <Icon name="EyeIcon" size={14} />
+                              <span>{post.views} views</span>
+                            </span>
+                          </div>
+                          <span className="flex items-center space-x-1 font-medium text-primary">
+                            <span>Read More</span>
+                            <Icon name="ArrowRightIcon" size={14} />
+                          </span>
+                        </div>
+                      </div>
+                    </article>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </>
         )}
-      </>
-    )}
       </div>
     </div>
   );

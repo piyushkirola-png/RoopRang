@@ -53,16 +53,26 @@ const ProductTabs = ({
   const [createReview] = useCreateReviewMutation();
   const { data: reviewsData, refetch } = useGetProductReviewsQuery(productId);
 
-  const dynamicReviews = reviewsData?.data?.map((r: any) => ({
-    id: r.id.toString(),
-    userName: r.user_name || 'Guest User',
-    rating: r.rating,
-    date: new Date(r.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
-    comment: r.comment,
-    verified: !!r.user_id,
-  })) || [];
+  const dynamicReviews =
+    reviewsData?.data?.map((r: any) => ({
+      id: r.id.toString(),
+      userName: r.user_name || 'Guest User',
+      rating: r.rating,
+      date: new Date(r.created_at).toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      }),
+      comment: r.comment,
+      verified: !!r.user_id,
+    })) || [];
 
-  const handleAddReview = async (newReview: { userName: string; rating: number; title: string; comment: string }) => {
+  const handleAddReview = async (newReview: {
+    userName: string;
+    rating: number;
+    title: string;
+    comment: string;
+  }) => {
     try {
       await createReview({
         product_id: productId,
@@ -90,7 +100,7 @@ const ProductTabs = ({
       {/* Tab Navigation */}
       <div className="border-b border-gray-200">
         <div className="flex space-x-8 overflow-x-auto px-6">
-          {tabs.map((tab) => (
+          {tabs.map(tab => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
@@ -112,21 +122,14 @@ const ProductTabs = ({
         {/* Specifications Tab */}
         {activeTab === 'specifications' && (
           <div className="space-y-6">
-            <h3 className="text-2xl font-bold text-gray-900">
-              Product Specifications
-            </h3>
+            <h3 className="text-2xl font-bold text-gray-900">Product Specifications</h3>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {specifications.map((spec, index) => (
-                <div
-                  key={index}
-                  className="bg-gray-50 rounded-lg p-4 border border-gray-200"
-                >
+                <div key={index} className="bg-gray-50 rounded-lg p-4 border border-gray-200">
                   <div className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">
                     {spec.label}
                   </div>
-                  <div className="text-sm font-medium text-gray-900">
-                    {spec.value}
-                  </div>
+                  <div className="text-sm font-medium text-gray-900">{spec.value}</div>
                 </div>
               ))}
             </div>
@@ -136,19 +139,13 @@ const ProductTabs = ({
         {/* Care Instructions Tab */}
         {activeTab === 'care' && (
           <div className="space-y-6">
-            <h3 className="text-2xl font-bold text-gray-900">
-              Care Instructions
-            </h3>
+            <h3 className="text-2xl font-bold text-gray-900">Care Instructions</h3>
             <div className="bg-green-50 rounded-xl p-6 border border-green-200">
               <div className="space-y-4">
                 {careInstructions.map((instruction, index) => (
                   <div key={index} className="flex items-start space-x-3">
                     <div className="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mt-0.5">
-                      <Icon
-                        name="CheckIcon"
-                        size={16}
-                        className="text-green-600"
-                      />
+                      <Icon name="CheckIcon" size={16} className="text-green-600" />
                     </div>
                     <p className="text-gray-700 leading-relaxed">{instruction}</p>
                   </div>
@@ -161,9 +158,7 @@ const ProductTabs = ({
         {/* Warranty Tab */}
         {activeTab === 'warranty' && (
           <div className="space-y-6">
-            <h3 className="text-2xl font-bold text-gray-900">
-              Warranty Information
-            </h3>
+            <h3 className="text-2xl font-bold text-gray-900">Warranty Information</h3>
             <div className="bg-blue-50 rounded-xl p-8 border border-blue-200">
               <div className="flex items-start space-x-4 mb-6">
                 <div className="flex-shrink-0 w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
@@ -183,9 +178,7 @@ const ProductTabs = ({
         {activeTab === 'reviews' && (
           <div className="space-y-8">
             <div className="flex items-center justify-between">
-              <h3 className="text-2xl font-bold text-gray-900">
-                Customer Reviews
-              </h3>
+              <h3 className="text-2xl font-bold text-gray-900">Customer Reviews</h3>
               <button
                 onClick={() => setIsModalOpen(true)}
                 className="flex items-center space-x-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-blue-700 hover:shadow-lg"
@@ -196,8 +189,11 @@ const ProductTabs = ({
             </div>
 
             <div className="space-y-6">
-              {dynamicReviews.map((review) => (
-                <div key={review.id} className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm hover:shadow-md transition-shadow">
+              {dynamicReviews.map(review => (
+                <div
+                  key={review.id}
+                  className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm hover:shadow-md transition-shadow"
+                >
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex items-start space-x-4">
                       <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-lg">

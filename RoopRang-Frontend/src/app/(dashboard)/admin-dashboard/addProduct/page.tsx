@@ -1,11 +1,17 @@
-"use client";
+'use client';
 
-import { useState, useEffect } from "react";
-import { toast, ToastContainer } from "react-toastify";
+import { useState, useEffect } from 'react';
+import { toast, ToastContainer } from 'react-toastify';
 import { useAuth } from '@/features/auth/hooks/useAuth';
-import { useAddAdminProductMutation, useUpdateAdminProductMutation, useGetAdminProductsQuery, useGetCategoriesQuery, useGetBrandsQuery } from '@/store/api/productsApi';
+import {
+  useAddAdminProductMutation,
+  useUpdateAdminProductMutation,
+  useGetAdminProductsQuery,
+  useGetCategoriesQuery,
+  useGetBrandsQuery,
+} from '@/store/api/productsApi';
 import { useSearchParams, useRouter } from 'next/navigation';
-import { HexColorPicker } from "react-colorful";
+import { HexColorPicker } from 'react-colorful';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import {
   Archive,
@@ -20,26 +26,24 @@ import {
   Trash2,
   Plus,
   type LucideIcon,
-} from "lucide-react";
+} from 'lucide-react';
 
-// Slug generator
 const generateSlug = (name: string) =>
   name
     .toLowerCase()
-    .replaceAll(" ", "-")
-    .replaceAll(/[^\w-]+/g, "");
+    .replaceAll(' ', '-')
+    .replaceAll(/[^\w-]+/g, '');
 
-// Image resizer — keeps images under ImageKit's 25 MP limit
 const resizeImage = (file: File, maxDimension = 4500): Promise<File> => {
-  return new Promise((resolve) => {
-    if (!file.type.startsWith("image/")) {
+  return new Promise(resolve => {
+    if (!file.type.startsWith('image/')) {
       resolve(file);
       return;
     }
 
     const img = new Image();
-    const canvas = document.createElement("canvas");
-    const ctx = canvas.getContext("2d");
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
 
     img.onload = () => {
       try {
@@ -58,12 +62,12 @@ const resizeImage = (file: File, maxDimension = 4500): Promise<File> => {
         }
 
         canvas.toBlob(
-          (blob) => {
+          blob => {
             if (blob) {
-              const newName = file.name.replace(/\.\w+$/, ".jpg");
+              const newName = file.name.replace(/\.\w+$/, '.jpg');
               resolve(
                 new File([blob], newName, {
-                  type: "image/jpeg",
+                  type: 'image/jpeg',
                   lastModified: Date.now(),
                 })
               );
@@ -71,7 +75,7 @@ const resizeImage = (file: File, maxDimension = 4500): Promise<File> => {
               resolve(file);
             }
           },
-          "image/jpeg",
+          'image/jpeg',
           0.92
         );
       } catch {
@@ -84,7 +88,6 @@ const resizeImage = (file: File, maxDimension = 4500): Promise<File> => {
   });
 };
 
-// Interfaces
 interface ProductData {
   name: string;
   slug: string;
@@ -102,7 +105,7 @@ interface ProductData {
   category: string;
   brand: string;
   packingStandard: string;
-  type: "own" | "affiliate";
+  type: 'own' | 'affiliate';
 }
 
 interface Specification {
@@ -126,55 +129,54 @@ const AddProduct = () => {
   const editId = searchParams.get('edit');
 
   const [productData, setProductData] = useState<ProductData>({
-    name: "",
-    slug: "",
-    description: "",
-    longDescription: "",
-    materials: "",
-    careInstructions: "",
-    additionalInfo: "",
+    name: '',
+    slug: '',
+    description: '',
+    longDescription: '',
+    materials: '',
+    careInstructions: '',
+    additionalInfo: '',
     weight: 0,
-    warranty: "",
-    adminEmail: "",
+    warranty: '',
+    adminEmail: '',
     price: 0,
     discountPrice: 0,
     stockQuantity: 0,
-    category: "",
-    brand: "",
-    packingStandard: "",
-    type: "own",
+    category: '',
+    brand: '',
+    packingStandard: '',
+    type: 'own',
   });
 
-  const [specifications, setSpecifications] = useState<Specification[]>([{ key: "", value: "" }]);
+  const [specifications, setSpecifications] = useState<Specification[]>([{ key: '', value: '' }]);
   const [productImages, setProductImages] = useState<string[]>([]);
   const [colors, setColors] = useState<string[]>([]);
   const [sizes, setSizes] = useState<string[]>([]);
   const [features, setFeatures] = useState<string[]>([]);
-  const [variantImageSets, setVariantImageSets] = useState<Array<{
-    id: string;
-    color: string;
-    size: string;
-    images: string[];
-  }>>([]);
+  const [variantImageSets, setVariantImageSets] = useState<
+    Array<{
+      id: string;
+      color: string;
+      size: string;
+      images: string[];
+    }>
+  >([]);
   const [isFeatured, setIsFeatured] = useState(false);
   const [isNewArrival, setIsNewArrival] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState("");
-  const [customCategory, setCustomCategory] = useState("");
-  const [selectedBrand, setSelectedBrand] = useState("");
-  const [customBrand, setCustomBrand] = useState("");
-  const [currentColor, setCurrentColor] = useState("#ff0000");
+  const [selectedCategory, setSelectedCategory] = useState('');
+  const [customCategory, setCustomCategory] = useState('');
+  const [selectedBrand, setSelectedBrand] = useState('');
+  const [customBrand, setCustomBrand] = useState('');
+  const [currentColor, setCurrentColor] = useState('#ff0000');
   const { user } = useAuth();
 
-  // Set mounted state
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  // Load product data if in edit mode
   const [hasLoadedEdit, setHasLoadedEdit] = useState(false);
 
   useEffect(() => {
-    // Only load once per editId — prevents overwriting user edits on refetch
     if (!editId || hasLoadedEdit) return;
     if (!adminProductsData?.data) return;
 
@@ -184,29 +186,30 @@ const AddProduct = () => {
     if (!product) return;
 
     setProductData({
-      name: product.name || "",
-      slug: product.slug || "",
-      description: product.description || "",
-      longDescription: product.long_description || "",
-      materials: product.materials || "",
-      careInstructions: product.care_instructions || "",
-      additionalInfo: product.additional_info || "",
+      name: product.name || '',
+      slug: product.slug || '',
+      description: product.description || '',
+      longDescription: product.long_description || '',
+      materials: product.materials || '',
+      careInstructions: product.care_instructions || '',
+      additionalInfo: product.additional_info || '',
       weight: Number(product.weight) || 0,
-      warranty: product.warranty || "",
-      adminEmail: product.admin_email || "",
+      warranty: product.warranty || '',
+      adminEmail: product.admin_email || '',
       price: Number(product.price) || 0,
       discountPrice: Number(product.discount_price) || 0,
       stockQuantity: Number(product.stock_quantity) || 0,
-      category: product.category || "",
-      brand: product.brand || "",
-      packingStandard: product.packing_standard || "",
-      type: product.type || "own",
+      category: product.category || '',
+      brand: product.brand || '',
+      packingStandard: product.packing_standard || '',
+      type: product.type || 'own',
     });
 
     try {
-      const parsedSpecs = typeof product.specifications === 'string'
-        ? JSON.parse(product.specifications)
-        : product.specifications || [];
+      const parsedSpecs =
+        typeof product.specifications === 'string'
+          ? JSON.parse(product.specifications)
+          : product.specifications || [];
       setSpecifications(Array.isArray(parsedSpecs) ? parsedSpecs : []);
 
       const parseJsonField = (field: any, fallback: any[] = []) => {
@@ -214,7 +217,11 @@ const AddProduct = () => {
         if (Array.isArray(field)) return field;
         if (typeof field === 'string') {
           if (field.startsWith('[') || field.startsWith('{')) {
-            try { return JSON.parse(field); } catch { return fallback; }
+            try {
+              return JSON.parse(field);
+            } catch {
+              return fallback;
+            }
           }
           return [field];
         }
@@ -229,18 +236,21 @@ const AddProduct = () => {
       const productVariants = parseJsonField(product.variants, []);
       const formattedVariants = productVariants
         .filter((v: any) => v.images && Array.isArray(v.images) && v.images.length > 0)
-        .filter((v: any, index: number, self: any[]) =>
-          index === self.findIndex((t: any) =>
-            (t.variantId === v.variantId || t.id === v.id) &&
-            (t.color?.code || t.color) === (v.color?.code || v.color) &&
-            t.size === v.size
-          )
+        .filter(
+          (v: any, index: number, self: any[]) =>
+            index ===
+            self.findIndex(
+              (t: any) =>
+                (t.variantId === v.variantId || t.id === v.id) &&
+                (t.color?.code || t.color) === (v.color?.code || v.color) &&
+                t.size === v.size
+            )
         )
         .map((v: any) => ({
           id: v.variantId || v.id || Date.now().toString(),
           color: v.color?.code || v.color || '',
           size: v.size || '',
-          images: Array.isArray(v.images) ? v.images : []
+          images: Array.isArray(v.images) ? v.images : [],
         }));
       setVariantImageSets(formattedVariants);
     } catch (e) {
@@ -254,7 +264,7 @@ const AddProduct = () => {
     if (fetchedCategories.includes(product.category)) {
       setSelectedCategory(product.category);
     } else {
-      setSelectedCategory("Others");
+      setSelectedCategory('Others');
       setCustomCategory(product.category);
     }
 
@@ -262,7 +272,7 @@ const AddProduct = () => {
     if (fetchedBrands.includes(product.brand)) {
       setSelectedBrand(product.brand);
     } else {
-      setSelectedBrand("Others");
+      setSelectedBrand('Others');
       setCustomBrand(product.brand);
     }
 
@@ -276,66 +286,69 @@ const AddProduct = () => {
   };
 
   const removeColor = (color: string) => {
-    setColors(colors.filter((c) => c !== color));
+    setColors(colors.filter(c => c !== color));
   };
 
-  const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value, type } = e.target;
 
     if (name === 'name') {
       const baseSlug = generateSlug(value);
-      setProductData((prev) => ({
+      setProductData(prev => ({
         ...prev,
         name: value,
         slug: slugCounter > 1 ? `${baseSlug}-${slugCounter}` : baseSlug,
       }));
     } else {
-      setProductData((prev) => ({
+      setProductData(prev => ({
         ...prev,
-        [name]: type === "number" ? Number(value) : value,
+        [name]: type === 'number' ? Number(value) : value,
       }));
     }
   };
 
   const addVariantImageSet = () => {
-    setVariantImageSets(prev => [...prev, {
-      id: Date.now().toString(),
-      color: '',
-      size: '',
-      images: []
-    }]);
+    setVariantImageSets(prev => [
+      ...prev,
+      {
+        id: Date.now().toString(),
+        color: '',
+        size: '',
+        images: [],
+      },
+    ]);
   };
 
   const updateVariantImageSet = (id: string, field: string, value: any) => {
-    setVariantImageSets(prev => prev.map(set =>
-      set.id === id ? { ...set, [field]: value } : set
-    ));
+    setVariantImageSets(prev =>
+      prev.map(set => (set.id === id ? { ...set, [field]: value } : set))
+    );
   };
 
   const removeVariantImageSet = (id: string) => {
     setVariantImageSets(prev => prev.filter(set => set.id !== id));
   };
 
-  const handleVariantImageSetUpload = async (e: React.ChangeEvent<HTMLInputElement>, setId: string) => {
+  const handleVariantImageSetUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+    setId: string
+  ) => {
     const files = Array.from(e.target.files || []);
     if (files.length === 0) return;
 
     setLoading(true);
     try {
-      const resizedFiles = await Promise.all(
-        files.map((file) => resizeImage(file, 4500))
-      );
+      const resizedFiles = await Promise.all(files.map(file => resizeImage(file, 4500)));
 
-      const uploadPromises = resizedFiles.map((file) =>
+      const uploadPromises = resizedFiles.map(file =>
         uploadImageToImageKit(file, 'products/variants')
       );
       const uploadedUrls = await Promise.all(uploadPromises);
 
-      updateVariantImageSet(setId, 'images',
-        [...(variantImageSets.find(set => set.id === setId)?.images || []), ...uploadedUrls]
-      );
+      updateVariantImageSet(setId, 'images', [
+        ...(variantImageSets.find(set => set.id === setId)?.images || []),
+        ...uploadedUrls,
+      ]);
 
       toast.success('✅ Variant images uploaded!');
     } catch (_error) {
@@ -355,25 +368,25 @@ const AddProduct = () => {
 
   const resetForm = () => {
     setProductData({
-      name: "",
-      slug: "",
-      description: "",
-      longDescription: "",
-      materials: "",
-      careInstructions: "",
-      additionalInfo: "",
+      name: '',
+      slug: '',
+      description: '',
+      longDescription: '',
+      materials: '',
+      careInstructions: '',
+      additionalInfo: '',
       weight: 0,
-      warranty: "",
-      adminEmail: "",
+      warranty: '',
+      adminEmail: '',
       price: 0,
       discountPrice: 0,
       stockQuantity: 0,
-      category: "",
-      brand: "",
-      packingStandard: "",
-      type: "own",
+      category: '',
+      brand: '',
+      packingStandard: '',
+      type: 'own',
     });
-    setSpecifications([{ key: "", value: "" }]);
+    setSpecifications([{ key: '', value: '' }]);
     setProductImages([]);
     setColors([]);
     setSizes([]);
@@ -382,41 +395,39 @@ const AddProduct = () => {
     setIsFeatured(false);
     setIsNewArrival(false);
     setSlugCounter(1);
-    setSelectedCategory("");
-    setCustomCategory("");
-    setSelectedBrand("");
-    setCustomBrand("");
+    setSelectedCategory('');
+    setCustomCategory('');
+    setSelectedBrand('');
+    setCustomBrand('');
     setHasLoadedEdit(false);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const finalCategory =
-      selectedCategory === "Others" ? customCategory.trim() : selectedCategory;
+    const finalCategory = selectedCategory === 'Others' ? customCategory.trim() : selectedCategory;
 
-    const finalBrand =
-      selectedBrand === "Others" ? customBrand.trim() : selectedBrand;
+    const finalBrand = selectedBrand === 'Others' ? customBrand.trim() : selectedBrand;
 
     if (!finalCategory) {
-      toast.error("❌ Please select or enter a category.");
+      toast.error('❌ Please select or enter a category.');
       return;
     }
 
     if (!finalBrand) {
-      toast.error("❌ Please select or enter a brand.");
+      toast.error('❌ Please select or enter a brand.');
       return;
     }
 
-    const adminEmail = user?.email || "";
-    const adminName = user?.fullName || "Admin User";
-    const adminNumber = user?.mobile || "1234567890";
+    const adminEmail = user?.email || '';
+    const adminName = user?.fullName || 'Admin User';
+    const adminNumber = user?.mobile || '1234567890';
 
     const finalData = {
       ...productData,
       category: finalCategory,
       brand: finalBrand,
-      type: "own",
+      type: 'own',
       productImages,
       specifications,
       colors,
@@ -431,8 +442,8 @@ const AddProduct = () => {
       tags: [],
       deliveryCharges: [],
       defaultDeliveryCharge: 0,
-      videoUrl: "",
-      affiliateLink: ""
+      videoUrl: '',
+      affiliateLink: '',
     };
 
     setLoading(true);
@@ -440,13 +451,13 @@ const AddProduct = () => {
     try {
       if (editId) {
         await updateAdminProduct({ id: editId, data: finalData }).unwrap();
-        toast.success("✅ Product updated successfully!");
+        toast.success('✅ Product updated successfully!');
         setTimeout(() => {
           router.push('/admin-dashboard/products');
         }, 2000);
       } else {
         await addAdminProduct(finalData).unwrap();
-        toast.success("✅ Product added successfully!");
+        toast.success('✅ Product added successfully!');
         resetForm();
         setTimeout(() => {
           router.push('/admin-dashboard/products');
@@ -455,14 +466,12 @@ const AddProduct = () => {
     } catch (err: any) {
       if (err.status === 400 && err.data?.message?.includes('slug')) {
         setSlugCounter(prev => prev + 1);
-        toast.error("Slug exists, trying with different number...");
+        toast.error('Slug exists, trying with different number...');
         return;
       }
 
       if (err.status === 400) {
-        toast.error(
-          `❌ ${err.data?.message || "Validation error."}`
-        );
+        toast.error(`❌ ${err.data?.message || 'Validation error.'}`);
       } else {
         toast.error(`❌ Failed to ${editId ? 'update' : 'add'} product.`);
       }
@@ -475,18 +484,14 @@ const AddProduct = () => {
     const files = Array.from(e.target.files || []);
     setLoading(true);
     try {
-      const resizedFiles = await Promise.all(
-        files.map((file) => resizeImage(file, 4500))
-      );
+      const resizedFiles = await Promise.all(files.map(file => resizeImage(file, 4500)));
 
-      const uploadPromises = resizedFiles.map((file) =>
-        uploadImageToImageKit(file, 'products')
-      );
+      const uploadPromises = resizedFiles.map(file => uploadImageToImageKit(file, 'products'));
       const uploadedUrls = await Promise.all(uploadPromises);
-      setProductImages((prev) => [...prev, ...uploadedUrls]);
-      toast.success("✅ Images uploaded!");
+      setProductImages(prev => [...prev, ...uploadedUrls]);
+      toast.success('✅ Images uploaded!');
     } catch (_error) {
-      toast.error("❌ Image upload failed!");
+      toast.error('❌ Image upload failed!');
     } finally {
       setLoading(false);
     }
@@ -495,12 +500,12 @@ const AddProduct = () => {
   const renderInputField = (
     label: string,
     name: keyof ProductData,
-    type = "text",
+    type = 'text',
     Icon?: LucideIcon,
-    iconColor = "#6B3F26",
+    iconColor = '#6B3F26',
     required = false
   ) => {
-    const isMultiline = name === "description" || name === "longDescription";
+    const isMultiline = name === 'description' || name === 'longDescription';
 
     return (
       <div className="flex flex-col gap-1">
@@ -523,18 +528,20 @@ const AddProduct = () => {
               value={productData[name] as string}
               onChange={handleInputChange}
               rows={5}
-              className={`w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200 ${Icon ? "pl-11" : ""
-                }`}
+              className={`w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200 ${
+                Icon ? 'pl-11' : ''
+              }`}
             />
           ) : (
             <input
               type={type}
               name={name}
               required={required}
-              value={productData[name] === 0 ? "" : productData[name]}
+              value={productData[name] === 0 ? '' : productData[name]}
               onChange={handleInputChange}
-              className={`w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200 ${Icon ? "pl-11" : ""
-                }`}
+              className={`w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200 ${
+                Icon ? 'pl-11' : ''
+              }`}
             />
           )}
         </div>
@@ -542,25 +549,22 @@ const AddProduct = () => {
     );
   };
 
-  const renderArrayField = (
-    label: string,
-    state: string[],
-    setter: any,
-    required = false
-  ) => (
+  const renderArrayField = (label: string, state: string[], setter: any, required = false) => (
     <div className="flex flex-col gap-4">
       <label className="font-bold text-gray-800 flex items-center gap-2">
         {label}
         {required && <span className="text-red-500">*</span>}
       </label>
 
-      {label === "Product Images" ? (
+      {label === 'Product Images' ? (
         <div className="space-y-4">
           <div className="flex items-center justify-center w-full">
             <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-gray-300 border-dashed rounded-xl cursor-pointer bg-gray-50 hover:bg-gray-100 transition-colors">
               <div className="flex flex-col items-center justify-center pt-5 pb-6">
                 <Plus className="w-8 h-8 text-gray-400 mb-2" />
-                <p className="text-sm text-gray-500 font-medium">Click or drag to upload {label.toLowerCase()}</p>
+                <p className="text-sm text-gray-500 font-medium">
+                  Click or drag to upload {label.toLowerCase()}
+                </p>
               </div>
               <input
                 name="product-images"
@@ -601,13 +605,13 @@ const AddProduct = () => {
                     name={`${label.toLowerCase()}-${idx}`}
                     value={val}
                     placeholder={`Enter ${label.slice(0, -1)}...`}
-                    onChange={(e) => {
+                    onChange={e => {
                       const newState = [...state];
                       newState[idx] = e.target.value;
                       setter(newState);
                     }}
                     className="w-full pl-4 pr-4 py-3 bg-white border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-primary focus:border-transparent focus:outline-none transition-all shadow-sm"
-                    required={required && val.trim() !== ""}
+                    required={required && val.trim() !== ''}
                   />
                 </div>
                 <button
@@ -622,7 +626,7 @@ const AddProduct = () => {
             ))}
             <button
               type="button"
-              onClick={() => setter([...state, ""])}
+              onClick={() => setter([...state, ''])}
               className="mt-2 flex items-center justify-center gap-2 w-full py-3 border-2 border-dashed border-gray-200 rounded-xl text-mocha-grey hover:text-primary hover:border-primary hover:bg-primary/5 transition-all text-sm font-bold"
             >
               <Plus className="w-4 h-4" />
@@ -647,15 +651,23 @@ const AddProduct = () => {
       </label>
       <div className="grid grid-cols-1 gap-4">
         {state.map((item, idx) => (
-          <div key={`spec-${idx}`} className="flex gap-4 items-end bg-gray-50/50 p-4 rounded-xl border border-gray-200">
+          <div
+            key={`spec-${idx}`}
+            className="flex gap-4 items-end bg-gray-50/50 p-4 rounded-xl border border-gray-200"
+          >
             <div className="flex-1">
-              <label htmlFor={`spec-key-${idx}`} className="text-xs font-bold text-mocha-grey mb-1 block uppercase">Feature / Key</label>
+              <label
+                htmlFor={`spec-key-${idx}`}
+                className="text-xs font-bold text-mocha-grey mb-1 block uppercase"
+              >
+                Feature / Key
+              </label>
               <input
                 id={`spec-key-${idx}`}
                 name={`spec-key-${idx}`}
                 placeholder="e.g. Dimensions"
                 value={item.key}
-                onChange={(e) => {
+                onChange={e => {
                   const newState = [...state];
                   newState[idx] = { ...item, key: e.target.value };
                   setter(newState);
@@ -664,13 +676,18 @@ const AddProduct = () => {
               />
             </div>
             <div className="flex-1">
-              <label htmlFor={`spec-value-${idx}`} className="text-xs font-bold text-mocha-grey mb-1 block uppercase">Description / Value</label>
+              <label
+                htmlFor={`spec-value-${idx}`}
+                className="text-xs font-bold text-mocha-grey mb-1 block uppercase"
+              >
+                Description / Value
+              </label>
               <input
                 id={`spec-value-${idx}`}
                 name={`spec-value-${idx}`}
                 placeholder="e.g. 10x10x5 cm"
                 value={item.value}
-                onChange={(e) => {
+                onChange={e => {
                   const newState = [...state];
                   newState[idx] = { ...item, value: e.target.value };
                   setter(newState);
@@ -691,7 +708,7 @@ const AddProduct = () => {
       </div>
       <button
         type="button"
-        onClick={() => setter([...state, { key: "", value: "" }])}
+        onClick={() => setter([...state, { key: '', value: '' }])}
         className="self-start px-6 py-2 bg-primary/10 text-primary rounded-xl text-sm font-bold hover:bg-primary/20 transition-all"
       >
         + Add Specification
@@ -713,7 +730,7 @@ const AddProduct = () => {
         </button>
       </div>
 
-      {variantImageSets.map((set) => (
+      {variantImageSets.map(set => (
         <div key={set.id} className="border border-gray-200 rounded-xl p-6 bg-gray-50/50">
           <div className="flex items-center justify-between mb-6">
             <h4 className="font-semibold text-gray-700">Variant Image Set</h4>
@@ -732,15 +749,20 @@ const AddProduct = () => {
               <label className="text-sm font-medium text-gray-700">Color</label>
               <div className="flex flex-wrap gap-2 p-2 border border-gray-300 rounded-lg bg-white min-h-[50px]">
                 {colors.length === 0 ? (
-                  <p className="text-xs text-gray-400 italic py-2">Add colors in the section above first</p>
+                  <p className="text-xs text-gray-400 italic py-2">
+                    Add colors in the section above first
+                  </p>
                 ) : (
                   colors.map((color, colorIdx) => (
                     <button
                       key={`${set.id}-color-${colorIdx}`}
                       type="button"
                       onClick={() => updateVariantImageSet(set.id, 'color', color)}
-                      className={`w-6 h-6 rounded-full border-2 transition-all ${set.color === color ? 'border-primary ring-2 ring-primary/20 scale-110' : 'border-gray-200 hover:scale-105'
-                        }`}
+                      className={`w-6 h-6 rounded-full border-2 transition-all ${
+                        set.color === color
+                          ? 'border-primary ring-2 ring-primary/20 scale-110'
+                          : 'border-gray-200 hover:scale-105'
+                      }`}
                       style={{ backgroundColor: color }}
                       title={color}
                     />
@@ -749,8 +771,13 @@ const AddProduct = () => {
               </div>
               {set.color && (
                 <div className="flex items-center gap-2 px-1">
-                  <div className="w-3 h-3 rounded-full border border-gray-300" style={{ backgroundColor: set.color }} />
-                  <span className="text-xs font-medium text-gray-500 uppercase">{String(set.color)}</span>
+                  <div
+                    className="w-3 h-3 rounded-full border border-gray-300"
+                    style={{ backgroundColor: set.color }}
+                  />
+                  <span className="text-xs font-medium text-gray-500 uppercase">
+                    {String(set.color)}
+                  </span>
                 </div>
               )}
             </div>
@@ -760,15 +787,17 @@ const AddProduct = () => {
               <label className="text-sm font-medium text-gray-700">Size</label>
               <select
                 value={set.size}
-                onChange={(e) => updateVariantImageSet(set.id, 'size', e.target.value)}
+                onChange={e => updateVariantImageSet(set.id, 'size', e.target.value)}
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:outline-none bg-white"
               >
                 <option value="">Select Size</option>
-                {sizes.filter(s => s.trim() !== "").map((size, sizeIdx) => (
-                  <option key={`${set.id}-size-${sizeIdx}`} value={size}>
-                    {size}
-                  </option>
-                ))}
+                {sizes
+                  .filter(s => s.trim() !== '')
+                  .map((size, sizeIdx) => (
+                    <option key={`${set.id}-size-${sizeIdx}`} value={size}>
+                      {size}
+                    </option>
+                  ))}
               </select>
             </div>
 
@@ -783,7 +812,7 @@ const AddProduct = () => {
                 <input
                   type="file"
                   multiple
-                  onChange={(e) => handleVariantImageSetUpload(e, set.id)}
+                  onChange={e => handleVariantImageSetUpload(e, set.id)}
                   className="hidden"
                 />
               </label>
@@ -793,7 +822,9 @@ const AddProduct = () => {
           {/* Display Uploaded Images */}
           {set.images.length > 0 && (
             <div className="space-y-2 mt-6">
-              <label className="text-sm font-medium text-gray-700">Uploaded Images ({set.images.length}):</label>
+              <label className="text-sm font-medium text-gray-700">
+                Uploaded Images ({set.images.length}):
+              </label>
               <div className="flex flex-wrap gap-3">
                 {set.images.map((img, imgIdx) => (
                   <div key={`${set.id}-img-${imgIdx}`} className="relative group">
@@ -855,26 +886,45 @@ const AddProduct = () => {
               )}
               <form onSubmit={handleSubmit} className="space-y-10">
                 <div className="text-center">
-                  <h1 className="text-3xl font-bold text-espresso">{editId ? 'Edit Product' : 'Add Product'}</h1>
-                  <p className="text-mocha-grey mt-1">Manage your product details, inventory, and media assets.</p>
+                  <h1 className="text-3xl font-bold text-espresso">
+                    {editId ? 'Edit Product' : 'Add Product'}
+                  </h1>
+                  <p className="text-mocha-grey mt-1">
+                    Manage your product details, inventory, and media assets.
+                  </p>
                 </div>
 
                 {/* Section 1: Basic Information */}
                 <div className="space-y-6">
                   <h2 className="text-xl font-bold text-espresso py-2">Basic Information</h2>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {renderInputField("Product Name", "name", "text", Tag, "#6B3F26", true)}
-                    {renderInputField("Slug", "slug", "text", Sliders, "#6B3F26", true)}
+                    {renderInputField('Product Name', 'name', 'text', Tag, '#6B3F26', true)}
+                    {renderInputField('Slug', 'slug', 'text', Sliders, '#6B3F26', true)}
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {renderInputField("Description", "description", "text", FileText, "#6B3F26", true)}
-                    {renderInputField("Long Description", "longDescription", "text", FileText, "#6B3F26")}
+                    {renderInputField(
+                      'Description',
+                      'description',
+                      'text',
+                      FileText,
+                      '#6B3F26',
+                      true
+                    )}
+                    {renderInputField(
+                      'Long Description',
+                      'longDescription',
+                      'text',
+                      FileText,
+                      '#6B3F26'
+                    )}
                   </div>
                 </div>
 
                 {/* Section 2: Physical Attributes & Category */}
                 <div className="space-y-6">
-                  <h2 className="text-xl font-bold text-espresso py-2">Physical Details & Categorization</h2>
+                  <h2 className="text-xl font-bold text-espresso py-2">
+                    Physical Details & Categorization
+                  </h2>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div className="flex flex-col gap-1">
                       <label className="font-semibold text-gray-800 mb-1 flex items-center gap-1">
@@ -883,7 +933,7 @@ const AddProduct = () => {
                       <select
                         className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200"
                         value={selectedCategory}
-                        onChange={(e) => setSelectedCategory(e.target.value)}
+                        onChange={e => setSelectedCategory(e.target.value)}
                       >
                         <option value="">Select a category</option>
                         {categoriesData?.categories?.map((cat: any) => (
@@ -893,13 +943,13 @@ const AddProduct = () => {
                         ))}
                         <option value="Others">Others</option>
                       </select>
-                      {selectedCategory === "Others" && (
+                      {selectedCategory === 'Others' && (
                         <input
                           type="text"
                           className="mt-2 w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200"
                           placeholder="Enter custom category"
                           value={customCategory}
-                          onChange={(e) => setCustomCategory(e.target.value)}
+                          onChange={e => setCustomCategory(e.target.value)}
                         />
                       )}
                     </div>
@@ -910,7 +960,7 @@ const AddProduct = () => {
                       <select
                         className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200"
                         value={selectedBrand}
-                        onChange={(e) => setSelectedBrand(e.target.value)}
+                        onChange={e => setSelectedBrand(e.target.value)}
                         required
                       >
                         <option value="">Select a brand</option>
@@ -921,38 +971,71 @@ const AddProduct = () => {
                         ))}
                         <option value="Others">Others</option>
                       </select>
-                      {selectedBrand === "Others" && (
+                      {selectedBrand === 'Others' && (
                         <input
                           type="text"
                           className="mt-2 w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200"
                           placeholder="Enter custom brand"
                           value={customBrand}
-                          onChange={(e) => setCustomBrand(e.target.value)}
+                          onChange={e => setCustomBrand(e.target.value)}
                           required
                         />
                       )}
                     </div>
-                    {renderInputField("Packing Standard", "packingStandard", "text", Box, "#6B3F26")}
-                    {renderInputField("Weight (kg)", "weight", "number", Weight, "#6B3F26")}
+                    {renderInputField(
+                      'Packing Standard',
+                      'packingStandard',
+                      'text',
+                      Box,
+                      '#6B3F26'
+                    )}
+                    {renderInputField('Weight (kg)', 'weight', 'number', Weight, '#6B3F26')}
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {renderInputField("Materials", "materials", "text", Box, "#6B3F26")}
-                    {renderInputField("Warranty", "warranty", "text", Shield, "#6B3F26")}
-                    {renderInputField("Care Instructions", "careInstructions", "text", Info, "#6B3F26")}
+                    {renderInputField('Materials', 'materials', 'text', Box, '#6B3F26')}
+                    {renderInputField('Warranty', 'warranty', 'text', Shield, '#6B3F26')}
+                    {renderInputField(
+                      'Care Instructions',
+                      'careInstructions',
+                      'text',
+                      Info,
+                      '#6B3F26'
+                    )}
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {renderInputField("Additional Info", "additionalInfo", "text", Info, "#6B3F26")}
+                    {renderInputField('Additional Info', 'additionalInfo', 'text', Info, '#6B3F26')}
                   </div>
-                  {renderKeyValueField("Specifications", specifications, setSpecifications)}
+                  {renderKeyValueField('Specifications', specifications, setSpecifications)}
                 </div>
 
                 {/* Section 3: Pricing & Inventory */}
                 <div className="space-y-6">
                   <h2 className="text-xl font-bold text-espresso py-2">Pricing & Inventory</h2>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {renderInputField("Regular Price", "price", "number", DollarSign, "#6B3F26", true)}
-                    {renderInputField("Discount Price", "discountPrice", "number", DollarSign, "#6B3F26", true)}
-                    {renderInputField("Stock Quantity", "stockQuantity", "number", Archive, "#6B3F26", true)}
+                    {renderInputField(
+                      'Regular Price',
+                      'price',
+                      'number',
+                      DollarSign,
+                      '#6B3F26',
+                      true
+                    )}
+                    {renderInputField(
+                      'Discount Price',
+                      'discountPrice',
+                      'number',
+                      DollarSign,
+                      '#6B3F26',
+                      true
+                    )}
+                    {renderInputField(
+                      'Stock Quantity',
+                      'stockQuantity',
+                      'number',
+                      Archive,
+                      '#6B3F26',
+                      true
+                    )}
                   </div>
                 </div>
 
@@ -961,15 +1044,13 @@ const AddProduct = () => {
                   <h2 className="text-xl font-bold text-espresso py-2">Media & Attributes</h2>
 
                   <div className="bg-gray-50/50 p-6 rounded-2xl border border-dashed border-gray-300">
-                    {renderArrayField("Product Images", productImages, setProductImages, true)}
+                    {renderArrayField('Product Images', productImages, setProductImages, true)}
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                     <div className="space-y-8">
-                      {renderArrayField("Sizes", sizes, setSizes)}
-                      <div className="pt-4">
-                        {renderVariantImageUploader()}
-                      </div>
+                      {renderArrayField('Sizes', sizes, setSizes)}
+                      <div className="pt-4">{renderVariantImageUploader()}</div>
                     </div>
 
                     <div className="space-y-6">
@@ -991,7 +1072,7 @@ const AddProduct = () => {
                             <input
                               type="text"
                               value={currentColor}
-                              onChange={(e) => setCurrentColor(e.target.value)}
+                              onChange={e => setCurrentColor(e.target.value)}
                               className="border border-gray-200 rounded-lg px-3 py-1.5 text-xs w-24 focus:outline-none focus:ring-2 focus:ring-primary"
                             />
                             <button
@@ -1004,7 +1085,7 @@ const AddProduct = () => {
                           </div>
                           {colors.length > 0 && (
                             <div className="flex flex-wrap gap-2 p-2 bg-gray-50 rounded-lg">
-                              {colors.map((color) => (
+                              {colors.map(color => (
                                 <div
                                   key={color}
                                   onClick={() => removeColor(color)}
@@ -1024,7 +1105,7 @@ const AddProduct = () => {
                             type="checkbox"
                             className="w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary"
                             checked={isFeatured}
-                            onChange={(e) => setIsFeatured(e.target.checked)}
+                            onChange={e => setIsFeatured(e.target.checked)}
                           />
                           Featured Product
                         </label>
@@ -1033,7 +1114,7 @@ const AddProduct = () => {
                             type="checkbox"
                             className="w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary"
                             checked={isNewArrival}
-                            onChange={(e) => setIsNewArrival(e.target.checked)}
+                            onChange={e => setIsNewArrival(e.target.checked)}
                           />
                           New Arrival
                         </label>
@@ -1044,7 +1125,7 @@ const AddProduct = () => {
 
                 <div className="space-y-6">
                   <h2 className="text-xl font-bold text-espresso py-2">Additional Features</h2>
-                  {renderArrayField("Features", features, setFeatures)}
+                  {renderArrayField('Features', features, setFeatures)}
                 </div>
 
                 <div className="pt-6">

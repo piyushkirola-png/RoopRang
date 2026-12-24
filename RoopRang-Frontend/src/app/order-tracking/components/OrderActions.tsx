@@ -54,7 +54,7 @@ const OrderActions = ({
   canReturn,
   orderTotal = 0,
   paymentMethod = 'UPI',
-  orderStatus = 'pending'
+  orderStatus = 'pending',
 }: OrderActionsProps) => {
   const [isHydrated, setIsHydrated] = useState(false);
   const [isGeneratingInvoice, setIsGeneratingInvoice] = useState(false);
@@ -73,9 +73,13 @@ const OrderActions = ({
   const [isSubmittingReport, setIsSubmittingReport] = useState(false);
 
   // Show success/confirmation messages
-  const [showSuccessMessage, setShowSuccessMessage] = useState<{ type: 'cancel' | 'report'; message: string } | null>(null);
+  const [showSuccessMessage, setShowSuccessMessage] = useState<{
+    type: 'cancel' | 'report';
+    message: string;
+  } | null>(null);
 
-  const totalAmount = typeof orderTotal === 'string' ? parseFloat(orderTotal) : Number(orderTotal) || 0;
+  const totalAmount =
+    typeof orderTotal === 'string' ? parseFloat(orderTotal) : Number(orderTotal) || 0;
 
   useEffect(() => {
     setIsHydrated(true);
@@ -95,18 +99,63 @@ const OrderActions = ({
   const getAmountInWords = (amount: number): string => {
     if (amount === 0) return 'Zero';
 
-    const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine',
-      'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen',
-      'Seventeen', 'Eighteen', 'Nineteen'];
-    const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+    const ones = [
+      '',
+      'One',
+      'Two',
+      'Three',
+      'Four',
+      'Five',
+      'Six',
+      'Seven',
+      'Eight',
+      'Nine',
+      'Ten',
+      'Eleven',
+      'Twelve',
+      'Thirteen',
+      'Fourteen',
+      'Fifteen',
+      'Sixteen',
+      'Seventeen',
+      'Eighteen',
+      'Nineteen',
+    ];
+    const tens = [
+      '',
+      '',
+      'Twenty',
+      'Thirty',
+      'Forty',
+      'Fifty',
+      'Sixty',
+      'Seventy',
+      'Eighty',
+      'Ninety',
+    ];
 
     const numToWords = (n: number): string => {
       if (n < 20) return ones[n];
       if (n < 100) return tens[Math.floor(n / 10)] + (n % 10 ? ' ' + ones[n % 10] : '');
-      if (n < 1000) return ones[Math.floor(n / 100)] + ' Hundred' + (n % 100 ? ' ' + numToWords(n % 100) : '');
-      if (n < 100000) return numToWords(Math.floor(n / 1000)) + ' Thousand' + (n % 1000 ? ' ' + numToWords(n % 1000) : '');
-      if (n < 10000000) return numToWords(Math.floor(n / 100000)) + ' Lakh' + (n % 100000 ? ' ' + numToWords(n % 100000) : '');
-      return numToWords(Math.floor(n / 10000000)) + ' Crore' + (n % 10000000 ? ' ' + numToWords(n % 10000000) : '');
+      if (n < 1000)
+        return ones[Math.floor(n / 100)] + ' Hundred' + (n % 100 ? ' ' + numToWords(n % 100) : '');
+      if (n < 100000)
+        return (
+          numToWords(Math.floor(n / 1000)) +
+          ' Thousand' +
+          (n % 1000 ? ' ' + numToWords(n % 1000) : '')
+        );
+      if (n < 10000000)
+        return (
+          numToWords(Math.floor(n / 100000)) +
+          ' Lakh' +
+          (n % 100000 ? ' ' + numToWords(n % 100000) : '')
+        );
+      return (
+        numToWords(Math.floor(n / 10000000)) +
+        ' Crore' +
+        (n % 10000000 ? ' ' + numToWords(n % 10000000) : '')
+      );
     };
 
     const rupees = Math.floor(amount);
@@ -130,9 +179,9 @@ const OrderActions = ({
     try {
       const response = await fetch(`${API_URL}/orders/${orderIdNum}/invoice`, {
         headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        }
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
       });
 
       if (!response.ok) {
@@ -175,7 +224,9 @@ const OrderActions = ({
     const addressPrimary = [addressLine1, addressLine2].filter(Boolean).join(', ');
     const addressSecondary = [city, state].filter(Boolean).join(', ');
     const addressFull = [addressPrimary, addressSecondary].filter(Boolean).join(', ');
-    const addressWithPin = addressFull ? `${addressFull}${pincode ? ` - ${pincode}` : ''}` : (pincode || 'N/A');
+    const addressWithPin = addressFull
+      ? `${addressFull}${pincode ? ` - ${pincode}` : ''}`
+      : pincode || 'N/A';
 
     const items = Array.isArray(invoice.items) ? invoice.items : [];
     const subtotal = Number(invoice.subtotal || 0);
@@ -185,12 +236,16 @@ const OrderActions = ({
     const total = Number(invoice.total || 0);
     const orderDate = invoice.orderDate || new Date().toLocaleDateString('en-GB');
 
-    const fallbackRow = '<tr><td class="table-cell" colspan="4" style="text-align:center;">No items found</td></tr>';
-    const itemRows = items.length > 0 ? items.map((item: any, index: number) => {
-      const qty = Number(item.quantity || 0);
-      const price = Number(item.price || 0);
-      const lineTotal = Number(item.total || qty * price || 0);
-      return `
+    const fallbackRow =
+      '<tr><td class="table-cell" colspan="4" style="text-align:center;">No items found</td></tr>';
+    const itemRows =
+      items.length > 0
+        ? items
+            .map((item: any, index: number) => {
+              const qty = Number(item.quantity || 0);
+              const price = Number(item.price || 0);
+              const lineTotal = Number(item.total || qty * price || 0);
+              return `
         <tr>
           <td class="table-cell">
             <div class="item-name">${safe(item.name) || 'Product'}</div>
@@ -200,7 +255,9 @@ const OrderActions = ({
           <td class="table-cell" style="text-align:right;">${rupee}${formatCurrency(lineTotal)}</td>
         </tr>
       `;
-    }).join('') : fallbackRow;
+            })
+            .join('')
+        : fallbackRow;
 
     const htmlContent = `
       <!DOCTYPE html>
@@ -381,13 +438,13 @@ const OrderActions = ({
       const response = await fetch(`${API_URL}/orders/${orderIdNum}/cancel`, {
         method: 'POST',
         headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json'
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
         },
         body: JSON.stringify({
           reason: cancelReason,
-          note: cancelNote
-        })
+          note: cancelNote,
+        }),
       });
 
       const data = await response.json();
@@ -403,7 +460,7 @@ const OrderActions = ({
 
         setShowSuccessMessage({
           type: 'cancel',
-          message: `Order cancelled successfully! ${refundMessage}`
+          message: `Order cancelled successfully! ${refundMessage}`,
         });
 
         setTimeout(() => {
@@ -454,9 +511,9 @@ const OrderActions = ({
       const response = await fetch(`${API_URL}/orders/${orderIdNum}/report`, {
         method: 'POST',
         headers: {
-          'Authorization': `Bearer ${token}`,
+          Authorization: `Bearer ${token}`,
         },
-        body: formData
+        body: formData,
       });
 
       const data = await response.json();
@@ -469,7 +526,8 @@ const OrderActions = ({
 
         setShowSuccessMessage({
           type: 'report',
-          message: 'Issue reported successfully! Our support team will contact you within 24 hours.'
+          message:
+            'Issue reported successfully! Our support team will contact you within 24 hours.',
         });
       } else {
         throw new Error(data.message || 'Failed to report issue');
@@ -496,11 +554,17 @@ const OrderActions = ({
       <div className="rounded-lg bg-card p-6 shadow-elevation-2">
         <h2 className="mb-4 font-heading text-xl font-semibold text-foreground">Order Actions</h2>
         <div className="grid gap-3 sm:grid-cols-2">
-          <button className="flex items-center justify-center space-x-2 rounded-md bg-primary px-4 py-3 text-sm font-medium text-primary-foreground transition-smooth" disabled>
+          <button
+            className="flex items-center justify-center space-x-2 rounded-md bg-primary px-4 py-3 text-sm font-medium text-primary-foreground transition-smooth"
+            disabled
+          >
             <Icon name="DocumentArrowDownIcon" size={18} />
             <span>Download Invoice</span>
           </button>
-          <button className="flex items-center justify-center space-x-2 rounded-md border border-border bg-background px-4 py-3 text-sm font-medium text-foreground transition-smooth" disabled>
+          <button
+            className="flex items-center justify-center space-x-2 rounded-md border border-border bg-background px-4 py-3 text-sm font-medium text-foreground transition-smooth"
+            disabled
+          >
             <Icon name="ExclamationTriangleIcon" size={18} />
             <span>Report Issue</span>
           </button>
@@ -538,9 +602,15 @@ const OrderActions = ({
             className="flex items-center justify-center space-x-2 rounded-md bg-primary px-4 py-3 text-sm font-medium text-primary-foreground transition-smooth hover:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isGeneratingInvoice ? (
-              <><span className="animate-spin">⟳</span><span>Generating...</span></>
+              <>
+                <span className="animate-spin">⟳</span>
+                <span>Generating...</span>
+              </>
             ) : (
-              <><Icon name="DocumentArrowDownIcon" size={18} /><span>Download Invoice</span></>
+              <>
+                <Icon name="DocumentArrowDownIcon" size={18} />
+                <span>Download Invoice</span>
+              </>
             )}
           </button>
 
@@ -574,19 +644,33 @@ const OrderActions = ({
         </div>
 
         {showSuccessMessage && (
-          <div className={`mt-4 p-4 rounded-lg ${showSuccessMessage.type === 'cancel'
-            ? 'bg-green-50 border border-green-200'
-            : 'bg-blue-50 border border-blue-200'
-            }`}>
+          <div
+            className={`mt-4 p-4 rounded-lg ${
+              showSuccessMessage.type === 'cancel'
+                ? 'bg-green-50 border border-green-200'
+                : 'bg-blue-50 border border-blue-200'
+            }`}
+          >
             <div className="flex items-start gap-3">
-              <Icon name="CheckCircleIcon" size={20} className={showSuccessMessage.type === 'cancel' ? 'text-green-500' : 'text-blue-500'} />
+              <Icon
+                name="CheckCircleIcon"
+                size={20}
+                className={
+                  showSuccessMessage.type === 'cancel' ? 'text-green-500' : 'text-blue-500'
+                }
+              />
               <div>
-                <p className={`font-medium ${showSuccessMessage.type === 'cancel' ? 'text-green-800' : 'text-blue-800'}`}>
+                <p
+                  className={`font-medium ${showSuccessMessage.type === 'cancel' ? 'text-green-800' : 'text-blue-800'}`}
+                >
                   {showSuccessMessage.type === 'cancel' ? 'Order Cancelled' : 'Report Submitted'}
                 </p>
                 <p className="text-sm text-gray-600">{showSuccessMessage.message}</p>
               </div>
-              <button onClick={() => setShowSuccessMessage(null)} className="ml-auto text-gray-400 hover:text-gray-600">
+              <button
+                onClick={() => setShowSuccessMessage(null)}
+                className="ml-auto text-gray-400 hover:text-gray-600"
+              >
                 <Icon name="XMarkIcon" size={16} />
               </button>
             </div>
@@ -595,7 +679,11 @@ const OrderActions = ({
 
         <div className="mt-4 rounded-md bg-muted p-4">
           <div className="flex items-start space-x-3">
-            <Icon name="InformationCircleIcon" size={20} className="mt-0.5 flex-shrink-0 text-primary" />
+            <Icon
+              name="InformationCircleIcon"
+              size={20}
+              className="mt-0.5 flex-shrink-0 text-primary"
+            />
             <div>
               <p className="text-sm font-medium text-foreground">Need Help?</p>
               <p className="caption mt-1 text-muted-foreground">
@@ -650,11 +738,11 @@ const OrderActions = ({
                 </label>
                 <select
                   value={cancelReason}
-                  onChange={(e) => setCancelReason(e.target.value)}
+                  onChange={e => setCancelReason(e.target.value)}
                   className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary focus:border-transparent transition-all bg-white"
                 >
                   <option value="">Select a reason</option>
-                  {CANCEL_REASONS.map((reason) => (
+                  {CANCEL_REASONS.map(reason => (
                     <option key={reason.id} value={reason.id}>
                       {reason.icon} {reason.label}
                     </option>
@@ -668,7 +756,7 @@ const OrderActions = ({
                 </label>
                 <textarea
                   value={cancelNote}
-                  onChange={(e) => setCancelNote(e.target.value)}
+                  onChange={e => setCancelNote(e.target.value)}
                   placeholder="Any additional details..."
                   rows={2}
                   className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary focus:border-transparent transition-all resize-none bg-white"
@@ -703,7 +791,9 @@ const OrderActions = ({
               <div className="bg-red-50 border border-red-200 rounded-xl p-3">
                 <p className="text-xs text-red-600 flex items-start gap-2">
                   <span className="text-red-500 text-lg">⚠️</span>
-                  <span>This action cannot be undone. Once cancelled, you cannot modify this order.</span>
+                  <span>
+                    This action cannot be undone. Once cancelled, you cannot modify this order.
+                  </span>
                 </p>
               </div>
             </div>
@@ -721,9 +811,15 @@ const OrderActions = ({
                 className="px-6 py-2.5 bg-red-600 text-white rounded-xl text-sm font-medium hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 transition-all"
               >
                 {isCancelling ? (
-                  <><span className="animate-spin">⟳</span><span>Cancelling...</span></>
+                  <>
+                    <span className="animate-spin">⟳</span>
+                    <span>Cancelling...</span>
+                  </>
                 ) : (
-                  <><Icon name="XCircleIcon" size={18} /><span>Confirm Cancellation</span></>
+                  <>
+                    <Icon name="XCircleIcon" size={18} />
+                    <span>Confirm Cancellation</span>
+                  </>
                 )}
               </button>
             </div>
@@ -755,11 +851,11 @@ const OrderActions = ({
                 </label>
                 <select
                   value={reportReason}
-                  onChange={(e) => setReportReason(e.target.value)}
+                  onChange={e => setReportReason(e.target.value)}
                   className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary focus:border-transparent transition-all bg-white"
                 >
                   <option value="">Select issue type</option>
-                  {REPORT_REASONS.map((reason) => (
+                  {REPORT_REASONS.map(reason => (
                     <option key={reason.id} value={reason.id}>
                       {reason.icon} {reason.label}
                     </option>
@@ -773,13 +869,17 @@ const OrderActions = ({
                 </label>
                 <textarea
                   value={reportDescription}
-                  onChange={(e) => setReportDescription(e.target.value)}
+                  onChange={e => setReportDescription(e.target.value)}
                   placeholder="Please describe the issue in detail..."
                   rows={4}
                   className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary focus:border-transparent transition-all resize-none bg-white"
                 />
-                <p className={`text-xs mt-1 ${reportDescription.length >= 10 ? 'text-green-600' : 'text-gray-400'}`}>
-                  {reportDescription.length < 10 ? `Minimum 10 characters (${reportDescription.length}/10)` : '✓ Good description'}
+                <p
+                  className={`text-xs mt-1 ${reportDescription.length >= 10 ? 'text-green-600' : 'text-gray-400'}`}
+                >
+                  {reportDescription.length < 10
+                    ? `Minimum 10 characters (${reportDescription.length}/10)`
+                    : '✓ Good description'}
                 </p>
               </div>
 
@@ -798,7 +898,9 @@ const OrderActions = ({
               <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
                 <p className="text-xs text-blue-700 flex items-start gap-2">
                   <span className="text-blue-500 text-lg">💬</span>
-                  <span>Our support team will review your issue and get back to you within 24 hours.</span>
+                  <span>
+                    Our support team will review your issue and get back to you within 24 hours.
+                  </span>
                 </p>
               </div>
             </div>
@@ -816,9 +918,15 @@ const OrderActions = ({
                 className="px-6 py-2.5 bg-primary text-white rounded-xl text-sm font-medium hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 transition-all"
               >
                 {isSubmittingReport ? (
-                  <><span className="animate-spin">⟳</span><span>Submitting...</span></>
+                  <>
+                    <span className="animate-spin">⟳</span>
+                    <span>Submitting...</span>
+                  </>
                 ) : (
-                  <><Icon name="PaperAirplaneIcon" size={18} /><span>Submit Report</span></>
+                  <>
+                    <Icon name="PaperAirplaneIcon" size={18} />
+                    <span>Submit Report</span>
+                  </>
                 )}
               </button>
             </div>

@@ -4,15 +4,12 @@ export const ROUTES = {
   CART: '/cart',
   CHECKOUT: '/checkout-process',
   DASHBOARD: '/user-dashboard',
-  ORDERS: '/order-tracking'
-} as const
+  ORDERS: '/order-tracking',
+} as const;
 
 export const API_ENDPOINTS = {
   PRODUCTS: '/products',
   CART: '/cart',
   ORDERS: '/orders',
-  AUTH: '/auth'
-} as const
-
-
-
+  AUTH: '/auth',
+} as const;

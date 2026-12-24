@@ -18,9 +18,7 @@ const RelatedProducts = ({ slug }: RelatedProductsProps) => {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="font-heading text-2xl font-bold text-foreground">
-          Related Products
-        </h2>
+        <h2 className="font-heading text-2xl font-bold text-foreground">Related Products</h2>
         <Link
           href="/products"
           className="flex items-center space-x-1 text-sm font-medium text-primary transition-smooth hover:underline"
@@ -32,9 +30,10 @@ const RelatedProducts = ({ slug }: RelatedProductsProps) => {
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
         {data.data.map((product: any) => {
-          const discount = product.price && product.discount_price
-            ? Math.round(((product.price - product.discount_price) / product.price) * 100)
-            : 0;
+          const discount =
+            product.price && product.discount_price
+              ? Math.round(((product.price - product.discount_price) / product.price) * 100)
+              : 0;
 
           let productImages: string[] = [];
           if (Array.isArray(product.product_images)) {

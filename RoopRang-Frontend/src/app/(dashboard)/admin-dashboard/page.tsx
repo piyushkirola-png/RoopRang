@@ -3,9 +3,19 @@
 import { useGetAdminAnalyticsQuery } from '@/store/api/ordersApi';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
-  PieChart, Pie, Cell, Legend,
-  BarChart, Bar,
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
+  Legend,
+  BarChart,
+  Bar,
 } from 'recharts';
 import Icon from '@/components/ui/AppIcon';
 
@@ -23,11 +33,10 @@ const CATEGORY_COLORS = [
   '#E57373', // coral red
 ];
 
-// Status colors: Success / Pending / Failed
 const STATUS_COLORS: Record<string, string> = {
   Success: '#22C55E', // green
   Pending: '#EAB308', // yellow
-  Failed: '#EF4444',  // red
+  Failed: '#EF4444', // red
 };
 
 export default function AdminOverviewPage() {
@@ -145,9 +154,7 @@ export default function AdminOverviewPage() {
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-espresso font-heading">
-              Admin Overview
-            </h1>
+            <h1 className="text-3xl font-bold text-espresso font-heading">Admin Overview</h1>
             <p className="text-mocha-grey mt-1">
               Welcome back, Admin! Here's what's happening today.
             </p>
@@ -156,7 +163,7 @@ export default function AdminOverviewPage() {
 
         {/* KPI Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {stats.map((stat) => (
+          {stats.map(stat => (
             <div
               key={stat.label}
               className="bg-white p-6 rounded-2xl shadow-elevation-1 border border-border flex items-center space-x-4 hover:shadow-elevation-2 transition-all duration-200 hover:transform hover:scale-[1.02]"
@@ -165,12 +172,8 @@ export default function AdminOverviewPage() {
                 <Icon name={stat.icon as any} size={24} />
               </div>
               <div>
-                <p className="text-sm text-mocha-grey font-medium">
-                  {stat.label}
-                </p>
-                <h3 className="text-2xl font-bold text-espresso font-heading">
-                  {stat.value}
-                </h3>
+                <p className="text-sm text-mocha-grey font-medium">{stat.label}</p>
+                <h3 className="text-2xl font-bold text-espresso font-heading">{stat.value}</h3>
               </div>
             </div>
           ))}
@@ -191,12 +194,8 @@ export default function AdminOverviewPage() {
                   <YAxis
                     stroke="#6b7280"
                     fontSize={12}
-                    tickFormatter={(value) =>
-                      value === 0
-                        ? '0'
-                        : value >= 1000
-                          ? `${value / 1000}K`
-                          : value
+                    tickFormatter={value =>
+                      value === 0 ? '0' : value >= 1000 ? `${value / 1000}K` : value
                     }
                   />
                   <Tooltip
@@ -218,9 +217,7 @@ export default function AdminOverviewPage() {
 
           {/* Recent Orders (moved up) */}
           <div className="bg-white rounded-2xl border border-border p-5 shadow-sm">
-            <h2 className="text-lg font-semibold text-espresso mb-4">
-              Recent Orders (Today)
-            </h2>
+            <h2 className="text-lg font-semibold text-espresso mb-4">Recent Orders (Today)</h2>
             <div className="overflow-x-auto">
               {hasTodayOrders ? (
                 <table className="w-full text-sm">
@@ -242,9 +239,7 @@ export default function AdminOverviewPage() {
                         <td className="px-3 py-3 font-medium text-espresso">
                           ORD-{String(order.id).padStart(3, '0')}
                         </td>
-                        <td className="px-3 py-3 text-mocha-grey">
-                          {order.customer}
-                        </td>
+                        <td className="px-3 py-3 text-mocha-grey">{order.customer}</td>
                         <td className="px-3 py-3 font-semibold text-espresso">
                           {formatCurrency(order.total)}
                         </td>
@@ -267,11 +262,7 @@ export default function AdminOverviewPage() {
               ) : (
                 <div className="flex items-center justify-center py-16 text-center">
                   <div>
-                    <Icon
-                      name="InboxIcon"
-                      size={40}
-                      className="text-mocha-grey/40 mx-auto mb-3"
-                    />
+                    <Icon name="InboxIcon" size={40} className="text-mocha-grey/40 mx-auto mb-3" />
                     <p className="text-mocha-grey">No orders today</p>
                     <p className="text-xs text-mocha-grey/70 mt-1">
                       New orders will appear here as they come in
@@ -287,9 +278,7 @@ export default function AdminOverviewPage() {
         <section className="grid grid-cols-1 xl:grid-cols-2 gap-6">
           {/* Sales by Category (moved down) */}
           <div className="bg-white rounded-2xl border border-border p-5 shadow-sm">
-            <h2 className="text-lg font-semibold text-espresso mb-4">
-              Sales by Category
-            </h2>
+            <h2 className="text-lg font-semibold text-espresso mb-4">Sales by Category</h2>
             <div className="h-80">
               {categoryData.length === 0 ? (
                 <div className="flex items-center justify-center h-full">
@@ -311,12 +300,8 @@ export default function AdminOverviewPage() {
                     <YAxis
                       stroke="#6b7280"
                       fontSize={12}
-                      tickFormatter={(value) =>
-                        value === 0
-                          ? '0'
-                          : value >= 1000
-                            ? `${value / 1000}K`
-                            : value
+                      tickFormatter={value =>
+                        value === 0 ? '0' : value >= 1000 ? `${value / 1000}K` : value
                       }
                     />
                     <Tooltip
@@ -327,9 +312,7 @@ export default function AdminOverviewPage() {
                       {categoryData.map((entry: any, index: number) => (
                         <Cell
                           key={`cat-${index}`}
-                          fill={
-                            CATEGORY_COLORS[index % CATEGORY_COLORS.length]
-                          }
+                          fill={CATEGORY_COLORS[index % CATEGORY_COLORS.length]}
                         />
                       ))}
                     </Bar>
@@ -341,9 +324,7 @@ export default function AdminOverviewPage() {
 
           {/* Order Status Distribution (Pie with legend) */}
           <div className="bg-white rounded-2xl border border-border p-5 shadow-sm">
-            <h2 className="text-lg font-semibold text-espresso mb-4">
-              Order Status Distribution
-            </h2>
+            <h2 className="text-lg font-semibold text-espresso mb-4">Order Status Distribution</h2>
             <div className="h-80">
               {statusBreakdown.every((s: any) => s.value === 0) ? (
                 <div className="flex items-center justify-center h-full">
@@ -357,9 +338,7 @@ export default function AdminOverviewPage() {
                       cx="50%"
                       cy="50%"
                       labelLine={false}
-                      label={({ name, percent }) =>
-                        `${name} ${((percent || 0) * 100).toFixed(0)}%`
-                      }
+                      label={({ name, percent }) => `${name} ${((percent || 0) * 100).toFixed(0)}%`}
                       outerRadius={90}
                       dataKey="value"
                     >

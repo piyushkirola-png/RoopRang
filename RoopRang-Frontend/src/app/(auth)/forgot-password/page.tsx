@@ -40,7 +40,7 @@ export default function ForgotPasswordPage() {
       await forgotPasswordMutation({ emailOrMobile }).unwrap();
       router.push(`/reset-password?contact=${encodeURIComponent(emailOrMobile)}`);
     } catch {
-      // Even on error, we might want to redirect for security, 
+      // Even on error, we might want to redirect for security,
       // but usually for dev/better UX we show error if it's "not found"
       setError('Account not found with this email/mobile');
     }
@@ -57,13 +57,21 @@ export default function ForgotPasswordPage() {
         <div className="max-w-md w-full space-y-8">
           <div className="text-center">
             <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100">
-              <svg className="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+              <svg
+                className="h-6 w-6 text-green-600"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M5 13l4 4L19 7"
+                />
               </svg>
             </div>
-            <h2 className="mt-6 text-3xl font-heading font-bold text-espresso">
-              Check Your Inbox
-            </h2>
+            <h2 className="mt-6 text-3xl font-heading font-bold text-espresso">Check Your Inbox</h2>
             <p className="mt-2 text-mocha-grey">
               If an account exists with that email/mobile, we've sent password reset instructions.
             </p>
@@ -102,9 +110,7 @@ export default function ForgotPasswordPage() {
     <div className="min-h-screen bg-soft-linen flex items-center justify-center py-12 px-4">
       <div className="max-w-md w-full space-y-8">
         <div className="text-center">
-          <h2 className="text-3xl font-heading font-bold text-espresso">
-            Forgot Password?
-          </h2>
+          <h2 className="text-3xl font-heading font-bold text-espresso">Forgot Password?</h2>
           <p className="mt-2 text-mocha-grey">
             Enter your email or mobile number to reset your password
           </p>
@@ -138,10 +144,7 @@ export default function ForgotPasswordPage() {
             </button>
 
             <div className="text-center">
-              <Link
-                href="/login"
-                className="text-mocha-grey hover:text-espresso transition-colors"
-              >
+              <Link href="/login" className="text-mocha-grey hover:text-espresso transition-colors">
                 ← Back to Login
               </Link>
             </div>
@@ -150,10 +153,7 @@ export default function ForgotPasswordPage() {
 
         <div className="text-center text-sm text-mocha-grey">
           <p>Remember your password? </p>
-          <Link
-            href="/login"
-            className="text-olive-green hover:text-cocoa-brown transition-colors"
-          >
+          <Link href="/login" className="text-olive-green hover:text-cocoa-brown transition-colors">
             Sign in instead
           </Link>
         </div>
@@ -161,6 +161,3 @@ export default function ForgotPasswordPage() {
     </div>
   );
 }
-
-
-

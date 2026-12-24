@@ -27,7 +27,7 @@ const SortControls = ({ onSortChange }: SortControlsProps) => {
     setIsDropdownOpen(false);
   };
 
-  const currentSortLabel = sortOptions.find((opt) => opt.value === selectedSort)?.label || 'Sort By';
+  const currentSortLabel = sortOptions.find(opt => opt.value === selectedSort)?.label || 'Sort By';
 
   return (
     <div className="relative">
@@ -38,21 +38,15 @@ const SortControls = ({ onSortChange }: SortControlsProps) => {
         <Icon name="AdjustmentsHorizontalIcon" size={18} />
         <span className="hidden sm:inline">Sort:</span>
         <span className="font-medium">{currentSortLabel}</span>
-        <Icon 
-          name={isDropdownOpen ? 'ChevronUpIcon' : 'ChevronDownIcon'} 
-          size={16} 
-        />
+        <Icon name={isDropdownOpen ? 'ChevronUpIcon' : 'ChevronDownIcon'} size={16} />
       </button>
 
       {isDropdownOpen && (
         <>
-          <div
-            className="fixed inset-0 z-[150]"
-            onClick={() => setIsDropdownOpen(false)}
-          />
+          <div className="fixed inset-0 z-[150]" onClick={() => setIsDropdownOpen(false)} />
           <div className="absolute right-0 top-full z-[200] mt-2 w-56 rounded-md bg-popover shadow-elevation-3">
             <div className="p-2">
-              {sortOptions.map((option) => (
+              {sortOptions.map(option => (
                 <button
                   key={option.value}
                   onClick={() => handleSortChange(option.value)}
@@ -78,6 +72,3 @@ const SortControls = ({ onSortChange }: SortControlsProps) => {
 };
 
 export default SortControls;
-
-
-

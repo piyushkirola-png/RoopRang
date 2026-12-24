@@ -27,7 +27,7 @@ export default function ContactPage() {
 
   const fetchInquiries = async () => {
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'https://RoopRang.com/api'}/contact/all`);
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/contact/all`);
       const data = await response.json();
       if (data.success) {
         setInquiries(data.data);
@@ -71,16 +71,28 @@ export default function ContactPage() {
               <table className="w-full">
                 <thead className="bg-gray-50">
                   <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Name</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Contact</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Subject</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Message</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Name
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Contact
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Subject
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Message
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Status
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Date
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-gray-200">
-                  {inquiries.map((inquiry) => (
+                  {inquiries.map(inquiry => (
                     <tr key={inquiry.id}>
                       <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                         {inquiry.name}
@@ -96,21 +108,28 @@ export default function ContactPage() {
                         {inquiry.message}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <span className={`px-2 py-1 text-xs font-semibold rounded-full ${
-                          inquiry.status === 'new' ? 'bg-blue-100 text-blue-800' :
-                          inquiry.status === 'read' ? 'bg-yellow-100 text-yellow-800' :
-                          inquiry.status === 'replied' ? 'bg-green-100 text-green-800' :
-                          'bg-gray-100 text-gray-800'
-                        }`}>
+                        <span
+                          className={`px-2 py-1 text-xs font-semibold rounded-full ${
+                            inquiry.status === 'new'
+                              ? 'bg-blue-100 text-blue-800'
+                              : inquiry.status === 'read'
+                                ? 'bg-yellow-100 text-yellow-800'
+                                : inquiry.status === 'replied'
+                                  ? 'bg-green-100 text-green-800'
+                                  : 'bg-gray-100 text-gray-800'
+                          }`}
+                        >
                           {inquiry.status}
                         </span>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                         <div>{new Date(inquiry.created_at).toLocaleDateString('en-GB')}</div>
-                        <div className="text-xs">{new Date(inquiry.created_at).toLocaleTimeString('en-GB', {
-                          hour: '2-digit',
-                          minute: '2-digit'
-                        })}</div>
+                        <div className="text-xs">
+                          {new Date(inquiry.created_at).toLocaleTimeString('en-GB', {
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })}
+                        </div>
                       </td>
                     </tr>
                   ))}

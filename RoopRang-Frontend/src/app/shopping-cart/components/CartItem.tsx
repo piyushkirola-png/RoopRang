@@ -22,7 +22,12 @@ interface CartItemProps {
   onSaveForLater: (id: string) => void;
 }
 
-export default function CartItem({ item, onQuantityChange, onRemove, onSaveForLater }: CartItemProps) {
+export default function CartItem({
+  item,
+  onQuantityChange,
+  onRemove,
+  onSaveForLater,
+}: CartItemProps) {
   const [isRemoving, setIsRemoving] = useState(false);
 
   const step = item.packingStandard ? parseInt(item.packingStandard) || 1 : 1;
@@ -68,12 +73,8 @@ export default function CartItem({ item, onQuantityChange, onRemove, onSaveForLa
         <div>
           <div className="mb-2 flex items-start justify-between">
             <div className="flex-1">
-              <h3 className="font-heading text-lg font-semibold text-[#1A1A2E]">
-                {item.name}
-              </h3>
-              {item.variant && (
-                <p className="mt-1 text-sm text-[#7A7A7A]">{item.variant}</p>
-              )}
+              <h3 className="font-heading text-lg font-semibold text-[#1A1A2E]">{item.name}</h3>
+              {item.variant && <p className="mt-1 text-sm text-[#7A7A7A]">{item.variant}</p>}
               {item.packingStandard && (
                 <p className="mt-1 text-xs font-medium text-[#E63946]">
                   Pack of {item.packingStandard}

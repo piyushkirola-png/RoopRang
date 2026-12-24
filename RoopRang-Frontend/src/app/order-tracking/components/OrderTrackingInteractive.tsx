@@ -74,16 +74,23 @@ const OrderTrackingInteractive = () => {
                     <p className="text-sm font-medium text-foreground">
                       ORD-{String(order.id).padStart(3, '0')}
                     </p>
-                    <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${order.status === 'delivered' ? 'bg-green-100 text-green-700' :
-                        order.status === 'cancelled' ? 'bg-red-100 text-red-700' :
-                          order.status === 'pending' ? 'bg-yellow-100 text-yellow-700' :
-                            'bg-blue-100 text-blue-700'
-                      }`}>
+                    <span
+                      className={`text-xs font-medium px-2 py-0.5 rounded-full ${
+                        order.status === 'delivered'
+                          ? 'bg-green-100 text-green-700'
+                          : order.status === 'cancelled'
+                            ? 'bg-red-100 text-red-700'
+                            : order.status === 'pending'
+                              ? 'bg-yellow-100 text-yellow-700'
+                              : 'bg-blue-100 text-blue-700'
+                      }`}
+                    >
                       {order.status}
                     </span>
                   </div>
                   <p className="text-sm text-muted-foreground mt-1">
-                    {new Date(order.created_at).toLocaleDateString('en-GB')} • {order.item_count || 1} items
+                    {new Date(order.created_at).toLocaleDateString('en-GB')} •{' '}
+                    {order.item_count || 1} items
                   </p>
                 </div>
                 <div className="flex flex-col items-end">
@@ -137,7 +144,7 @@ const OrderTrackingInteractive = () => {
         month: 'short',
         year: 'numeric',
         hour: '2-digit',
-        minute: '2-digit'
+        minute: '2-digit',
       });
     };
 
@@ -203,7 +210,7 @@ const OrderTrackingInteractive = () => {
     // Stage 5: Cancelled - ONLY if order is actually cancelled (NOT when delivered)
     if (isCancelled && !isDelivered) {
       // Mark all previous stages as completed
-      stages.forEach(s => s.isCompleted = true);
+      stages.forEach(s => (s.isCompleted = true));
 
       stages.push({
         id: '5',
@@ -219,23 +226,27 @@ const OrderTrackingInteractive = () => {
     return stages;
   };
 
-  const orderItems = order.items?.map((item: any) => {
-    let images = []
-    try {
-      images = typeof item.product_images === 'string' ? JSON.parse(item.product_images) : item.product_images
-    } catch (e) {
-      images = []
-    }
-    return {
-      id: item.id.toString(),
-      name: item.name,
-      image: Array.isArray(images) ? images[0] || '' : '',
-      alt: item.name,
-      quantity: item.quantity,
-      variant: '',
-      price: item.price,
-    }
-  }) || [];
+  const orderItems =
+    order.items?.map((item: any) => {
+      let images = [];
+      try {
+        images =
+          typeof item.product_images === 'string'
+            ? JSON.parse(item.product_images)
+            : item.product_images;
+      } catch (e) {
+        images = [];
+      }
+      return {
+        id: item.id.toString(),
+        name: item.name,
+        image: Array.isArray(images) ? images[0] || '' : '',
+        alt: item.name,
+        quantity: item.quantity,
+        variant: '',
+        price: item.price,
+      };
+    }) || [];
 
   const relatedOrders = (ordersData?.orders || [])
     .filter((o: any) => o.id.toString() !== orderId)
@@ -244,7 +255,14 @@ const OrderTrackingInteractive = () => {
       id: o.id.toString(),
       orderId: `ORD-${String(o.id).padStart(3, '0')}`,
       date: new Date(o.created_at).toLocaleDateString('en-GB'),
-      status: o.status === 'delivered' ? 'Delivered' : o.status === 'cancelled' ? 'Cancelled' : o.status === 'pending' ? 'Processing' : 'In Transit',
+      status:
+        o.status === 'delivered'
+          ? 'Delivered'
+          : o.status === 'cancelled'
+            ? 'Cancelled'
+            : o.status === 'pending'
+              ? 'Processing'
+              : 'In Transit',
       total: o.total,
       itemCount: o.item_count || 1,
     }));
@@ -256,10 +274,7 @@ const OrderTrackingInteractive = () => {
     <div className="space-y-6">
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2">
-          <TrackingTimeline
-            orderId={`ORD${orderId}`}
-            stages={getTrackingStages(order.status)}
-          />
+          <TrackingTimeline orderId={`ORD${orderId}`} stages={getTrackingStages(order.status)} />
         </div>
         <div className="space-y-6">
           <DeliveryInfo
@@ -273,7 +288,9 @@ const OrderTrackingInteractive = () => {
           />
           <OrderActions
             orderId={`ORD${orderId}`}
-            canCancel={!isCancelled && !isDelivered && ['pending', 'confirmed'].includes(order.status)}
+            canCancel={
+              !isCancelled && !isDelivered && ['pending', 'confirmed'].includes(order.status)
+            }
             canReturn={!isCancelled && order.status === 'delivered'}
             invoiceUrl={`/invoices/${orderId}.pdf`}
             orderTotal={order.total}

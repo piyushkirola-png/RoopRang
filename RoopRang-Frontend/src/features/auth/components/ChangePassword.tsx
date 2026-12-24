@@ -12,7 +12,7 @@ interface ChangePasswordProps {
 
 export default function ChangePassword({ onSuccess, onCancel }: ChangePasswordProps) {
   const [changePasswordMutation, { isLoading }] = useChangePasswordMutation();
-  
+
   const [formData, setFormData] = useState({
     currentPassword: '',
     newPassword: '',
@@ -23,11 +23,11 @@ export default function ChangePassword({ onSuccess, onCancel }: ChangePasswordPr
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
-    
+
     if (!formData.currentPassword) {
       newErrors.currentPassword = 'Current password is required';
     }
-    
+
     if (!formData.newPassword) {
       newErrors.newPassword = 'New password is required';
     } else if (formData.newPassword.length < 8) {
@@ -35,24 +35,24 @@ export default function ChangePassword({ onSuccess, onCancel }: ChangePasswordPr
     } else if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(formData.newPassword)) {
       newErrors.newPassword = 'Password must contain uppercase, lowercase, and number';
     }
-    
+
     if (!formData.confirmPassword) {
       newErrors.confirmPassword = 'Please confirm your password';
     } else if (formData.newPassword !== formData.confirmPassword) {
       newErrors.confirmPassword = 'Passwords do not match';
     }
-    
+
     if (formData.currentPassword === formData.newPassword) {
       newErrors.newPassword = 'New password must be different from current password';
     }
-    
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!validateForm()) return;
 
     try {
@@ -63,14 +63,14 @@ export default function ChangePassword({ onSuccess, onCancel }: ChangePasswordPr
         newPassword: '',
         confirmPassword: '',
       });
-      
+
       setTimeout(() => {
         setSuccess(false);
         onSuccess?.();
       }, 3000);
     } catch (error: any) {
-      setErrors({ 
-        general: error?.data?.message || 'Failed to change password. Please try again.' 
+      setErrors({
+        general: error?.data?.message || 'Failed to change password. Please try again.',
       });
     }
   };
@@ -78,7 +78,7 @@ export default function ChangePassword({ onSuccess, onCancel }: ChangePasswordPr
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
-    
+
     if (errors[name]) {
       setErrors(prev => ({ ...prev, [name]: '' }));
     }
@@ -89,16 +89,24 @@ export default function ChangePassword({ onSuccess, onCancel }: ChangePasswordPr
       <div className="bg-white rounded-xl shadow-lg p-8">
         <div className="text-center space-y-4">
           <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100">
-            <svg className="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+            <svg
+              className="h-6 w-6 text-green-600"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M5 13l4 4L19 7"
+              />
             </svg>
           </div>
           <h3 className="text-xl font-heading font-bold text-espresso">
             Password Changed Successfully
           </h3>
-          <p className="text-mocha-grey">
-            Your password has been updated successfully.
-          </p>
+          <p className="text-mocha-grey">Your password has been updated successfully.</p>
         </div>
       </div>
     );
@@ -107,12 +115,8 @@ export default function ChangePassword({ onSuccess, onCancel }: ChangePasswordPr
   return (
     <div className="bg-white rounded-xl shadow-lg p-8">
       <div className="mb-6">
-        <h3 className="text-xl font-heading font-bold text-espresso">
-          Change Password
-        </h3>
-        <p className="text-mocha-grey">
-          Update your account password
-        </p>
+        <h3 className="text-xl font-heading font-bold text-espresso">Change Password</h3>
+        <p className="text-mocha-grey">Update your account password</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
@@ -166,7 +170,7 @@ export default function ChangePassword({ onSuccess, onCancel }: ChangePasswordPr
           >
             {isLoading ? 'Changing Password...' : 'Change Password'}
           </button>
-          
+
           {onCancel && (
             <button
               type="button"
@@ -181,6 +185,3 @@ export default function ChangePassword({ onSuccess, onCancel }: ChangePasswordPr
     </div>
   );
 }
-
-
-

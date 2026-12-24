@@ -21,91 +21,100 @@ export const useBulkUpload = () => {
   const [uploadCSV] = useUploadCSVMutation();
   const [previewCSV] = usePreviewCSVMutation();
   const [processProducts] = useProcessProductsMutation();
-  
+
   // Add editing state
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
 
   // Handle CSV file upload
-  const handleCSVUpload = useCallback(async (file: File) => {
-    setState(prev => ({ ...prev, isUploading: true }));
+  const handleCSVUpload = useCallback(
+    async (file: File) => {
+      setState(prev => ({ ...prev, isUploading: true }));
 
-    const formData = new FormData();
-    formData.append('file', file);
+      const formData = new FormData();
+      formData.append('file', file);
 
-    try {
-      const result = await uploadCSV(formData).unwrap();
-      
-      if (result.success) {
-        setState(prev => ({
-          ...prev,
-          result: result.data,
-          isUploading: false,
-        }));
-        toast.success(result.data.message || 'Products uploaded successfully!');
-        
-        window.dispatchEvent(new CustomEvent('refreshProducts'));
-      } else {
-        toast.error(result.data.message || 'Upload failed');
+      try {
+        const result = await uploadCSV(formData).unwrap();
+
+        if (result.success) {
+          setState(prev => ({
+            ...prev,
+            result: result.data,
+            isUploading: false,
+          }));
+          toast.success(result.data.message || 'Products uploaded successfully!');
+
+          window.dispatchEvent(new CustomEvent('refreshProducts'));
+        } else {
+          toast.error(result.data.message || 'Upload failed');
+          setState(prev => ({ ...prev, isUploading: false }));
+        }
+      } catch (error: any) {
+        toast.error(error?.data?.message || 'Failed to upload CSV');
         setState(prev => ({ ...prev, isUploading: false }));
       }
-    } catch (error: any) {
-      toast.error(error?.data?.message || 'Failed to upload CSV');
-      setState(prev => ({ ...prev, isUploading: false }));
-    }
-  }, [uploadCSV]);
+    },
+    [uploadCSV]
+  );
 
   // Preview CSV file
-  const handlePreviewCSV = useCallback(async (file: File) => {
-    setState(prev => ({ ...prev, isPreviewing: true }));
+  const handlePreviewCSV = useCallback(
+    async (file: File) => {
+      setState(prev => ({ ...prev, isPreviewing: true }));
 
-    const formData = new FormData();
-    formData.append('file', file);
+      const formData = new FormData();
+      formData.append('file', file);
 
-    try {
-      const result = await previewCSV(formData).unwrap();
-      
-      if (result.success) {
-        setState(prev => ({
-          ...prev,
-          preview: result.data,
-          isPreviewing: false,
-        }));
-        toast.success(`Preview loaded: ${result.data.total} products found`);
-      } else {
-        toast.error('Failed to preview CSV');
+      try {
+        const result = await previewCSV(formData).unwrap();
+
+        if (result.success) {
+          setState(prev => ({
+            ...prev,
+            preview: result.data,
+            isPreviewing: false,
+          }));
+          toast.success(`Preview loaded: ${result.data.total} products found`);
+        } else {
+          toast.error('Failed to preview CSV');
+          setState(prev => ({ ...prev, isPreviewing: false }));
+        }
+      } catch (error: any) {
+        toast.error(error?.data?.message || 'Failed to preview CSV');
         setState(prev => ({ ...prev, isPreviewing: false }));
       }
-    } catch (error: any) {
-      toast.error(error?.data?.message || 'Failed to preview CSV');
-      setState(prev => ({ ...prev, isPreviewing: false }));
-    }
-  }, [previewCSV]);
+    },
+    [previewCSV]
+  );
 
   // Process manual products
-  const handleProcessProducts = useCallback(async (products: BulkProduct[]) => {
-    setState(prev => ({ ...prev, isUploading: true }));
+  const handleProcessProducts = useCallback(
+    async (products: BulkProduct[]) => {
+      setState(prev => ({ ...prev, isUploading: true }));
 
-    try {
-      const result = await processProducts({ products }).unwrap();
-      
-      if (result.success) {
-        setState(prev => ({
-          ...prev,
-          result: result.data,
-          isUploading: false,
-        }));
-        toast.success(result.data.message || 'Products uploaded successfully!');
-        
-        window.dispatchEvent(new CustomEvent('refreshProducts'));
-      } else {
-        toast.error(result.data.message || 'Upload failed');
+      try {
+        const result = await processProducts({ products }).unwrap();
+
+        if (result.success) {
+          setState(prev => ({
+            ...prev,
+            result: result.data,
+            isUploading: false,
+          }));
+          toast.success(result.data.message || 'Products uploaded successfully!');
+
+          window.dispatchEvent(new CustomEvent('refreshProducts'));
+        } else {
+          toast.error(result.data.message || 'Upload failed');
+          setState(prev => ({ ...prev, isUploading: false }));
+        }
+      } catch (error: any) {
+        toast.error(error?.data?.message || 'Failed to process products');
         setState(prev => ({ ...prev, isUploading: false }));
       }
-    } catch (error: any) {
-      toast.error(error?.data?.message || 'Failed to process products');
-      setState(prev => ({ ...prev, isUploading: false }));
-    }
-  }, [processProducts]);
+    },
+    [processProducts]
+  );
 
   // Add manual row
   const addManualRow = useCallback((product: BulkProductWithValidation) => {
@@ -150,7 +159,7 @@ export const useBulkUpload = () => {
   const updateProduct = useCallback((index: number, updatedProduct: BulkProductWithValidation) => {
     setState(prev => ({
       ...prev,
-      products: prev.products.map((p, i) => 
+      products: prev.products.map((p, i) =>
         i === index ? { ...updatedProduct, _validation: { isValid: true, errors: [] } } : p
       ),
     }));
@@ -166,10 +175,10 @@ export const useBulkUpload = () => {
 
   return {
     state,
-    editingIndex,           // ✅ Added
-    startEdit,              // ✅ Added
-    cancelEdit,             // ✅ Added
-    updateProduct,          // ✅ Added
+    editingIndex, // ✅ Added
+    startEdit, // ✅ Added
+    cancelEdit, // ✅ Added
+    updateProduct, // ✅ Added
     handleCSVUpload,
     handlePreviewCSV,
     handleProcessProducts,

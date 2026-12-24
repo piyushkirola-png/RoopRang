@@ -21,16 +21,22 @@ export interface NotificationStats {
 }
 
 export const notificationApi = baseApi.injectEndpoints({
-  endpoints: (builder) => ({
-    getAllNotifications: builder.query<{ success: boolean; notifications: Notification[] }, { type?: string; is_read?: boolean; priority?: string; limit?: number }>({
-      query: (params) => ({
+  endpoints: builder => ({
+    getAllNotifications: builder.query<
+      { success: boolean; notifications: Notification[] },
+      { type?: string; is_read?: boolean; priority?: string; limit?: number }
+    >({
+      query: params => ({
         url: '/admin/notifications',
         params,
       }),
       providesTags: ['Notification'],
     }),
-    createNotification: builder.mutation<{ success: boolean; notificationId: number }, Partial<Notification>>({
-      query: (data) => ({
+    createNotification: builder.mutation<
+      { success: boolean; notificationId: number },
+      Partial<Notification>
+    >({
+      query: data => ({
         url: '/admin/notification',
         method: 'POST',
         body: data,
@@ -38,7 +44,7 @@ export const notificationApi = baseApi.injectEndpoints({
       invalidatesTags: ['Notification'],
     }),
     markAsRead: builder.mutation<{ success: boolean }, number>({
-      query: (id) => ({
+      query: id => ({
         url: `/admin/notification/${id}/read`,
         method: 'PUT',
       }),
@@ -52,7 +58,7 @@ export const notificationApi = baseApi.injectEndpoints({
       invalidatesTags: ['Notification'],
     }),
     deleteNotification: builder.mutation<{ success: boolean }, number>({
-      query: (id) => ({
+      query: id => ({
         url: `/admin/notification/${id}`,
         method: 'DELETE',
       }),

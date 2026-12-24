@@ -4,7 +4,8 @@ import ShoppingCartInteractive from './components/ShoppingCartInteractive';
 
 export const metadata: Metadata = {
   title: 'Shopping Cart - RoopRang',
-  description: 'Review your selected fashion items. Modify quantities, apply promo codes, and proceed to secure checkout.',
+  description:
+    'Review your selected fashion items. Modify quantities, apply promo codes, and proceed to secure checkout.',
 };
 
 export default function ShoppingCartPage() {

@@ -47,7 +47,10 @@ export const BulkUploadTable = ({ products, onRemove, onEdit }: BulkUploadTableP
             const errors = product._validation?.errors ?? [];
 
             return (
-              <tr key={index} className="border-b border-border hover:bg-soft-linen/30 transition-colors">
+              <tr
+                key={index}
+                className="border-b border-border hover:bg-soft-linen/30 transition-colors"
+              >
                 <td className="px-3 py-2 text-mocha-grey text-xs">{index + 1}</td>
                 <td className="px-3 py-2">
                   {product.product_images && product.product_images.length > 0 ? (
@@ -86,7 +89,9 @@ export const BulkUploadTable = ({ products, onRemove, onEdit }: BulkUploadTableP
                 <td className="px-3 py-2 text-success">₹{product.discount_price || 0}</td>
                 <td className="px-3 py-2 text-mocha-grey">{product.stock_quantity || 0}</td>
                 <td className="px-3 py-2 text-mocha-grey">{product.weight || 0}kg</td>
-                <td className="px-3 py-2 text-mocha-grey max-w-xs truncate">{product.materials || '-'}</td>
+                <td className="px-3 py-2 text-mocha-grey max-w-xs truncate">
+                  {product.materials || '-'}
+                </td>
                 <td className="px-3 py-2 text-mocha-grey">{product.warranty || '-'}</td>
                 <td className="px-3 py-2">
                   {product.colors && product.colors.length > 0 ? (
@@ -100,7 +105,9 @@ export const BulkUploadTable = ({ products, onRemove, onEdit }: BulkUploadTableP
                         />
                       ))}
                       {product.colors.length > 3 && (
-                        <span className="text-xs text-mocha-grey">+{product.colors.length - 3}</span>
+                        <span className="text-xs text-mocha-grey">
+                          +{product.colors.length - 3}
+                        </span>
                       )}
                     </div>
                   ) : (
@@ -124,10 +131,15 @@ export const BulkUploadTable = ({ products, onRemove, onEdit }: BulkUploadTableP
                   )}
                 </td>
                 <td className="px-3 py-2">
-                  <span className={`text-xs px-2 py-1 rounded-full ${product.status === 'active' ? 'bg-success/20 text-success' :
-                    product.status === 'inactive' ? 'bg-error/20 text-error' :
-                      'bg-muted text-mocha-grey'
-                    }`}>
+                  <span
+                    className={`text-xs px-2 py-1 rounded-full ${
+                      product.status === 'active'
+                        ? 'bg-success/20 text-success'
+                        : product.status === 'inactive'
+                          ? 'bg-error/20 text-error'
+                          : 'bg-muted text-mocha-grey'
+                    }`}
+                  >
                     {product.status || 'draft'}
                   </span>
                 </td>

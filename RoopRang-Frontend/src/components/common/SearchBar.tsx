@@ -30,7 +30,7 @@ const SearchBar = () => {
     { id: '10', text: 'Wall Shelves', category: 'Storage' },
   ];
 
-  const filteredSuggestions = suggestions.filter((suggestion) =>
+  const filteredSuggestions = suggestions.filter(suggestion =>
     suggestion.text.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
@@ -108,10 +108,8 @@ const SearchBar = () => {
         {showSuggestions && filteredSuggestions.length > 0 && (
           <div className="absolute left-0 right-0 top-full z-[200] mt-2 rounded-md bg-white shadow-elevation-3 border border-[#E8E4E0]">
             <div className="p-2">
-              <p className="caption px-3 py-2 text-[#7A7A7A]">
-                Suggestions
-              </p>
-              {filteredSuggestions.map((suggestion) => (
+              <p className="caption px-3 py-2 text-[#7A7A7A]">Suggestions</p>
+              {filteredSuggestions.map(suggestion => (
                 <button
                   key={suggestion.id}
                   type="button"
@@ -123,9 +121,7 @@ const SearchBar = () => {
                     <span>{suggestion.text}</span>
                   </span>
                   {suggestion.category && (
-                    <span className="caption text-[#7A7A7A]">
-                      {suggestion.category}
-                    </span>
+                    <span className="caption text-[#7A7A7A]">{suggestion.category}</span>
                   )}
                 </button>
               ))}

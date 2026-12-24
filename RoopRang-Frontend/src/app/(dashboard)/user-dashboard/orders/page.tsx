@@ -29,7 +29,7 @@ export default function OrdersPage() {
       <div>
         <h1 className="text-2xl font-bold text-foreground font-heading mb-4">My Orders</h1>
         <div className="space-y-3">
-          {[1, 2, 3].map((i) => (
+          {[1, 2, 3].map(i => (
             <div key={i} className="h-32 animate-pulse rounded-lg bg-muted" />
           ))}
         </div>
@@ -70,26 +70,38 @@ export default function OrdersPage() {
           <table className="w-full">
             <thead className="bg-muted">
               <tr>
-                <th className="px-4 py-3 text-left text-sm font-medium text-foreground">Order ID</th>
+                <th className="px-4 py-3 text-left text-sm font-medium text-foreground">
+                  Order ID
+                </th>
                 <th className="px-4 py-3 text-left text-sm font-medium text-foreground">Date</th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-foreground">Products</th>
+                <th className="px-4 py-3 text-left text-sm font-medium text-foreground">
+                  Products
+                </th>
                 <th className="px-4 py-3 text-left text-sm font-medium text-foreground">Items</th>
                 <th className="px-4 py-3 text-left text-sm font-medium text-foreground">Total</th>
                 <th className="px-4 py-3 text-left text-sm font-medium text-foreground">Status</th>
-                <th className="px-4 py-3 text-center text-sm font-medium text-foreground">Actions</th>
+                <th className="px-4 py-3 text-center text-sm font-medium text-foreground">
+                  Actions
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
               {currentOrders.map((order: any) => (
                 <tr key={order.id} className="hover:bg-muted/50 transition-smooth">
                   <td className="px-4 py-4">
-                    <p className="font-medium text-foreground">ORD-{String(order.id).padStart(3, '0')}</p>
+                    <p className="font-medium text-foreground">
+                      ORD-{String(order.id).padStart(3, '0')}
+                    </p>
                   </td>
                   <td className="px-4 py-4">
-                    <p className="text-sm text-foreground">{new Date(order.created_at).toLocaleDateString('en-GB')}</p>
+                    <p className="text-sm text-foreground">
+                      {new Date(order.created_at).toLocaleDateString('en-GB')}
+                    </p>
                   </td>
                   <td className="px-4 py-4">
-                    <p className="text-sm text-foreground line-clamp-2">{order.product_names || 'N/A'}</p>
+                    <p className="text-sm text-foreground line-clamp-2">
+                      {order.product_names || 'N/A'}
+                    </p>
                   </td>
                   <td className="px-4 py-4">
                     <p className="text-sm text-foreground">{order.item_count || 1}</p>
@@ -98,11 +110,15 @@ export default function OrdersPage() {
                     <p className="font-semibold text-primary">₹{order.total}</p>
                   </td>
                   <td className="px-4 py-4">
-                    <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
-                      order.status === 'delivered' ? 'bg-success/10 text-success' :
-                      order.status === 'pending' ? 'bg-warning/10 text-warning' :
-                      'bg-accent/10 text-accent'
-                    }`}>
+                    <span
+                      className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
+                        order.status === 'delivered'
+                          ? 'bg-success/10 text-success'
+                          : order.status === 'pending'
+                            ? 'bg-warning/10 text-warning'
+                            : 'bg-accent/10 text-accent'
+                      }`}
+                    >
                       {order.status}
                     </span>
                   </td>
@@ -142,16 +158,12 @@ export default function OrdersPage() {
             >
               Previous
             </button>
-            
+
             {/* Page Numbers */}
             <div className="flex space-x-1">
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => {
                 // Show first page, last page, current page, and 1 page around current
-                if (
-                  page === 1 ||
-                  page === totalPages ||
-                  Math.abs(page - currentPage) <= 1
-                ) {
+                if (page === 1 || page === totalPages || Math.abs(page - currentPage) <= 1) {
                   return (
                     <button
                       key={page}
@@ -169,7 +181,10 @@ export default function OrdersPage() {
                 // Show ellipsis
                 if (page === 2 || page === totalPages - 1) {
                   return (
-                    <span key={page} className="w-10 h-10 flex items-center justify-center text-muted-foreground">
+                    <span
+                      key={page}
+                      className="w-10 h-10 flex items-center justify-center text-muted-foreground"
+                    >
                       ...
                     </span>
                   );

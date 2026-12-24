@@ -1,35 +1,38 @@
-import { baseApi } from './baseApi'
+import { baseApi } from './baseApi';
 
 export interface Product {
-  id: string | number
-  name: string
-  slug?: string
-  price: number
-  discount_price?: number
-  original_price?: number
-  discount?: number
-  image?: string
-  product_images?: string | string[]
-  description?: string
-  category?: string
-  category_name?: string
-  inStock?: boolean
-  stock_quantity?: number
-  rating?: number
-  reviews?: number
-  reviews_count?: number
-  packing_standard?: string
+  id: string | number;
+  name: string;
+  slug?: string;
+  price: number;
+  discount_price?: number;
+  original_price?: number;
+  discount?: number;
+  image?: string;
+  product_images?: string | string[];
+  description?: string;
+  category?: string;
+  category_name?: string;
+  inStock?: boolean;
+  stock_quantity?: number;
+  rating?: number;
+  reviews?: number;
+  reviews_count?: number;
+  packing_standard?: string;
 }
 
 export interface ProductsResponse {
-  success: boolean
-  message: string
-  data: Product[]
+  success: boolean;
+  message: string;
+  data: Product[];
 }
 
 export const productsApi = baseApi.injectEndpoints({
-  endpoints: (builder) => ({
-    getProducts: builder.query<ProductsResponse, { page?: number; limit?: number; category?: string; search?: string }>({
+  endpoints: builder => ({
+    getProducts: builder.query<
+      ProductsResponse,
+      { page?: number; limit?: number; category?: string; search?: string }
+    >({
       query: (params = {}) => ({
         url: '/products',
         params: {
@@ -41,15 +44,15 @@ export const productsApi = baseApi.injectEndpoints({
       providesTags: ['Product'],
     }),
     getProduct: builder.query<Product, string>({
-      query: (id) => `/products/${id}`,
+      query: id => `/products/${id}`,
       providesTags: (_result, _error, id) => [{ type: 'Product', id }],
     }),
     getProductBySlug: builder.query<any, string>({
-      query: (slug) => `/product/slug/${slug}`,
+      query: slug => `/product/slug/${slug}`,
       providesTags: (_result, _error, slug) => [{ type: 'Product', id: slug }],
     }),
     getRelatedProducts: builder.query<any, string>({
-      query: (slug) => `/product/slug/${slug}/related`,
+      query: slug => `/product/slug/${slug}/related`,
       providesTags: ['Product'],
     }),
     getCategories: builder.query<{ categories: any[] }, void>({
@@ -61,7 +64,7 @@ export const productsApi = baseApi.injectEndpoints({
       providesTags: ['Product'],
     }),
     addAdminProduct: builder.mutation<any, any>({
-      query: (productData) => ({
+      query: productData => ({
         url: '/admin/product',
         method: 'POST',
         body: productData,
@@ -81,7 +84,7 @@ export const productsApi = baseApi.injectEndpoints({
       invalidatesTags: ['Product'],
     }),
     deleteAdminProduct: builder.mutation<any, string>({
-      query: (id) => ({
+      query: id => ({
         url: `/admin/product/${id}`,
         method: 'DELETE',
       }),
@@ -91,7 +94,10 @@ export const productsApi = baseApi.injectEndpoints({
       query: () => '/admin/inventory',
       providesTags: ['Inventory'],
     }),
-    updateStock: builder.mutation<any, { id: string; stock_quantity: number; action: 'set' | 'add' | 'subtract' }>({
+    updateStock: builder.mutation<
+      any,
+      { id: string; stock_quantity: number; action: 'set' | 'add' | 'subtract' }
+    >({
       query: ({ id, stock_quantity, action }) => ({
         url: `/admin/inventory/${id}/stock`,
         method: 'PUT',
@@ -111,7 +117,7 @@ export const productsApi = baseApi.injectEndpoints({
       providesTags: ['Inventory'],
     }),
   }),
-})
+});
 
 export const {
   useGetProductsQuery,
@@ -128,4 +134,4 @@ export const {
   useUpdateStockMutation,
   useGetLowStockProductsQuery,
   useGetInventoryStatsQuery,
-} = productsApi
+} = productsApi;

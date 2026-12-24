@@ -44,11 +44,9 @@ const ReviewModal = ({ isOpen, onClose, onSubmit }: ReviewModalProps) => {
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="mb-2 block text-sm font-semibold text-gray-700">
-                Rating
-              </label>
+              <label className="mb-2 block text-sm font-semibold text-gray-700">Rating</label>
               <div className="flex space-x-2">
-                {[1, 2, 3, 4, 5].map((star) => (
+                {[1, 2, 3, 4, 5].map(star => (
                   <button
                     key={star}
                     type="button"
@@ -61,7 +59,9 @@ const ReviewModal = ({ isOpen, onClose, onSubmit }: ReviewModalProps) => {
                       name="StarIcon"
                       size={32}
                       variant={star <= (hoveredRating || rating) ? 'solid' : 'outline'}
-                      className={star <= (hoveredRating || rating) ? 'text-yellow-400' : 'text-gray-300'}
+                      className={
+                        star <= (hoveredRating || rating) ? 'text-yellow-400' : 'text-gray-300'
+                      }
                     />
                   </button>
                 ))}
@@ -75,19 +75,17 @@ const ReviewModal = ({ isOpen, onClose, onSubmit }: ReviewModalProps) => {
               <input
                 type="text"
                 value={title}
-                onChange={(e) => setTitle(e.target.value)}
+                onChange={e => setTitle(e.target.value)}
                 placeholder="Summarize your review"
                 className="w-full rounded-lg border border-gray-300 px-4 py-2.5 focus:border-blue-500 focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-semibold text-gray-700">
-                Your Review
-              </label>
+              <label className="mb-2 block text-sm font-semibold text-gray-700">Your Review</label>
               <textarea
                 value={comment}
-                onChange={(e) => setComment(e.target.value)}
+                onChange={e => setComment(e.target.value)}
                 rows={5}
                 className="w-full rounded-lg border border-gray-300 px-4 py-2.5 focus:border-blue-500 focus:outline-none"
                 required

@@ -17,7 +17,9 @@ export default function WithdrawalPage() {
           <div className="space-y-6">
             <h1 className="text-3xl font-bold text-espresso">Withdrawal</h1>
             <div className="bg-white p-8 rounded-2xl shadow-sm border border-border">
-              <p className="text-mocha-grey">Withdrawal management content will be implemented here.</p>
+              <p className="text-mocha-grey">
+                Withdrawal management content will be implemented here.
+              </p>
             </div>
           </div>
         </div>

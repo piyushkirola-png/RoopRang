@@ -16,7 +16,7 @@ export default function ReviewsPage() {
   return (
     <div>
       <h1 className="text-2xl font-bold text-gray-900 mb-6">My Reviews & Ratings</h1>
-      
+
       {reviewsList.length === 0 ? (
         <div className="bg-white p-8 rounded-xl shadow-sm border border-gray-200 text-center">
           <Icon name="StarIcon" size={48} className="mx-auto text-gray-300 mb-3" />
@@ -25,10 +25,15 @@ export default function ReviewsPage() {
       ) : (
         <div className="space-y-4">
           {reviewsList.map((review: any) => (
-            <div key={review.id} className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+            <div
+              key={review.id}
+              className="bg-white p-6 rounded-xl shadow-sm border border-gray-200"
+            >
               <div className="flex gap-4">
                 <Image
-                  src={review.product_image ? JSON.parse(review.product_image)[0] : '/placeholder.png'}
+                  src={
+                    review.product_image ? JSON.parse(review.product_image)[0] : '/placeholder.png'
+                  }
                   alt={review.product_name || 'Product'}
                   width={80}
                   height={80}
@@ -38,7 +43,7 @@ export default function ReviewsPage() {
                   <h3 className="font-semibold text-gray-900 mb-1">{review.product_name}</h3>
                   <div className="flex items-center gap-2 mb-2">
                     <div className="flex">
-                      {[1, 2, 3, 4, 5].map((star) => (
+                      {[1, 2, 3, 4, 5].map(star => (
                         <Icon
                           key={star}
                           name="StarIcon"

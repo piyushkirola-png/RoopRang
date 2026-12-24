@@ -148,35 +148,42 @@ const ProductDetailsInteractive = () => {
     }
   }, [isHydrated, slug, productData]);
 
-  const specifications: Specification[] = product ? [
-    { label: 'Material', value: product.materials || 'N/A' },
-    { label: 'Brand', value: product.brand || 'N/A' },
-    { label: 'Weight', value: product.weight ? `${product.weight}kg` : 'N/A' },
-    { label: 'Warranty', value: product.warranty || 'N/A' },
-    { label: 'Category', value: product.category || 'N/A' },
-    {
-      label: 'Sizes', value: (() => {
-        try {
-          const sizes = Array.isArray(product.sizes)
-            ? product.sizes
-            : JSON.parse(product.sizes || '[]');
-          return sizes.length > 0 ? sizes.join(', ') : 'N/A';
-        } catch (e) {
-          return 'N/A';
-        }
-      })()
-    },
-    { label: 'Care Instructions', value: product.care_instructions || 'N/A' },
-    { label: 'Additional Info', value: product.additional_info || 'N/A' },
-    { label: 'Stock Quantity', value: product.stock_quantity?.toString() || 'N/A' },
-  ] : [];
+  const specifications: Specification[] = product
+    ? [
+        { label: 'Material', value: product.materials || 'N/A' },
+        { label: 'Brand', value: product.brand || 'N/A' },
+        { label: 'Weight', value: product.weight ? `${product.weight}kg` : 'N/A' },
+        { label: 'Warranty', value: product.warranty || 'N/A' },
+        { label: 'Category', value: product.category || 'N/A' },
+        {
+          label: 'Sizes',
+          value: (() => {
+            try {
+              const sizes = Array.isArray(product.sizes)
+                ? product.sizes
+                : JSON.parse(product.sizes || '[]');
+              return sizes.length > 0 ? sizes.join(', ') : 'N/A';
+            } catch (e) {
+              return 'N/A';
+            }
+          })(),
+        },
+        { label: 'Care Instructions', value: product.care_instructions || 'N/A' },
+        { label: 'Additional Info', value: product.additional_info || 'N/A' },
+        { label: 'Stock Quantity', value: product.stock_quantity?.toString() || 'N/A' },
+      ]
+    : [];
 
-  const careInstructions: string[] = product ? [
-    product.care_instructions || 'No care instructions available',
-    product.additional_info || 'No additional information available',
-  ].filter(Boolean) : [];
+  const careInstructions: string[] = product
+    ? [
+        product.care_instructions || 'No care instructions available',
+        product.additional_info || 'No additional information available',
+      ].filter(Boolean)
+    : [];
 
-  const warrantyInfo = product?.warranty ? `This product comes with ${product.warranty} warranty. ${product.additional_info || ''}` : 'No warranty information available.';
+  const warrantyInfo = product?.warranty
+    ? `This product comes with ${product.warranty} warranty. ${product.additional_info || ''}`
+    : 'No warranty information available.';
 
   const reviews: Review[] = [
     {
@@ -334,8 +341,8 @@ const ProductDetailsInteractive = () => {
       }
     }
 
-    const matchingVariant = variantData.find((v: any) =>
-      v.color?.code === variant.colorHex && v.size === variant.size
+    const matchingVariant = variantData.find(
+      (v: any) => v.color?.code === variant.colorHex && v.size === variant.size
     );
 
     if (matchingVariant?.images?.length > 0) {
@@ -368,39 +375,13 @@ const ProductDetailsInteractive = () => {
         quantity,
       }).unwrap();
 
-      const variantLabel = selectedVariant.id !== 'default'
-        ? `${selectedVariant.color || ''} - ${selectedVariant.size || ''}`
-        : undefined;
-
-      dispatch(addItem({
-        id: selectedVariant.id !== 'default' ? selectedVariant.id : product.id.toString(),
-        productId: product.id.toString(),
-        variantId: selectedVariant.id !== 'default' ? selectedVariant.id : undefined,
-        name: product.name,
-        price: selectedVariant.price,
-        image: currentImages[0]?.url || '',
-        quantity,
-        variant: variantLabel,
-      }));
-
-      toast.success(`Added ${quantity} item(s) to cart!`, {
-        autoClose: 350,
-      });
-    } catch (error: any) {
-      console.error('Add to cart failed:', error);
-
-      if (error?.status === 401 || error?.data?.message?.includes('Unauthorized') || error?.status === 403) {
-        setShowLoginModal(true);
-      } else if (error?.status === 400) {
-        toast.error(error?.data?.message || 'Invalid request. Please try again.');
-      } else if (error?.message?.includes('NetworkError') || error?.message?.includes('Failed to fetch')) {
-        toast.error('Network error. Please check your connection.');
-      } else {
-        const variantLabel = selectedVariant.id !== 'default'
+      const variantLabel =
+        selectedVariant.id !== 'default'
           ? `${selectedVariant.color || ''} - ${selectedVariant.size || ''}`
           : undefined;
 
-        dispatch(addItem({
+      dispatch(
+        addItem({
           id: selectedVariant.id !== 'default' ? selectedVariant.id : product.id.toString(),
           productId: product.id.toString(),
           variantId: selectedVariant.id !== 'default' ? selectedVariant.id : undefined,
@@ -409,7 +390,46 @@ const ProductDetailsInteractive = () => {
           image: currentImages[0]?.url || '',
           quantity,
           variant: variantLabel,
-        }));
+        })
+      );
+
+      toast.success(`Added ${quantity} item(s) to cart!`, {
+        autoClose: 350,
+      });
+    } catch (error: any) {
+      console.error('Add to cart failed:', error);
+
+      if (
+        error?.status === 401 ||
+        error?.data?.message?.includes('Unauthorized') ||
+        error?.status === 403
+      ) {
+        setShowLoginModal(true);
+      } else if (error?.status === 400) {
+        toast.error(error?.data?.message || 'Invalid request. Please try again.');
+      } else if (
+        error?.message?.includes('NetworkError') ||
+        error?.message?.includes('Failed to fetch')
+      ) {
+        toast.error('Network error. Please check your connection.');
+      } else {
+        const variantLabel =
+          selectedVariant.id !== 'default'
+            ? `${selectedVariant.color || ''} - ${selectedVariant.size || ''}`
+            : undefined;
+
+        dispatch(
+          addItem({
+            id: selectedVariant.id !== 'default' ? selectedVariant.id : product.id.toString(),
+            productId: product.id.toString(),
+            variantId: selectedVariant.id !== 'default' ? selectedVariant.id : undefined,
+            name: product.name,
+            price: selectedVariant.price,
+            image: currentImages[0]?.url || '',
+            quantity,
+            variant: variantLabel,
+          })
+        );
         toast.info('Item saved locally. Will sync when you login.');
       }
     } finally {
@@ -436,47 +456,57 @@ const ProductDetailsInteractive = () => {
         product_id: product.id,
         variant_id: selectedVariant.id !== 'default' ? selectedVariant.id : null,
         quantity,
-        replaceQuantity: true
+        replaceQuantity: true,
       }).unwrap();
 
-      const variantLabel = selectedVariant.id !== 'default'
-        ? `${selectedVariant.color || ''} - ${selectedVariant.size || ''}`
-        : undefined;
+      const variantLabel =
+        selectedVariant.id !== 'default'
+          ? `${selectedVariant.color || ''} - ${selectedVariant.size || ''}`
+          : undefined;
 
-      dispatch(setItem({
-        id: itemId,
-        productId: product.id.toString(),
-        variantId: selectedVariant.id !== 'default' ? selectedVariant.id : undefined,
-        name: product.name,
-        price: selectedVariant.price,
-        image: currentImages[0]?.url || '',
-        quantity,
-        variant: variantLabel,
-      }));
+      dispatch(
+        setItem({
+          id: itemId,
+          productId: product.id.toString(),
+          variantId: selectedVariant.id !== 'default' ? selectedVariant.id : undefined,
+          name: product.name,
+          price: selectedVariant.price,
+          image: currentImages[0]?.url || '',
+          quantity,
+          variant: variantLabel,
+        })
+      );
 
       router.push('/checkout-process');
     } catch (error: any) {
       console.error('Buy Now failed to sync:', error);
 
-      if (error?.status === 401 || error?.data?.message?.includes('Unauthorized') || error?.status === 403) {
+      if (
+        error?.status === 401 ||
+        error?.data?.message?.includes('Unauthorized') ||
+        error?.status === 403
+      ) {
         setShowLoginModal(true);
         return;
       }
 
-      const variantLabel = selectedVariant.id !== 'default'
-        ? `${selectedVariant.color || ''} - ${selectedVariant.size || ''}`
-        : undefined;
+      const variantLabel =
+        selectedVariant.id !== 'default'
+          ? `${selectedVariant.color || ''} - ${selectedVariant.size || ''}`
+          : undefined;
 
-      dispatch(setItem({
-        id: itemId,
-        productId: product.id.toString(),
-        variantId: selectedVariant.id !== 'default' ? selectedVariant.id : undefined,
-        name: product.name,
-        price: selectedVariant.price,
-        image: currentImages[0]?.url || '',
-        quantity,
-        variant: variantLabel,
-      }));
+      dispatch(
+        setItem({
+          id: itemId,
+          productId: product.id.toString(),
+          variantId: selectedVariant.id !== 'default' ? selectedVariant.id : undefined,
+          name: product.name,
+          price: selectedVariant.price,
+          image: currentImages[0]?.url || '',
+          quantity,
+          variant: variantLabel,
+        })
+      );
 
       toast.info('Item saved locally. Proceeding to checkout.');
       router.push('/checkout-process');

@@ -17,31 +17,30 @@ export default function Breadcrumb() {
 
   useEffect(() => {
     setMounted(true);
-    
+
     if (pathname) {
-      const pathSegments = pathname.split('/').filter((segment) => segment !== '');
-      
+      const pathSegments = pathname.split('/').filter(segment => segment !== '');
+
       // Build breadcrumb items
       const crumbs: BreadcrumbItem[] = [];
-      
-    
+
       crumbs.push({ label: 'Home', href: '/' });
-      
+
       // Build path segments
       let currentPath = '';
       pathSegments.forEach((segment, index) => {
         currentPath += '/' + segment;
-        
+
         // Format label: replace hyphens with spaces and capitalize
         let label = segment.replace(/-/g, ' ');
         // Handle camelCase like "admin-dashboard" -> "Admin Dashboard"
         label = label.replace(/([A-Z])/g, ' $1').trim();
         // Capitalize first letter of each word
-        label = label.replace(/\b\w/g, (char) => char.toUpperCase());
-        
+        label = label.replace(/\b\w/g, char => char.toUpperCase());
+
         crumbs.push({ label, href: currentPath });
       });
-      
+
       setBreadcrumbs(crumbs);
     }
   }, [pathname]);
@@ -61,26 +60,23 @@ export default function Breadcrumb() {
       <ol className="flex flex-wrap items-center space-x-2 text-sm">
         {breadcrumbs.map((item, index) => {
           const isLast = index === breadcrumbs.length - 1;
-          
+
           return (
             <li key={item.href} className="flex items-center">
               {index > 0 && (
-                <Icon 
-                  name="ChevronRightIcon" 
-                  size={16} 
-                  className="mx-2 text-gray-400 flex-shrink-0" 
+                <Icon
+                  name="ChevronRightIcon"
+                  size={16}
+                  className="mx-2 text-gray-400 flex-shrink-0"
                 />
               )}
               {isLast ? (
-                <span 
-                  className="font-medium text-gray-900 capitalize" 
-                  aria-current="page"
-                >
+                <span className="font-medium text-gray-900 capitalize" aria-current="page">
                   {item.label}
                 </span>
               ) : (
-                <Link 
-                  href={item.href} 
+                <Link
+                  href={item.href}
                   className="text-gray-500 hover:text-primary transition-colors capitalize"
                 >
                   {item.label}

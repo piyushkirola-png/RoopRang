@@ -1,17 +1,17 @@
-import { baseApi } from './baseApi'
+import { baseApi } from './baseApi';
 
 export interface User {
-  id: number
-  full_name: string
-  email: string
-  mobile: string
-  role: 'user' | 'admin'
-  is_verified: boolean
-  created_at: string
+  id: number;
+  full_name: string;
+  email: string;
+  mobile: string;
+  role: 'user' | 'admin';
+  is_verified: boolean;
+  created_at: string;
 }
 
 export const usersApi = baseApi.injectEndpoints({
-  endpoints: (builder) => ({
+  endpoints: builder => ({
     getAllUsers: builder.query<{ users: User[] }, void>({
       query: () => '/auth/users',
       providesTags: ['User'],
@@ -28,6 +28,6 @@ export const usersApi = baseApi.injectEndpoints({
       invalidatesTags: ['User'],
     }),
   }),
-})
+});
 
-export const { useGetAllUsersQuery, useUpdateUserRoleMutation } = usersApi
+export const { useGetAllUsersQuery, useUpdateUserRoleMutation } = usersApi;

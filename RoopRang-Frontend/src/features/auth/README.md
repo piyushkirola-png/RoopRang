@@ -34,36 +34,43 @@ src/features/auth/
 ## 🚀 Pages
 
 ### 1. Login (`/auth/login`)
+
 - Email/mobile + password login
 - Remember me option
 - Link to forgot password
 - Link to OTP login
 
 ### 2. Register (`/auth/register`)
+
 - Full name, email, mobile, password
 - Password strength indicator
 - Terms & conditions acceptance
 - Redirects to OTP verification
 
 ### 3. OTP Verification (`/auth/verify-otp`)
+
 - 6-digit OTP input with auto-focus
 - 60-second timer with resend option
 - Auto-submit on complete OTP
 
 ### 4. Forgot Password (`/auth/forgot-password`)
+
 - Email/mobile input
 - Security-first approach (always shows success)
 
 ### 5. Reset Password (`/auth/reset-password`)
+
 - Token-based password reset
 - Password strength validation
 - Success confirmation
 
 ### 6. OTP Login (`/auth/login-otp`)
+
 - Two-step OTP login
 - India-first UX approach
 
 ### 7. Success Page (`/auth/success`)
+
 - Generic success/confirmation page
 - Auto-redirect functionality
 - Customizable messages
@@ -77,11 +84,11 @@ import { useAuth } from '@/features/auth';
 
 function MyComponent() {
   const { user, isAuthenticated, login, logout } = useAuth();
-  
+
   if (!isAuthenticated()) {
     return <div>Please login</div>;
   }
-  
+
   return <div>Welcome, {user?.fullName}!</div>;
 }
 ```
@@ -117,6 +124,7 @@ function BulkBuyerPage() {
 ## 🎨 Styling
 
 Uses Tailwind CSS with custom color palette:
+
 - `olive-green` - Primary actions
 - `cocoa-brown` - Hover states
 - `espresso` - Text
@@ -143,6 +151,7 @@ Uses Tailwind CSS with custom color palette:
 ## 🔗 API Integration
 
 All components integrate with RTK Query for:
+
 - Automatic loading states
 - Error handling
 - Caching
@@ -151,14 +160,17 @@ All components integrate with RTK Query for:
 ## 🧪 Validation Rules
 
 ### Email
+
 - Valid email format
 - Required for registration
 
 ### Mobile
+
 - 10-digit Indian mobile number
 - Starts with 6, 7, 8, or 9
 
 ### Password
+
 - Minimum 8 characters
 - At least one uppercase letter
 - At least one lowercase letter
@@ -166,6 +178,7 @@ All components integrate with RTK Query for:
 - At least one special character
 
 ### OTP
+
 - Exactly 6 digits
 - Numeric only
 - Auto-submit on completion
@@ -183,11 +196,13 @@ All components integrate with RTK Query for:
 ## 🚀 Getting Started
 
 1. Import required components:
+
 ```tsx
 import { useAuth, AuthGuard, FormInput } from '@/features/auth';
 ```
 
 2. Wrap your app with authentication:
+
 ```tsx
 function App() {
   return (
@@ -199,10 +214,11 @@ function App() {
 ```
 
 3. Use authentication in components:
+
 ```tsx
 function Header() {
   const { user, logout } = useAuth();
-  
+
   return (
     <header>
       <span>Welcome, {user?.fullName}</span>

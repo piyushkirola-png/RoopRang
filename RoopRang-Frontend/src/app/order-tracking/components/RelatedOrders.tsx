@@ -37,7 +37,7 @@ const RelatedOrders = ({ orders }: RelatedOrdersProps) => {
       </h2>
 
       <div className="space-y-3">
-        {orders.map((order) => (
+        {orders.map(order => (
           <Link
             key={order.id}
             href={`/order-tracking?orderId=${order.orderId}`}
@@ -46,9 +46,7 @@ const RelatedOrders = ({ orders }: RelatedOrdersProps) => {
             <div className="flex items-start justify-between">
               <div className="flex-1">
                 <div className="flex items-center space-x-2">
-                  <p className="data-text text-sm font-medium text-foreground">
-                    {order.orderId}
-                  </p>
+                  <p className="data-text text-sm font-medium text-foreground">{order.orderId}</p>
                   <span
                     className={`caption rounded-full px-2 py-0.5 text-xs font-medium ${getStatusColor(
                       order.status
@@ -84,6 +82,3 @@ const RelatedOrders = ({ orders }: RelatedOrdersProps) => {
 };
 
 export default RelatedOrders;
-
-
-

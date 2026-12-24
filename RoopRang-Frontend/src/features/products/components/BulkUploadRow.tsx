@@ -19,7 +19,7 @@ interface BulkUploadRowProps {
 // Size presets for different categories
 const SIZE_PRESETS = {
   clothing: ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL'],
-  shoes: ['5','6', '7', '8', '9', '10'],
+  shoes: ['5', '6', '7', '8', '9', '10'],
   sunglasses: ['One Size', 'Small', 'Medium', 'Large'],
   jewelry: ['One Size', 'S', 'M', 'L', 'Adjustable'],
   bags: ['One Size', 'Small', 'Medium', 'Large', 'XL'],
@@ -48,13 +48,13 @@ const CATEGORY_LABELS: Record<string, string> = {
   kids: 'Kids',
 };
 
-export const BulkUploadRow = ({ 
-  index, 
-  onAdd, 
-  editingIndex, 
-  products = [], 
+export const BulkUploadRow = ({
+  index,
+  onAdd,
+  editingIndex,
+  products = [],
   onUpdate,
-  onCancel 
+  onCancel,
 }: BulkUploadRowProps) => {
   // ✅ Check if we're in edit mode
   const isEditing = editingIndex !== null && editingIndex !== undefined;
@@ -105,8 +105,9 @@ export const BulkUploadRow = ({
 
       // Auto-detect preset from sizes
       if (editProduct.sizes && editProduct.sizes.length > 0) {
-        const matchedPreset = Object.keys(SIZE_PRESETS).find(key => 
-          JSON.stringify(SIZE_PRESETS[key as CategoryType]) === JSON.stringify(editProduct.sizes)
+        const matchedPreset = Object.keys(SIZE_PRESETS).find(
+          key =>
+            JSON.stringify(SIZE_PRESETS[key as CategoryType]) === JSON.stringify(editProduct.sizes)
         );
         if (matchedPreset) {
           setSelectedPreset(matchedPreset as CategoryType);
@@ -198,14 +199,14 @@ export const BulkUploadRow = ({
 
     setUploadingImage(true);
     try {
-      const uploadPromises = files.map((file) => uploadImageToImageKit(file, 'products/bulk'));
+      const uploadPromises = files.map(file => uploadImageToImageKit(file, 'products/bulk'));
       const uploadedUrls = await Promise.all(uploadPromises);
-      
-      setProduct((prev) => ({
+
+      setProduct(prev => ({
         ...prev,
         product_images: [...(prev.product_images || []), ...uploadedUrls],
       }));
-      
+
       toast.success(`${uploadedUrls.length} image(s) uploaded!`);
     } catch (_error) {
       toast.error('Image upload failed!');
@@ -215,7 +216,7 @@ export const BulkUploadRow = ({
   };
 
   const removeImage = (indexToRemove: number) => {
-    setProduct((prev) => ({
+    setProduct(prev => ({
       ...prev,
       product_images: prev.product_images?.filter((_, i) => i !== indexToRemove) || [],
     }));
@@ -223,7 +224,7 @@ export const BulkUploadRow = ({
 
   const addColor = () => {
     if (currentColor && !product.colors?.includes(currentColor)) {
-      setProduct((prev) => ({
+      setProduct(prev => ({
         ...prev,
         colors: [...(prev.colors || []), currentColor],
       }));
@@ -231,16 +232,16 @@ export const BulkUploadRow = ({
   };
 
   const removeColor = (color: string) => {
-    setProduct((prev) => ({
+    setProduct(prev => ({
       ...prev,
-      colors: prev.colors?.filter((c) => c !== color) || [],
+      colors: prev.colors?.filter(c => c !== color) || [],
     }));
   };
 
   const addSize = (size: string) => {
     const trimmedSize = size.trim();
     if (trimmedSize && !product.sizes?.includes(trimmedSize)) {
-      setProduct((prev) => ({
+      setProduct(prev => ({
         ...prev,
         sizes: [...(prev.sizes || []), trimmedSize],
       }));
@@ -251,23 +252,23 @@ export const BulkUploadRow = ({
   };
 
   const removeSize = (size: string) => {
-    setProduct((prev) => ({
+    setProduct(prev => ({
       ...prev,
-      sizes: prev.sizes?.filter((s) => s !== size) || [],
+      sizes: prev.sizes?.filter(s => s !== size) || [],
     }));
   };
 
   const handlePresetSelect = (preset: CategoryType) => {
     // Clear existing sizes first
-    setProduct((prev) => ({
+    setProduct(prev => ({
       ...prev,
       sizes: [],
     }));
-    
+
     // Set new preset
     setSelectedPreset(preset);
     const sizes = SIZE_PRESETS[preset];
-    setProduct((prev) => ({
+    setProduct(prev => ({
       ...prev,
       sizes: sizes,
     }));
@@ -275,7 +276,7 @@ export const BulkUploadRow = ({
   };
 
   const clearAllSizes = () => {
-    setProduct((prev) => ({
+    setProduct(prev => ({
       ...prev,
       sizes: [],
     }));
@@ -286,16 +287,24 @@ export const BulkUploadRow = ({
 
   const handleCategoryChange = (category: string) => {
     setProduct({ ...product, category });
-    
+
     // Auto-detect category for size presets
     const lowerCategory = category.toLowerCase();
     let detectedPreset: CategoryType | '' = '';
-    
-    if (lowerCategory.includes('cloth') || lowerCategory.includes('apparel') || lowerCategory.includes('fashion')) {
+
+    if (
+      lowerCategory.includes('cloth') ||
+      lowerCategory.includes('apparel') ||
+      lowerCategory.includes('fashion')
+    ) {
       detectedPreset = 'clothing';
     } else if (lowerCategory.includes('shoe') || lowerCategory.includes('footwear')) {
       detectedPreset = 'shoes';
-    } else if (lowerCategory.includes('sunglass') || lowerCategory.includes('eyewear') || lowerCategory.includes('glass')) {
+    } else if (
+      lowerCategory.includes('sunglass') ||
+      lowerCategory.includes('eyewear') ||
+      lowerCategory.includes('glass')
+    ) {
       detectedPreset = 'sunglasses';
     } else if (lowerCategory.includes('jewelry') || lowerCategory.includes('jewellery')) {
       detectedPreset = 'jewelry';
@@ -314,7 +323,7 @@ export const BulkUploadRow = ({
     } else if (lowerCategory.includes('kid') || lowerCategory.includes('child')) {
       detectedPreset = 'kids';
     }
-    
+
     if (detectedPreset) {
       handlePresetSelect(detectedPreset);
     }
@@ -334,26 +343,22 @@ export const BulkUploadRow = ({
       {/* Basic Information */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
         <div>
-          <label className="text-xs font-medium text-mocha-grey block mb-1">
-            Name *
-          </label>
+          <label className="text-xs font-medium text-mocha-grey block mb-1">Name *</label>
           <input
             type="text"
             value={product.name}
-            onChange={(e) => setProduct({ ...product, name: e.target.value })}
+            onChange={e => setProduct({ ...product, name: e.target.value })}
             placeholder="Product name"
             className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm"
           />
         </div>
 
         <div>
-          <label className="text-xs font-medium text-mocha-grey block mb-1">
-            Category *
-          </label>
+          <label className="text-xs font-medium text-mocha-grey block mb-1">Category *</label>
           <input
             type="text"
             value={product.category}
-            onChange={(e) => handleCategoryChange(e.target.value)}
+            onChange={e => handleCategoryChange(e.target.value)}
             placeholder="Clothing, Shoes, Sunglasses, etc."
             className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm"
           />
@@ -361,13 +366,11 @@ export const BulkUploadRow = ({
         </div>
 
         <div>
-          <label className="text-xs font-medium text-mocha-grey block mb-1">
-            Brand
-          </label>
+          <label className="text-xs font-medium text-mocha-grey block mb-1">Brand</label>
           <input
             type="text"
             value={product.brand}
-            onChange={(e) => setProduct({ ...product, brand: e.target.value })}
+            onChange={e => setProduct({ ...product, brand: e.target.value })}
             placeholder="Brand name"
             className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm"
           />
@@ -376,12 +379,10 @@ export const BulkUploadRow = ({
 
       {/* Description */}
       <div className="mb-3">
-        <label className="text-xs font-medium text-mocha-grey block mb-1">
-          Description
-        </label>
+        <label className="text-xs font-medium text-mocha-grey block mb-1">Description</label>
         <textarea
           value={product.description}
-          onChange={(e) => setProduct({ ...product, description: e.target.value })}
+          onChange={e => setProduct({ ...product, description: e.target.value })}
           placeholder="Product description"
           rows={2}
           className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm resize-none"
@@ -391,13 +392,11 @@ export const BulkUploadRow = ({
       {/* Pricing and Stock */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-3">
         <div>
-          <label className="text-xs font-medium text-mocha-grey block mb-1">
-            Price * (₹)
-          </label>
+          <label className="text-xs font-medium text-mocha-grey block mb-1">Price * (₹)</label>
           <input
             type="number"
             value={product.price || ''}
-            onChange={(e) => setProduct({ ...product, price: parseFloat(e.target.value) || 0 })}
+            onChange={e => setProduct({ ...product, price: parseFloat(e.target.value) || 0 })}
             placeholder="99.99"
             className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm"
           />
@@ -410,33 +409,33 @@ export const BulkUploadRow = ({
           <input
             type="number"
             value={product.discount_price || ''}
-            onChange={(e) => setProduct({ ...product, discount_price: parseFloat(e.target.value) || 0 })}
+            onChange={e =>
+              setProduct({ ...product, discount_price: parseFloat(e.target.value) || 0 })
+            }
             placeholder="79.99"
             className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm"
           />
         </div>
 
         <div>
-          <label className="text-xs font-medium text-mocha-grey block mb-1">
-            Stock
-          </label>
+          <label className="text-xs font-medium text-mocha-grey block mb-1">Stock</label>
           <input
             type="number"
             value={product.stock_quantity || ''}
-            onChange={(e) => setProduct({ ...product, stock_quantity: parseInt(e.target.value) || 0 })}
+            onChange={e =>
+              setProduct({ ...product, stock_quantity: parseInt(e.target.value) || 0 })
+            }
             placeholder="10"
             className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm"
           />
         </div>
 
         <div>
-          <label className="text-xs font-medium text-mocha-grey block mb-1">
-            Weight (kg)
-          </label>
+          <label className="text-xs font-medium text-mocha-grey block mb-1">Weight (kg)</label>
           <input
             type="number"
             value={product.weight || ''}
-            onChange={(e) => setProduct({ ...product, weight: parseFloat(e.target.value) || 0 })}
+            onChange={e => setProduct({ ...product, weight: parseFloat(e.target.value) || 0 })}
             placeholder="1.5"
             step="0.1"
             className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm"
@@ -447,26 +446,22 @@ export const BulkUploadRow = ({
       {/* Materials and Warranty */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
         <div>
-          <label className="text-xs font-medium text-mocha-grey block mb-1">
-            Materials
-          </label>
+          <label className="text-xs font-medium text-mocha-grey block mb-1">Materials</label>
           <input
             type="text"
             value={product.materials}
-            onChange={(e) => setProduct({ ...product, materials: e.target.value })}
+            onChange={e => setProduct({ ...product, materials: e.target.value })}
             placeholder="Cotton, Wood, Metal"
             className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm"
           />
         </div>
 
         <div>
-          <label className="text-xs font-medium text-mocha-grey block mb-1">
-            Warranty
-          </label>
+          <label className="text-xs font-medium text-mocha-grey block mb-1">Warranty</label>
           <input
             type="text"
             value={product.warranty}
-            onChange={(e) => setProduct({ ...product, warranty: e.target.value })}
+            onChange={e => setProduct({ ...product, warranty: e.target.value })}
             placeholder="1 Year, 2 Years, Lifetime"
             className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm"
           />
@@ -475,9 +470,7 @@ export const BulkUploadRow = ({
 
       {/* Colors */}
       <div className="mb-3">
-        <label className="text-xs font-medium text-mocha-grey block mb-1">
-          Colors
-        </label>
+        <label className="text-xs font-medium text-mocha-grey block mb-1">Colors</label>
         <div className="flex items-center gap-2">
           <div className="relative">
             <button
@@ -515,7 +508,7 @@ export const BulkUploadRow = ({
         </div>
         {product.colors && product.colors.length > 0 && (
           <div className="flex flex-wrap gap-2 mt-2">
-            {product.colors.map((color) => (
+            {product.colors.map(color => (
               <div
                 key={color}
                 onClick={() => removeColor(color)}
@@ -530,29 +523,27 @@ export const BulkUploadRow = ({
 
       {/* Sizes with Presets */}
       <div className="mb-3">
-        <label className="text-xs font-medium text-mocha-grey block mb-1">
-          Sizes
-        </label>
-        
+        <label className="text-xs font-medium text-mocha-grey block mb-1">Sizes</label>
+
         {/* Size Preset Selector */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mb-2">
           <div>
             <label className="text-xs text-mocha-grey block mb-1">Quick Add Size Presets</label>
             <select
               value={selectedPreset}
-              onChange={(e) => {
+              onChange={e => {
                 if (e.target.value) {
                   handlePresetSelect(e.target.value as CategoryType);
                 } else {
                   setSelectedPreset('');
                   setAvailableSizes([]);
-                  setProduct((prev) => ({ ...prev, sizes: [] }));
+                  setProduct(prev => ({ ...prev, sizes: [] }));
                 }
               }}
               className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm"
             >
               <option value="">Select product type...</option>
-              {Object.keys(SIZE_PRESETS).map((key) => (
+              {Object.keys(SIZE_PRESETS).map(key => (
                 <option key={key} value={key}>
                   {CATEGORY_LABELS[key]}
                 </option>
@@ -565,10 +556,10 @@ export const BulkUploadRow = ({
               <input
                 type="text"
                 value={customSize}
-                onChange={(e) => setCustomSize(e.target.value)}
+                onChange={e => setCustomSize(e.target.value)}
                 placeholder="e.g., XXL, 42, One Size"
                 className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm"
-                onKeyDown={(e) => {
+                onKeyDown={e => {
                   if (e.key === 'Enter' && customSize.trim()) {
                     addSize(customSize);
                     setCustomSize('');
@@ -595,12 +586,14 @@ export const BulkUploadRow = ({
         {selectedPreset && availableSizes.length > 0 && (
           <div className="mt-2 p-2 bg-soft-linen/50 rounded-lg border border-border">
             <div className="flex items-center justify-between mb-1">
-              <p className="text-xs font-medium text-mocha-grey">Available sizes for {CATEGORY_LABELS[selectedPreset]}:</p>
+              <p className="text-xs font-medium text-mocha-grey">
+                Available sizes for {CATEGORY_LABELS[selectedPreset]}:
+              </p>
               <button
                 type="button"
                 onClick={() => {
                   const sizes = SIZE_PRESETS[selectedPreset];
-                  setProduct((prev) => ({
+                  setProduct(prev => ({
                     ...prev,
                     sizes: sizes,
                   }));
@@ -612,7 +605,7 @@ export const BulkUploadRow = ({
               </button>
             </div>
             <div className="flex flex-wrap gap-1">
-              {availableSizes.map((size) => (
+              {availableSizes.map(size => (
                 <span
                   key={size}
                   onClick={() => {
@@ -639,7 +632,7 @@ export const BulkUploadRow = ({
         {/* Display current sizes */}
         {product.sizes && product.sizes.length > 0 ? (
           <div className="flex flex-wrap gap-2 mt-2">
-            {product.sizes.map((size) => (
+            {product.sizes.map(size => (
               <span
                 key={size}
                 onClick={() => removeSize(size)}
@@ -658,17 +651,19 @@ export const BulkUploadRow = ({
             </button>
           </div>
         ) : (
-          <p className="text-xs text-mocha-grey/50 mt-2">No sizes added yet. Select a preset or add custom sizes.</p>
+          <p className="text-xs text-mocha-grey/50 mt-2">
+            No sizes added yet. Select a preset or add custom sizes.
+          </p>
         )}
       </div>
 
       {/* Photo Upload Section */}
       <div className="mb-3">
-        <label className="text-xs font-medium text-mocha-grey block mb-1">
-          Product Images
-        </label>
+        <label className="text-xs font-medium text-mocha-grey block mb-1">Product Images</label>
         <div className="flex items-center gap-3">
-          <label className={`px-4 py-2 border-2 border-dashed border-border rounded-lg cursor-pointer hover:border-primary hover:bg-primary/5 transition-colors ${uploadingImage ? 'opacity-50 cursor-not-allowed' : ''}`}>
+          <label
+            className={`px-4 py-2 border-2 border-dashed border-border rounded-lg cursor-pointer hover:border-primary hover:bg-primary/5 transition-colors ${uploadingImage ? 'opacity-50 cursor-not-allowed' : ''}`}
+          >
             <div className="flex items-center gap-2 text-sm text-mocha-grey">
               {uploadingImage ? (
                 <>
@@ -723,12 +718,12 @@ export const BulkUploadRow = ({
 
       {/* Status */}
       <div className="mb-3">
-        <label className="text-xs font-medium text-mocha-grey block mb-1">
-          Status
-        </label>
+        <label className="text-xs font-medium text-mocha-grey block mb-1">Status</label>
         <select
           value={product.status}
-          onChange={(e) => setProduct({ ...product, status: e.target.value as 'active' | 'inactive' | 'draft' })}
+          onChange={e =>
+            setProduct({ ...product, status: e.target.value as 'active' | 'inactive' | 'draft' })
+          }
           className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm"
         >
           <option value="draft">Draft</option>

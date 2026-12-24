@@ -10,8 +10,11 @@ const AdminDashboardView = () => {
   const { user } = useAuth();
   const { data: ordersData, isLoading: ordersLoading } = useGetAllOrdersQuery(undefined);
   const { data: usersData, isLoading: usersLoading } = useGetAllUsersQuery();
-  const { data: inventoryStatsData, isLoading: inventoryStatsLoading } = useGetInventoryStatsQuery();
-  const { data: lowStockData, isLoading: lowStockLoading } = useGetLowStockProductsQuery({ threshold: 10 });
+  const { data: inventoryStatsData, isLoading: inventoryStatsLoading } =
+    useGetInventoryStatsQuery();
+  const { data: lowStockData, isLoading: lowStockLoading } = useGetLowStockProductsQuery({
+    threshold: 10,
+  });
 
   const orders = ordersData?.orders || [];
   const users = usersData?.users || [];
@@ -78,7 +81,7 @@ const AdminDashboardView = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {stats.map((stat) => (
+        {stats.map(stat => (
           <div
             key={stat.label}
             className="bg-white p-6 rounded-2xl shadow-elevation-1 border border-border flex items-center space-x-4 hover:shadow-elevation-2 transition-all duration-200 hover:transform hover:scale-[1.02]"
@@ -94,7 +97,6 @@ const AdminDashboardView = () => {
         ))}
       </div>
 
-
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
         <div className="bg-white p-8 rounded-2xl shadow-elevation-1 border border-border hover:shadow-elevation-2 transition-all duration-200">
           <div className="flex justify-between items-center mb-6">
@@ -103,10 +105,10 @@ const AdminDashboardView = () => {
               View All
             </button>
           </div>
-          <div className='overflow-x-auto sm:overflow-visible'>
+          <div className="overflow-x-auto sm:overflow-visible">
             <div className="min-w-[430px] sm:min-w-0 space-y-4">
               {ordersLoading ? (
-                [1, 2, 3, 4].map((i) => (
+                [1, 2, 3, 4].map(i => (
                   <div
                     key={i}
                     className="flex items-center justify-between p-4 bg-soft-linen rounded-xl hover:bg-opacity-80 transition-all"
@@ -139,23 +141,28 @@ const AdminDashboardView = () => {
                         <Icon name="ShoppingBagIcon" size={20} className="text-mocha-grey" />
                       </div>
                       <div>
-                        <h4 className="font-bold text-espresso">Order #DV-{String(order.id).padStart(3, '0')}</h4>
+                        <h4 className="font-bold text-espresso">
+                          Order #DV-{String(order.id).padStart(3, '0')}
+                        </h4>
                         <p className="text-xs text-mocha-grey font-medium">{order.email || '-'}</p>
                       </div>
                     </div>
                     <div className="text-right">
-                      <p className="font-bold text-espresso">₹{Number(order.total || 0).toLocaleString('en-IN')}</p>
+                      <p className="font-bold text-espresso">
+                        ₹{Number(order.total || 0).toLocaleString('en-IN')}
+                      </p>
                       <span
-                        className={`text-[10px] px-2 py-1 rounded-full font-bold uppercase tracking-wider ${order.status === 'delivered'
-                          ? 'bg-green-100 text-green-700'
-                          : order.status === 'shipped'
-                            ? 'bg-blue-100 text-blue-700'
-                            : order.status === 'confirmed'
-                              ? 'bg-purple-100 text-purple-700'
-                              : order.status === 'cancelled'
-                                ? 'bg-red-100 text-red-700'
-                                : 'bg-yellow-100 text-yellow-700'
-                          }`}
+                        className={`text-[10px] px-2 py-1 rounded-full font-bold uppercase tracking-wider ${
+                          order.status === 'delivered'
+                            ? 'bg-green-100 text-green-700'
+                            : order.status === 'shipped'
+                              ? 'bg-blue-100 text-blue-700'
+                              : order.status === 'confirmed'
+                                ? 'bg-purple-100 text-purple-700'
+                                : order.status === 'cancelled'
+                                  ? 'bg-red-100 text-red-700'
+                                  : 'bg-yellow-100 text-yellow-700'
+                        }`}
                       >
                         {order.status || 'pending'}
                       </span>
@@ -163,9 +170,12 @@ const AdminDashboardView = () => {
                   </div>
                 ))
               ) : (
-                <div className="p-4 text-sm text-mocha-grey bg-soft-linen rounded-xl">No recent orders</div>
+                <div className="p-4 text-sm text-mocha-grey bg-soft-linen rounded-xl">
+                  No recent orders
+                </div>
               )}
-            </div></div>
+            </div>
+          </div>
         </div>
 
         <div className="bg-white p-8 rounded-2xl shadow-elevation-1 border border-border hover:shadow-elevation-2 transition-all duration-200">
@@ -177,7 +187,7 @@ const AdminDashboardView = () => {
           </div>
           <div className="space-y-6">
             {lowStockLoading || inventoryStatsLoading ? (
-              [1, 2, 3].map((i) => (
+              [1, 2, 3].map(i => (
                 <div key={i} className="space-y-2">
                   <div className="flex justify-between text-sm">
                     <span className="font-bold text-espresso">Loading...</span>
@@ -197,7 +207,9 @@ const AdminDashboardView = () => {
                   <div key={item.id || item.name} className="space-y-2">
                     <div className="flex justify-between text-sm">
                       <span className="font-bold text-espresso">{item.name}</span>
-                      <span className={`font-medium ${stock <= 3 ? 'text-red-500' : 'text-mocha-grey'}`}>
+                      <span
+                        className={`font-medium ${stock <= 3 ? 'text-red-500' : 'text-mocha-grey'}`}
+                      >
                         {stock} / {total} in stock
                       </span>
                     </div>
@@ -212,13 +224,14 @@ const AdminDashboardView = () => {
               })
             ) : (
               <div className="p-4 text-sm text-mocha-grey bg-soft-linen rounded-xl">
-                {Number(inventoryStats.lowStockProducts || 0) === 0 ? 'No low stock products' : 'Inventory data unavailable'}
+                {Number(inventoryStats.lowStockProducts || 0) === 0
+                  ? 'No low stock products'
+                  : 'Inventory data unavailable'}
               </div>
             )}
           </div>
         </div>
       </div>
-
     </div>
   );
 };
